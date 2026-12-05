@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: visionarycoder/vc.Framework
-          ref: 49e9d3eff329c215517eb13c0a7f47686f6991b9
+          ref: defefc87a88125ab5281f9376401c40cfc2717b4
           persist-credentials: false
           path: framework
       - run: python3 -I framework/tools/framework.py validate --suite suite --json

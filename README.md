@@ -2,7 +2,7 @@
 title: vc.App.Gamer
 address: gamer/overview
 status: draft
-version: 0.1.0
+version: 0.1.1
 tags: [gamer, framework]
 ---
 
@@ -21,7 +21,7 @@ Follow the ninth-move example in the proposal. Journey TTT-UC-003 requires a res
 
 ## Verify this checkout
 
-Install the [matching Framework tool](https://github.com/visionarycoder/vc.Framework/blob/49e9d3eff329c215517eb13c0a7f47686f6991b9/docs/distribution.md) or check out that exact Framework revision alongside this repository. From the Gamer root run one of the following commands.
+Install [vc.Framework 0.2.0](https://github.com/visionarycoder/vc.Framework/releases/tag/v0.2.0) using the [installation guide](https://github.com/visionarycoder/vc.Framework/blob/defefc87a88125ab5281f9376401c40cfc2717b4/docs/distribution.md) or check out the [pinned Framework revision](.github/workflows/framework.yml) alongside this repository. From the Gamer root run one of the following commands.
 
 ~~~powershell
 vc framework validate --json
