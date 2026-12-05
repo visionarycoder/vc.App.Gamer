@@ -3,7 +3,7 @@ title: Tic-Tac-Toe requirements
 address: gamer/business/tic-tac-toe/requirements
 owner: agent/po
 status: draft
-version: 0.1.0
+version: 0.1.1
 last_updated: 2026-12-04
 tags: [gamer, requirements, tic-tac-toe]
 ---
@@ -21,8 +21,9 @@ This is the first proposed playable increment of **vc.App.Gamer**. It demonstrat
 | GAM-IN-001 | “I want it to be an exemplar for using the vc.Framework.” | Keep requirements traceable through delivery. |
 | GAM-IN-002 | “I agree with the implementation sequence.” | Tic-Tac-Toe precedes Checkers, Solitaire, Gin Rummy, Five-Card Stud and Chess. |
 | TTT-IN-001 | “Can you create the requirements documentation for Tic-tac-toe?” | Document the first game for review. |
+| GAM-IN-003 | “I want to implement clients in Maui and Blazor. Use Aspire.” | Require both clients and Aspire in the first increment. |
 
-**Proposed scope.** Two people share one device and agree who plays X and O. X starts each game. The game assigns every local selection to the active mark. It cannot establish which person made the selection. No account or network connection is required. The players may start another game after a result.
+**Proposed scope.** Two people share one device and agree who plays X and O. X starts each game. The game assigns every local selection to the active mark. It cannot establish which person made the selection. No player account is required. Local play describes the players sharing one device. Offline operation remains undecided. The players may start another game after a result.
 
 Computer opponents, remote play, undo, resignation, clocks, saved games, history, cumulative scores and alternate board sizes are outside this proposal. The Product Owner should revisit these options when planning subsequent play modes. The [standard game description](https://mathworld.wolfram.com/Tic-Tac-Toe.html) supplies the game convention. The local interaction choices are product proposals.
 
@@ -36,9 +37,21 @@ Computer opponents, remote play, undo, resignation, clocks, saved games, history
 | 4 | TTT-FR-004 Play again | TTT-UC-004 The players have reviewed a finished game. | Either player starts another game. Both see a fresh board with X to move. An active game cannot be overwritten. | AC-12 |
 | Across all | TTT-FR-005 Accessible play | TTT-UC-005 A player uses a keyboard or screen reader. | The player can start, inspect, play, recover from a rejected move, identify the result and play again without relying on color or a pointer. | AC-13 |
 
+## Client and orchestration requirements
+
+GAM-IN-003 establishes the technology choices. The following criteria propose how to demonstrate them.
+
+| ID | Requirement | Acceptance |
+| --- | --- | --- |
+| GAM-TR-001 | Provide a .NET MAUI client supporting the complete game, including accessible input and play again. | AC-01–14 |
+| GAM-TR-002 | Provide a Blazor web client supporting the same journeys in a browser. | AC-01–14 |
+| GAM-TR-003 | Use an Aspire AppHost to coordinate the local development environment, including the web app and any required backing services. Document how to launch the MAUI target against that environment. | AC-15 |
+
+Both clients must use the same game rules. Neither may independently decide move legality or outcomes. Each client must support a complete game on its own device. Switching clients during a game and synchronizing a live game across devices are outside this proposal.
+
 ## Proposed terminology
 
-These candidate meanings apply to this game at revision 0.1.0. The Product Owner can reconcile them with the suite ontology during discovery.
+These candidate meanings apply to this game at revision 0.1.1. The Product Owner can reconcile them with the suite ontology during discovery.
 
 | Term | Meaning and constraint | Source |
 | --- | --- | --- |
@@ -107,6 +120,8 @@ Each sequence starts with a fresh game unless stated otherwise. Coordinates are 
 | AC-11 | Play A1 A2 B1 B2 C1 and attempt C3. Also attempt A1 after AC-10. | Both attempts rejected because play has ended. The first game still shows X winning the top row and C3 empty. The second still shows a draw. |
 | AC-12 | Attempt a new game after A1. Separately start again after each of an X win, O win and draw. | Active game preserved with O to move. Each completed game can be replaced by an empty board with X active and no prior result or highlights. |
 | AC-13 | Using only the keyboard with a screen reader, start, play A1, revisit A1, then play A2 B1 B2 C1 and start again. | Focus is visible. Each cell exposes its position and contents. Occupancy is conveyed, O retains the turn after revisiting A1, and the player hears turn changes, X’s top-row win and the fresh X turn. |
+| AC-14 | Play AC-11’s winning sequence and AC-10’s draw by touch in MAUI and by pointer in Blazor. Repeat the occupied-cell attempt in AC-03. | After every action both clients show identical cell contents, turn or result and rejection reason. One gesture places at most one mark. |
+| AC-15 | From a clean local start with documented prerequisites, run the Aspire AppHost. Open Blazor and launch the documented MAUI target. Play AC-11 in each. | The Aspire dashboard shows the web app and required services ready. Both clients complete the game without manually starting backing services or editing endpoint addresses. |
 
 ## Decisions before planning
 
@@ -121,6 +136,6 @@ All items below are unresolved pending owner review. The proposal has no approva
 | Security and regulatory | Security Architect and Product Owner | Review shared-device trust, data collection and applicable obligations. |
 | Operations | Infrastructure AA and DevOps Architect | Identify supported environments and how to verify and restore a working installation. |
 | Verification | Test Architect | Define independent checks for reachable positions, rejection behavior and accessible play on the chosen client. |
-| Technology | Enterprise Architect | Confirm the client and platform baseline before specifying platform-dependent checks. |
+| Technology | Enterprise Architect | Record MAUI, Blazor and Aspire versions, MAUI target platforms, supported browsers, Blazor hosting model and offline expectations. |
 
 See the [framework adoption guide](https://github.com/visionarycoder/vc.Framework/blob/main/docs/adoption.md) and [requirements review process](https://github.com/visionarycoder/vc.Governance/blob/0f87cae3437002d2f7ec41d087c675a3adfa83ea/docs/software-delivery-governance/workflows/project-delivery.md#review-requirements-before-committing-work).
