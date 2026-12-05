@@ -29,7 +29,7 @@ public class WinningTests
         Assert.True(finalMove.IsAccepted);
         Assert.Equal(GameResult.XWon, game.Result);
         Assert.True(game.IsFinished);
-        Assert.True(game.WinningLines.Contains(line));
+        Assert.Contains(game.WinningLines, l => l.SequenceEqual(line));
     }
 
     [Theory]
@@ -54,7 +54,7 @@ public class WinningTests
         Assert.True(finalMove.IsAccepted);
         Assert.Equal(GameResult.OWon, game.Result);
         Assert.True(game.IsFinished);
-        Assert.True(game.WinningLines.Contains(line));
+        Assert.Contains(game.WinningLines, l => l.SequenceEqual(line));
     }
 
     [Fact]
