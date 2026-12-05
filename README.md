@@ -2,7 +2,7 @@
 title: vc.App.Gamer
 address: gamer/overview
 status: draft
-version: 0.1.1
+version: 0.1.2
 tags: [gamer, framework]
 ---
 
@@ -21,11 +21,13 @@ Follow the ninth-move example in the proposal. Journey TTT-UC-003 requires a res
 
 ## Verify this checkout
 
-Install [vc.Framework 0.2.0](https://github.com/visionarycoder/vc.Framework/releases/tag/v0.2.0) using the [installation guide](https://github.com/visionarycoder/vc.Framework/blob/defefc87a88125ab5281f9376401c40cfc2717b4/docs/distribution.md) or check out the [pinned Framework revision](.github/workflows/framework.yml) alongside this repository. From the Gamer root run one of the following commands.
+Check out [vc.Framework at the adopted revision](https://github.com/visionarycoder/vc.Framework/tree/157b78627d2448d41902ed5ff035145ccab24c6f) next to Gamer. From the Gamer root, validate with Python 3.10 or later.
 
 ~~~powershell
-vc framework validate --json
+git -C ../vc.Framework checkout --detach 157b78627d2448d41902ed5ff035145ccab24c6f
 python ../vc.Framework/tools/framework.py validate --suite . --json
 ~~~
+
+For host qualification, follow the [source build](https://github.com/visionarycoder/vc.Framework/blob/157b78627d2448d41902ed5ff035145ccab24c6f/docs/distribution.md) and [exercise procedure](https://github.com/visionarycoder/vc.Framework/blob/157b78627d2448d41902ed5ff035145ccab24c6f/docs/operations.md#qualify-an-installation). No Framework tool package or private Ifx feed is needed.
 
 The [suite configuration](framework.json) identifies Gamer. The [lock](framework-lock.json) pins Governance, Agentic and Ifx. The [intake index](docs/business/intake.json) records source digests. CI checks adoption and Markdown hygiene. Read [work status](docs/plan/status.md) before requesting assignments. Live deployment and independent qualification remain pending.
