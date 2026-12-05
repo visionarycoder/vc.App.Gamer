@@ -40,11 +40,15 @@ $repos = (Get-Content -Raw "$framework/framework-lock.json" | ConvertFrom-Json).
 foreach ($component in $repos.PSObject.Properties) {
     Get-PinnedSource ($component.Value.repository.Split('/')[-1]) $component.Value.revision "$framework/upstream/$($component.Name)"
 }
+$previousTemp = $env:TMPDIR
 Push-Location $framework
 try {
+    # Windows may expose TEMP through a short path. The host requires its canonical path.
+    $env:TMPDIR = python -I -c "from pathlib import Path; import tempfile; print(Path(tempfile.gettempdir()).resolve())"
     python tools/smoke.py --checkouts upstream
     python tests/test_exercises.py
 } finally {
+    $env:TMPDIR = $previousTemp
     Pop-Location
 }
 [pscustomobject]@{
