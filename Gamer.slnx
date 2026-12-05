@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Gamer.Engine/Gamer.Engine.csproj" Id="a1afd6d2-b15d-4b91-84e5-ac336c3044bd" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Gamer.Engine.Tests/Gamer.Engine.Tests.csproj" Id="ea12a7e6-721d-41ca-a893-0bce25f21aff" />
+  </Folder>
+</Solution>
