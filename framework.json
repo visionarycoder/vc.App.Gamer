@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "fc0e6a00-c4d7-4751-8e94-e882a1094198",
+  "name": "Gamer",
+  "technology": {
+    "clients": [
+      "MAUI",
+      "Blazor"
+    ],
+    "orchestration": "Aspire"
+  }
+}

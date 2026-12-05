@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "inputs": [
+    {
+      "path": "docs/business/requirements/tic-tac-toe.md",
+      "sha256": "2295f5cb6055699b65e89179bf6a8cddb3528df70ae64a80e39d9be173c81c99",
+      "classification": "original-input"
+    }
+  ]
+}
