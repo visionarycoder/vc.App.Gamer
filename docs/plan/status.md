@@ -3,14 +3,18 @@ title: Gamer work status
 address: suite/plan/status
 owner: agent/pm
 status: draft
-version: 0.1.2
+version: 0.1.3
 ---
 
 # Gamer work status
 
-The repository uses the [pinned Framework source](../../.github/workflows/framework.yml) with Agentic 1.9.0. The development host is awaiting qualification. No planning or implementation assignments have been dispatched.
+The repository uses the [pinned Framework source](../../.github/workflows/framework.yml) with Agentic 1.10.0. [Development readiness is withheld](development-readiness.md). No planning or implementation assignments have been dispatched.
 
-## Source qualification
+## Development host
+
+Use the [local setup procedure](../../README.md#prepare-a-local-development-host) on the designated development PC. Local provisioning is unconfirmed. Decision `gamer/upgrade/development-readiness@1` updates the [framework lock](../../framework-lock.json). The [upgrade record](upgrades/d217ae6d2aa915d7a878e8351d48f79eaf630f5c813cd5cd5f42309c7652b520.json) preserves the prior lock. Revert the adoption change as a unit if needed and requalify before dispatch.
+
+## Previous source qualification
 
 Decision `gamer/upgrade/source-qualification@1` adopts the [new lock](../../framework-lock.json) and preserves the [upgrade record](upgrades/9813f4e81e5949244d480e85e45fc5543d056339c5b71b12fb104d494e490cc3.json). Restore the prior workflow and lock together if rollback is needed. Repeat qualification before dispatch.
 
@@ -38,7 +42,7 @@ The PM must register both entries on the authorized host. The Product Owner rece
 | Bind the suite ID to an authorized launch, protected host and operator grants | CEO | Pending |
 | Register ownership, Scribe, independent audit, supervision and the work system | PM | Pending |
 | Open separate ontology and requirements intake records for the [Tic-Tac-Toe draft](../business/requirements/tic-tac-toe.md) | PM | Pending |
-| [Qualify the deployed harness](https://github.com/visionarycoder/vc.Framework/blob/157b78627d2448d41902ed5ff035145ccab24c6f/docs/operations.md#qualify-an-installation) and independently review the same frozen report | Test Architect and Governance Auditor | Pending |
-| Reconcile the launch inventory and record readiness | PM | Pending |
+| [Qualify the deployed harness](https://github.com/visionarycoder/vc.Framework/blob/d94a5502d02aca0c01cce7fea70b9feeed42e44d/docs/operations.md#qualify-an-installation) and independently review the same frozen report | Test Architect and Governance Auditor | Blocked |
+| Reconcile the launch inventory and record readiness | PM | Withheld |
 
 After readiness, the Product Owner resolves proposed gameplay choices and terminology. The Enterprise Architect records supported platform versions. Implementation requires a planned decision. This page is a draft inventory and confers no authority.
