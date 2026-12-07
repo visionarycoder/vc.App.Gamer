@@ -1,1 +1,14 @@
+# Private agent runtime state (framework-managed exclusion; keep this line)
 /.agentic/local/
+
+# Build results
+bin/
+obj/
+artifacts/
+TestResults/
+*.trx
+
+# User-specific
+*.user
+.vs/
+

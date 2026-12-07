@@ -1,4 +1,15 @@
 {
   "schemaVersion": 1,
-  "inputs": []
+  "inputs": [
+    {
+      "path": "docs/business/requirements/gamer-shell.md",
+      "sha256": "60ab321f24166b8bcd8fcfd4f0418e46897782a95a793745f8c6c36ae6f50b93",
+      "classification": "original-input"
+    },
+    {
+      "path": "docs/business/requirements/tic-tac-toe.md",
+      "sha256": "2295f5cb6055699b65e89179bf6a8cddb3528df70ae64a80e39d9be173c81c99",
+      "classification": "original-input"
+    }
+  ]
 }

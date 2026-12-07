@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Gamer.Ifx/Gamer.Ifx.csproj" Id="2f6a1c1e-9b0d-4e31-8a26-0c1f5d7b9e01" />
+    <Project Path="src/Gamer.Games.TicTacToe/Gamer.Games.TicTacToe.csproj" Id="2f6a1c1e-9b0d-4e31-8a26-0c1f5d7b9e02" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Gamer.Ifx.Tests/Gamer.Ifx.Tests.csproj" Id="2f6a1c1e-9b0d-4e31-8a26-0c1f5d7b9e03" />
+    <Project Path="tests/Gamer.Games.TicTacToe.Tests/Gamer.Games.TicTacToe.Tests.csproj" Id="2f6a1c1e-9b0d-4e31-8a26-0c1f5d7b9e04" />
+  </Folder>
+</Solution>

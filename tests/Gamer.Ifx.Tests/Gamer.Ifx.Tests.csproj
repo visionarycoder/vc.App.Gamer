@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Gamer.Ifx.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Gamer.Ifx\Gamer.Ifx.csproj" />
+    <ProjectReference Include="..\..\src\Gamer.Games.TicTacToe\Gamer.Games.TicTacToe.csproj" />
+  </ItemGroup>
+
+</Project>
