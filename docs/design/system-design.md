@@ -20,7 +20,7 @@ Companion documents: [interactions](interactions.md) (composition), [decisions](
 
 | Input | Revision | State |
 | --- | --- | --- |
-| [Ontology](../business/ontology.md) (domains shell, game, cards, tic-tac-toe, checkers, chess, solitaire, gin-rummy, five-card-stud) | 0.3.0, entries at revision 1 | **Draft, not approved.** No digest exists. This design cites entries by address and revision 1 and is not approvable until the CEO approves the ontology. |
+| [Ontology](../business/ontology.md) (domains shell, game, cards, tic-tac-toe, checkers, chess, solitaire, gin-rummy, five-card-stud) | 0.3.1, entries at revision 1 | **Draft, not approved.** No digest exists. This design cites entries by address and revision 1 and is not approvable until the CEO approves the ontology. |
 | [Requirements inventory](../business/requirements-inventory.md) and seven requirement documents | 0.2.0 and drafts 0.1.x | Draft; originals preserved. |
 | CEO decisions of 2026-12-07 | Ontology Resolutions | Applied (OQ-01, 02, 08, 10, 14, 16, 17, 18, 19). |
 | PO proposed resolutions | Ontology Resolutions | Applied provisionally (OQ-03 to 07, 09, 11 to 13, 15, 20). A change by the CEO ripples into [decisions](decisions.md) as marked. |
@@ -77,7 +77,7 @@ Component types follow `standard/implementation/architecture-vbd`. Engine capabi
 | `suite/component/engine/tic-tac-toe-refereeing` | Engine | TicTacToeRefereeing | V-05 | Tic-Tac-Toe rules | Engine AA |
 | `suite/component/engine/checkers-refereeing` | Engine | CheckersRefereeing | V-06 | American checkers rules | Engine AA |
 | `suite/component/engine/chess-refereeing` | Engine | ChessRefereeing | V-07 | Standard chess rules | Engine AA |
-| `suite/component/engine/solitaire-refereeing` | Engine | SolitaireRefereeing | V-08 | Klondike draw-one rules | Engine AA |
+| `suite/component/engine/solitaire-refereeing` | Engine | SolitaireRefereeing | V-08 | Klondike draw-one rules, three-pass stock (ADR-021) | Engine AA |
 | `suite/component/engine/gin-rummy-refereeing` | Engine | GinRummyRefereeing | V-09, V-14 | Gin Rummy rules, scoring and hand-over redaction | Engine AA |
 | `suite/component/engine/five-card-stud-refereeing` | Engine | FiveCardStudRefereeing | V-10 | Deal, hand ranking, showdown | Engine AA |
 | `suite/component/access/sessions` | Access | Sessions | V-04 | Holds and removes session state; in-memory | Access AA |

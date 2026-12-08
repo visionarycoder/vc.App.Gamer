@@ -3,7 +3,7 @@ title: Gamer ontology
 address: suite/business/ontology
 owner: agent/po
 status: draft
-version: 0.3.0
+version: 0.3.1
 last_updated: 2026-12-07
 tags: [gamer, ontology]
 ---
@@ -12,7 +12,7 @@ tags: [gamer, ontology]
 
 Draft PO extraction of nouns, verbs and rules from the seven requirement documents indexed in [intake.json](intake.json). Nothing here is approved until the CEO approves it (see Approval): the PO records approval per entry and the CEO confirms product direction. Entry addresses follow `ontology/<domain>/<term>`. Domains: `shell`, `game` (shared by all games), `cards` (shared by the card games), `tic-tac-toe`, `checkers`, `chess`, `solitaire`, `gin-rummy`, `five-card-stud`. A source `@1` is the draft revision whose digest is recorded in intake.json. Every entry is revision 1; entries changed by the 0.3.0 resolutions remain revision 1 until approval, when the approved digest is recorded. Each requirement ID cited is in the named document. This revision supersedes 0.1.0, whose shell and shared terms are retained and re-addressed below.
 
-Revision 0.3.0 (2026-12-07) records the CEO's decisions and PO proposals for every open question. The CEO acts as Scribe for this repository (waiver in [status](../plan/status.md)).
+Revision 0.3.1 (2026-12-07) replaces the Solitaire unlimited recycling (OQ-16) with the CEO's three-pass limit. Revision 0.3.0 (2026-12-07) records the CEO's decisions and PO proposals for every open question. The CEO acts as Scribe for this repository (waiver in [status](../plan/status.md)).
 
 **Approval:** CEO approval of this ontology (draft to approved) is a separate step and is pending. CEO: ______ Date: ______
 
@@ -29,7 +29,7 @@ Status values: **CEO decided** (decision of 2026-12-07 recorded by the PO) and *
 | OQ-08 | CEO decided | Gin Rummy shows a hand-over screen between turns: the incoming player confirms before their hand is revealed and the outgoing hand is hidden. |
 | OQ-10 | CEO decided | Checkers is American draughts: men move forward only. A draw follows 40 consecutive king-only moves by each side (no capture, no man move). |
 | OQ-14 | CEO decided | Chess promotion is automatic to a queen. There is no underpromotion. |
-| OQ-16 | CEO decided | Solitaire: draw-one, unlimited stock recycling, Kings only on an empty tableau pile, waste-to-tableau and foundation-to-tableau moves allowed, stuck means no legal move exists. |
+| OQ-16 | CEO decided | Solitaire: draw-one, Kings only on an empty tableau pile, waste-to-tableau and foundation-to-tableau moves allowed. **Later CEO decision (2026-12-07) replaces unlimited recycling:** the stock may be run through 3 times (3 passes or loops); the initial stock run is pass 1; the waste is turned over to recreate the stock after pass 1 and after pass 2; after the 3rd pass is exhausted no further recycle is allowed, and the game ends as stuck (lost) when no legal move remains. PO interpretation, CEO to confirm: turning over keeps the waste in reverse order without shuffling and happens when a stock draw is attempted on an empty stock, a pass ends when the stock is exhausted, and a draw from a non-empty stock is a legal move. |
 | OQ-17 | CEO decided | Gin Rummy: the non-dealer plays first; an empty stock ends the hand as a draw (no score); a player may not draw the card they just discarded. |
 | OQ-18 | CEO decided | Gin Rummy scoring: gin bonus 25, undercut bonus 25, a knock wins the deadwood difference; the game is played to 100; no layoff. |
 | OQ-19 | CEO decided | Keep the name Five-Card Stud. Five face-up cards each, no betting, no pot. Equal best hands tie. |
@@ -337,12 +337,12 @@ Source: gamer/business/solitaire/requirements@1 SOL-BR-005, SOL-AC-04
 ## ontology/solitaire/waste
 Revision: 1
 Kind: noun
-Definition: The pile receiving cards drawn one at a time from the stock. When the stock is exhausted the waste reverses into the stock any number of times (OQ-16, CEO decided).
+Definition: The pile receiving cards drawn one at a time from the stock. When the stock is exhausted the waste is turned over to recreate the stock after pass 1 and after pass 2; the initial stock run is pass 1 and a third pass is the last. After the 3rd pass is exhausted no further recycle is allowed (OQ-16, CEO decided; pass counting PO interpretation, CEO to confirm).
 Source: gamer/business/solitaire/requirements@1 SOL-BR-001, SOL-BR-002
 ## ontology/solitaire/result
 Revision: 1
 Kind: rule
-Definition: Won when all 52 cards rest on the four foundations. Stuck when no legal move exists. A stock draw or recycle counts as a move only while some card reachable through a full pass of the stock could make a tableau or foundation move; otherwise unlimited recycling would never end (OQ-16, PO proposed refinement); the player may start a new deal. Undo is out of scope.
+Definition: Won when all 52 cards rest on the four foundations. Stuck (lost) when no legal move remains: a legal move is a tableau or foundation move, a draw from a non-empty stock, or a recycle while fewer than 3 passes are used. Once the 3rd pass is exhausted only tableau and foundation moves count, so stuck can occur (OQ-16, CEO decided, PO interpretation, CEO to confirm); the player may start a new deal. Undo is out of scope.
 Source: gamer/business/solitaire/requirements@1 SOL-BR-007, SOL-AC-06
 ## ontology/gin-rummy/meld
 Revision: 1

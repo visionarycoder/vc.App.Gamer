@@ -3,7 +3,7 @@ title: Gamer architecture decisions
 address: suite/design/decisions
 owner: agent/sa
 status: draft
-version: 0.1.0
+version: 0.1.1
 last_updated: 2026-12-07
 tags: [gamer, design, adr]
 ---
@@ -27,13 +27,14 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
 | ADR-011 | In-memory sessions, discard on leave | applied (OQ-01, OQ-02) |
 | ADR-012 | Hidden information redacted by the engine | applied (OQ-08) |
 | ADR-013 | Checkers rules choices | applied and proposed (OQ-10, OQ-11) |
-| ADR-014 | Solitaire stuck detection | applied and proposed, **CEO review** (OQ-16) |
+| ADR-014 | Solitaire stuck detection (superseded by ADR-021) | superseded |
 | ADR-015 | Chess rules choices and performance approach | applied and proposed (OQ-12, 13, 14) |
 | ADR-016 | Gin Rummy rules and scoring model | applied and proposed, **CEO review** (OQ-08, 17, 18) |
 | ADR-017 | Coordinates and orientation | proposed (OQ-15) |
 | ADR-018 | Five-Card Stud tie and scope | applied (OQ-19) |
 | ADR-019 | Naming and code conventions | proposed (standards) |
 | ADR-020 | Solution layout exceptions | proposed |
+| ADR-021 | Solitaire three-pass stock and stuck detection (supersedes ADR-014) | applied (OQ-16), pass counting **PO interpretation, CEO to confirm** |
 
 ## ADR-001 Volatility-based component set
 
@@ -114,11 +115,12 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
 - **Decision (SA):** coordinates are A to H, rows 1 to 8, Red on rows 1 to 3 (ADR-017).
 - **Consequences:** Mandatory capture and chain rules are engine-internal, tested with CHK-AC-01 to 08.
 
-## ADR-014 Solitaire stuck detection (**CEO review**)
+## ADR-014 Solitaire stuck detection (superseded by ADR-021)
 
+- **Status:** superseded on 2026-12-07 by ADR-021. Retained for history.
 - **Context:** CEO decided unlimited recycling and "stuck means no legal move exists". With unlimited recycling a stock draw is always legal while cards remain, so the literal rule can never fire.
-- **Decision (SA refinement):** the Engine detects stuck when, after a complete pass through stock and waste without any intervening tableau or foundation move, no card exposed in that pass could make a tableau or foundation move, and no tableau or foundation move exists. Stock draws and recycles never count as progress by themselves. The Engine reports `Stuck` and offers a new deal.
-- **Consequences:** The state needs a progress marker since the last tableau or foundation move. The CEO should confirm this reading of "stuck". Alternatives: a recycle cap (contradicts the CEO) or manual give-up (new scope).
+- **Decision (SA refinement, withdrawn):** progress-marker detection of stuck across a full pass.
+- **Consequences:** None now; the CEO's three-pass limit makes the literal rule workable.
 
 ## ADR-015 Chess rules choices and performance approach
 
@@ -158,3 +160,14 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
 
 - **Decision:** Exceptions E-1 (`src/client/shared`) and E-2 (`src/util`), see [system design](system-design.md) section 5.4.
 - **Consequences:** The initializer skill and solution file must include these folders.
+
+## ADR-021 Solitaire three-pass stock and stuck detection
+
+- **Status:** applied. Supersedes ADR-014 (CEO decision of 2026-12-07, OQ-16).
+- **Context:** The CEO replaced unlimited recycling with a limit of 3 passes (loops) through the stock. The initial stock run is pass 1. The waste is turned over to recreate the stock after pass 1 and after pass 2. After the 3rd pass is exhausted no recycle is allowed, and the game ends as stuck (lost) when no legal move remains. This makes the literal "stuck means no legal move" rule workable.
+- **Decision (PO interpretation, CEO to confirm):**
+  - `GameState` carries a pass counter (1 to 3). The turn-over (`draw-card` on an empty stock) is allowed only while the counter is below 3; it moves the waste back in reverse order without shuffling and increments the counter.
+  - A legal move is a tableau or foundation move, a draw from a non-empty stock, or a recycle while fewer than 3 passes are used. A draw from a non-empty stock is a legal move even when it cannot help, so stuck is detected only when the stock is empty and recycles are exhausted (or the stock and waste are both empty) and no tableau or foundation move exists.
+  - The Engine then returns `GameResult` kind `Stuck` with reason `NoLegalMoveAfterThirdPass` and offers a new deal (INT-05). A won position still ends as `Win`.
+  - A turn-over after pass 3 is rejected with a stable reason code; the view shows the pass number, stock and waste counts.
+- **Consequences:** No progress marker is needed. Tests need fixture decks reaching each pass (TA). The CEO should confirm pass counting; alternative readings (a recycle limit of 3 turn-overs, or drawing counted by cards) change only Engine internals.

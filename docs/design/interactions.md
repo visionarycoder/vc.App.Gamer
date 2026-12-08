@@ -3,7 +3,7 @@ title: Gamer component interactions
 address: suite/design/interactions
 owner: agent/sa
 status: draft
-version: 0.1.0
+version: 0.1.1
 last_updated: 2026-12-07
 tags: [gamer, design, composition, interactions]
 ---
@@ -116,8 +116,8 @@ Each game uses INT-01 to INT-08. The sequences below add only the engine-owned s
 ### Solitaire (SOL-BR-001 to 007)
 
 1. INT-02 deals with a deck from Rnd: 28 tableau cards, 24 stock.
-2. INT-03 verbs: `draw-card` (stock to waste, one card; an empty stock recycles the waste), `move` (waste, tableau or foundation source to tableau or foundation destination; runs as a unit; Kings only on empty piles).
-3. Eng reports Won when all 52 cards are on foundations and Stuck per ADR-014; then INT-05 offers a new deal.
+2. INT-03 verbs: `draw-card` (stock to waste, one card; on an empty stock the waste is turned over to recreate the stock, allowed after pass 1 and pass 2 only, the initial stock being pass 1; ADR-021), `move` (waste, tableau or foundation source to tableau or foundation destination; runs as a unit; Kings only on empty piles).
+3. Eng reports Won when all 52 cards are on foundations and Stuck (lost) when no legal move remains after the 3rd pass is exhausted (ADR-021); then INT-05 offers a new deal.
 
 ### Gin Rummy (GIN-BR-001 to 007)
 

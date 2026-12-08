@@ -3,7 +3,7 @@ title: Gamer design validation and traceability
 address: suite/design/validation
 owner: agent/sa
 status: draft
-version: 0.1.0
+version: 0.1.1
 last_updated: 2026-12-07
 tags: [gamer, design, validation, traceability]
 ---
@@ -18,14 +18,14 @@ Design validation per `method/system-design/design-validation` for the [system d
 | --- | --- | --- |
 | Every component boundary has a stated volatility rationale | Pass | System design section 3 and 4.1 (V-01 to V-16) |
 | Satisfies approved requirements without rewriting them | Pass, with ontology approval pending | Traceability below; no requirement document was edited |
-| Nouns, verbs and rules resolve to the exact published ontology entries | **Open** | The ontology 0.3.0 is draft and unpublished; no digest. Entries are cited at revision 1. Approval is a separate CEO step |
+| Nouns, verbs and rules resolve to the exact published ontology entries | **Open** | The ontology 0.3.1 is draft and unpublished; no digest. Entries are cited at revision 1. Approval is a separate CEO step |
 | Changed responsibilities have deterministic owners | Pass | One AA per component (system design 4.1) |
 | Cross-component interactions are explicit | Pass | INT-01 to INT-09 and per-game sequences |
 | Contract impacts identified | Pass | Section 5.2 and 5.3; all contracts are new and published before services |
 | Test Architect impact identified | Pass | Fixture decks, perft, parity harness on `GameView`, accessibility scenarios per client |
 | Existing Surface entries considered | Pass (none exist) | New suite; upstream vc.Ifx is read-only and was not extended |
 | Ripple minimized | Pass | Adding a game or changing one game's rules touches one Engine plus metadata and presentation |
-| Required Change Sets and decision records exist | Partial | ADR-001 to ADR-020 exist; no Change Set because the suite is new and the CEO waived the process |
+| Required Change Sets and decision records exist | Partial | ADR-001 to ADR-021 exist; no Change Set because the suite is new and the CEO waived the process |
 
 Closed-hierarchy check: Client calls only Managers; Managers call Engines (through `IGameRules`), Access and Util; Engines call only Ifx; no Engine calls an Engine; no Manager calls a Manager. Passes.
 
@@ -88,12 +88,12 @@ Every requirement ID of the seven documents appears below. AC IDs are the verifi
 | ID | Components | Interactions and ADR | Verification |
 | --- | --- | --- | --- |
 | SOL-BR-001 | Eng-SOL, Rnd | INT-02, ADR-010 | SOL-AC-01 |
-| SOL-BR-002 | Eng-SOL | `draw-card`, ADR-014 | SOL-AC-02 |
+| SOL-BR-002 | Eng-SOL | `draw-card`, ADR-021 (three passes) | SOL-AC-02 |
 | SOL-BR-003 | Eng-SOL | INT-03 | SOL-AC-03 |
 | SOL-BR-004 | Eng-SOL | INT-03 | SOL-AC-05 |
 | SOL-BR-005 | Eng-SOL | INT-03 | SOL-AC-04 |
 | SOL-BR-006 | Eng-SOL, SesM | INT-03 | SOL-AC-03 |
-| SOL-BR-007 | Eng-SOL | INT-04, INT-05, ADR-014 | SOL-AC-06 |
+| SOL-BR-007 | Eng-SOL | INT-04, INT-05, ADR-021 | SOL-AC-06 |
 
 ### Gin Rummy
 
@@ -137,7 +137,7 @@ Parity acceptance for every game (CHK-AC-08, SOL-AC-07, GIN-AC-07, FCS-AC-05, CH
 | ID | Item | Owner |
 | --- | --- | --- |
 | V-1 | CEO approves the ontology; the design then cites entry digests and the validation check on ontology resolution closes | CEO and PO |
-| V-2 | CEO reviews the SA refinements marked **CEO review** in [decisions](decisions.md): ADR-007, 009, 014 (Solitaire stuck), 016 (Gin and undercut totals, empty-stock timing) | CEO |
+| V-2 | CEO reviews the SA refinements marked **CEO review** in [decisions](decisions.md): ADR-007, 009, 016 (Gin and undercut totals, empty-stock timing), 021 (Solitaire three-pass interpretation) | CEO |
 | V-3 | EA confirms .NET, MAUI platforms and version, Blazor hosting, Aspire version and browsers (system design section 8) | EA |
 | V-4 | EA and PO confirm quality targets Q-03 and Q-04 (inventory U-1) | EA, PO |
 | V-5 | Security Architect review of shared-device and Blazor circuit privacy (inventory U-3, U-4) | Security Architect |
