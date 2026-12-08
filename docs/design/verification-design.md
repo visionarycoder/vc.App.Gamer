@@ -3,22 +3,23 @@ title: Gamer verification design
 address: suite/design/verification-design
 owner: agent/ta
 status: draft
-version: 0.2.0
----
+version: 0.3.0
 
 # Gamer verification design
 
 Written by the TA role under the verification workflow pinned at Governance 963a687 (`docs/software-delivery-governance/workflows/verification.md` and `docs/implementation-standards/verification-and-delivery/*`). The CEO waived the independent TA, Scribe and SA conformance steps for this repository and acts as approver. Approval of a revision is recorded in section 11. No test code exists yet; this document is the design the Test Developer implements after the `planned` gate.
 
-**Revision 0.2.0** follows the CEO ruling that each component owns its contracts and objects (ADR-022) and the two Resource Access components (ADR-029). The shared `GameRulesContract` suite, the shared Ifx unit tests and the shared test-support library are removed: every component is verified through its own published contract by tests that live in that component's own test project, with no shared base class or kit that hides which component owns a behavior.
+**Revision 0.3.0** follows the CEO rulings on two Ifx layers (ADR-030): the universal `vc.Ifx` consumed as a package and a restricted suite-local Ifx (`Ifx.Engines`, `Ifx.Piles`) with null provider defaults only; one generic `Manager.Session` replacing the six per-game Managers (ADR-033, CEO decision pending); the `vc.Ifx` response envelope (ADR-034); engine parameters from catalog JSON (ADR-036). Tests stay in the owning component's project. A test of a generic Ifx type uses a non-business item type, and per-Engine interface-conformance tests live in each Engine's own project (no shared conformance kit). If the CEO rejects ADR-033, the per-game Manager rows of revision 0.2.0 return.
+
+**Revision 0.2.0** follows the CEO ruling that each component owns its contracts and objects (ADR-022) and the two Resource Access components (ADR-029). The shared `GameRulesContract` suite and the shared test-support library are removed: every component is verified through its own published contract by tests that live in that component's own test project, with no shared base class or kit that hides which component owns a behavior.
 
 ## 1. Inputs
 
 | Input | Revision | State |
 | --- | --- | --- |
-| [Ontology](../business/ontology.md) | 0.4.0, entries at revision 1 | Draft, not approved, no digest |
-| [Requirements inventory](../business/requirements-inventory.md) and seven requirement documents | 0.2.2 and drafts 0.1.x | Draft |
-| [System design](system-design.md), [interactions](interactions.md), [decisions](decisions.md), [validation](validation.md) | 0.2.0 | Draft, SA owned |
+| [Ontology](../business/ontology.md) | 0.5.0, entries at revision 1 | Draft, not approved, no digest |
+| [Requirements inventory](../business/requirements-inventory.md) and seven requirement documents | 0.2.3 and drafts 0.1.x | Draft |
+| [System design](system-design.md), [interactions](interactions.md), [decisions](decisions.md), [validation](validation.md) | 0.3.0 | Draft, SA owned |
 | Unit-testing, integration-support and definition-of-done standards | Governance 963a687 | Pinned, read-only |
 
 Expected outcomes below follow the ontology resolutions, not the unresolved wording in the original acceptance rows. Where an original row says "documented choice" (GIN-AC-02, GIN-AC-03, SOL-AC-02, CHK-AC-07, CHS-AC-06) the test design states the resolved outcome and cites the OQ and ADR. A change of any resolved rule invalidates the marked tests (section 10).
@@ -26,12 +27,12 @@ Expected outcomes below follow the ontology resolutions, not the unresolved word
 ## 2. Verification principles
 
 1. **Independence.** Test Developers must not have contributed to the production behavior under test. Production Developers may run tests but not write or change them. The TA approves each Test Developer implementation plan before writes.
-2. **Black-box through each owner's contract.** An Engine test uses only that Engine's own contract (`Start`, its verbs, `ViewOf`, `Snapshot`, `Restore`). A Manager test uses only that Manager's contract and test doubles of the contracts it calls (its Engine, `Access.GameState`, `Util.Randomness`), written inside that Manager's own test project. No test reads an Engine's internals (ADR-024) and no test project references another component's `.Service`.
-3. **Determinism.** No test uses wall clock, network, ambient randomness or the filesystem except through a controlled boundary. Shuffles come from an injected seed or fixture deck order (ADR-026, OQ-07).
+2. **Black-box through each owner's contract.** An Engine test uses only that Engine's own contract (`Start`, its verbs, `ViewOf`, `Snapshot`, `Restore`). A Manager test uses only that Manager's contract and test doubles of the contracts it calls (the Ifx engine interface implemented by a double, `Access.GameState`, `Util.Randomness`, `IEngineParametersProvider`), written inside that Manager's own test project. No test reads an Engine's internals (ADR-024) and no test project references another component's `.Service`.
+3. **Determinism.** No test uses wall clock, network, ambient randomness or the filesystem except through a controlled boundary. Shuffles come from an injected seed or fixture arrangement (ADR-026, ADR-032, OQ-07).
 4. **Expected values come from the requirements and published rules,** not from running the implementation. Perft counts, famous checkmates and fixture hands are independently sourced.
 5. **A rejected action never changes state.** Every Engine suite asserts that a rejected operation returns the same state, view and outcome, and every Manager suite asserts that a rejection writes nothing to `Access.GameState`.
 6. **Test through a real entry point.** The earliest complete use case (Tic-Tac-Toe) is exercised through each client's real UI (section 7).
-7. **Owned objects only.** A test asserts against the owning component's objects. Translation at each boundary has its own mapping test (VT-MAP) so a drift between two owners' objects is caught at the boundary, not hidden in a shared type.
+7. **Owned objects only.** A test asserts against the owning component's objects. Translation at the Access and Client boundaries has its own mapping test (VT-MAP); the Manager passes Engine objects through unchanged, which a pass-through test asserts (ADR-033), so drift is caught at the boundary, not hidden in a shared type.
 
 ## 3. Test levels and strategy per component
 
@@ -39,19 +40,20 @@ Expected outcomes below follow the ontology resolutions, not the unresolved word
 | --- | --- | --- | --- |
 | Unit | U | One component through its own contract | MSTest, one test project per component under `tests/unit` (standard `unit-testing-standards`) |
 | Contract | C | One component's published contract behavior, written in that component's own test project (section 4.1) | MSTest; no cross-component base class |
-| Mapping | M | A Manager's translation of its Engine's, Access's and Util's objects into its own objects and back, lossless | MSTest in the Manager's test project, with the real callee contract objects |
-| Parity | P | The same call script through MAUI and Blazor, compared to the Manager's own session view transcript and to each other | Integration harness plus UI automation (section 7) |
+| Mapping | M | A Manager's translation of Access objects, and a Client's mapping of Manager and Engine view types to view models, lossless; plus the Session Manager's pass-through of Engine objects | MSTest in the owning component's test project, with the real callee contract objects |
+| Parity | P | The same call script through MAUI and Blazor, compared to the Session Manager's view transcript and to each other | Integration harness plus UI automation (section 7) |
 | Integration | I | Composition root with real Managers, Engines, Access and Util; then each client through its real UI | MSTest in `tests/integration`; Playwright for Blazor; Windows UI Automation for MAUI (EA to confirm tooling) |
 | Static and build | S | Layout, purity, naming, analyzers, reference graph | `Test-CSharpLayout`, analyzers, a reference-graph test (section 9) |
 
 | Component | Levels | Strategy |
 | --- | --- | --- |
-| Util.Randomness | U, C | The seeded permutation gives the same result for the same seed on every run and platform; the fixture variant returns the supplied order; the production variant yields a valid permutation (distinct integers 0 to count minus 1). TA requirement on the Util design: the seeded algorithm is specified in the Detailed Design (not `System.Random`) so the golden permutations never drift. |
-| Engine x6 | U, C, P source | Section 5 per game. No collaborator exists, so no fakes. Each Engine suite includes its own `Snapshot` and `Restore` round trip and invalid-snapshot rejection. |
-| Access.Catalog | U, C | Parses the embedded JSON catalog into its own objects: every planned game once with category, sequence, shipped flag and rules text sections; an unknown game key is rejected; malformed JSON is a fault, not an empty list; a game's rules text is returned unchanged. |
+| Util.Randomness | U, C | The seeded arrangement gives the same result for the same seed on every run and platform; the fixture variant returns the supplied order; the production variant yields a valid arrangement (distinct integers 0 to count minus 1). TA requirement on the Util design: the seeded algorithm is specified in the Detailed Design (not `System.Random`) so the golden arrangements never drift. |
+| Ifx.Engines, Ifx.Piles (suite-local) | U, S | `Pile<TItem>` is tested with a non-business item type (integers): count, top, draw, add, build from a canonical list plus an arrangement, immutability, empty-pile draw rejected, invalid arrangement rejected. `NullEngineParametersProvider` returns empty text. VT-S-05 scans Ifx projects for business types, rule logic and non-null provider implementations. Interfaces have no behavior to test. |
+| Engine x6 | U, C, P source | Section 5 per game. No collaborator exists, so no fakes. Each Engine suite includes its own `Snapshot` and `Restore` round trip and invalid-snapshot rejection, and conformance to the Ifx engine interface (arrangement size, start with and without parameter text, defaults on empty text, invalid parameter text rejected) in its own project. |
+| Access.Catalog | U, C | Parses the embedded JSON catalog into its own objects: every planned game once with category, sequence, shipped flag, rules text sections and opaque parameter text; an unknown game key is rejected; malformed JSON is a fault, not an empty list; rules and parameter text are returned unchanged; its `IEngineParametersProvider` service returns the parameter text for a game and empty text for a game without any. |
 | Access.GameState | U, C | Create, read, replace, remove; the board JSON is stored and returned byte for byte without interpretation; players preserved; an unknown or removed session key reports a rejection; a stale revision on replace is rejected; nothing is written to disk; keys are opaque and distinct. |
 | Manager.Catalog | U, M | Test double of `Access.Catalog` (its own double). Lists every planned game once with category and availability, unavailable games visible; returns rules text. |
-| Manager `<Game>Session` x6 | U, C, M | Test doubles in its own project of its Engine contract and `Access.GameState` and `Util.Randomness` (plus one test run against the real Engine and a real in-memory Access). Verifies orchestration: start creates a record with a fresh state; each verb restores state, calls the Engine, and saves only on acceptance; a rejection writes nothing and returns the unchanged view with the reason; a stale write is reported; start again after a result is allowed and during play rejected as the Engine says; leave removes the record; a permutation is requested for card games only; outcome and view mapping is lossless (SHELL-FR-003). |
+| Manager.Session (one generic Manager) | U, C, M | Test doubles in its own project of an Ifx engine interface (a non-business double with integer state), `Access.GameState`, `Util.Randomness` and the parameters provider; plus one run per game closed over the real Engine and a real in-memory Access. Verifies orchestration: start creates a record with a fresh state, passing parameter text and an arrangement of the Engine's size (none for board games); each move restores state, calls the Engine, and saves only on acceptance; a rejection writes nothing and returns the unchanged view with the reason; a stale write is reported; start again after a result is allowed and during play rejected as the Engine says; leave removes the record; Engine views and outcomes are passed through unchanged (SHELL-FR-003, ADR-033). |
 | Client.Maui, Client.Blazor | U, P, I | Each client's own view-model logic (view-to-label mapping, announcements, focus order and selection from its Manager view fixtures) is unit tested in that client's own test project, with no toolkit types where avoidable; plus parity and integration. bUnit for Blazor components where cheaper (TA decision per component). |
 | Hosting.Composition | I, S | Every component resolves from the container; catalog consistency check INT-S1: available catalog entries, registered game Managers and client screens agree. |
 | Hosting.AppHost, ServiceDefaults | I | Section 7 scenario INT-S9. |
@@ -74,11 +76,11 @@ Each component's test project writes these tests itself against its own contract
 | C-06 No hidden leak | Gin Rummy Engine and Manager | For a viewer, no card outside that viewer's visibility appears in the view or in anything the Manager returns (vacuously true for the other games). |
 | C-07 Wrong actor | Engine | An action attributed to the non-active player is rejected with the wrong-turn reason. |
 | C-08 Snapshot round trip | Engine | `Restore(Snapshot(state))` gives a state with an equal view; `Restore` of a corrupted or impossible snapshot is rejected. |
-| C-09 Lossless mapping | Manager | Every field of the Engine's view and outcome is present and equal in the Manager's own view and outcome, one assertion per field (VT-MAP). |
+| C-09 Pass-through and mapping | Session Manager; Client | Session Manager: the Engine's view and outcome objects are returned unchanged (same values, field by field). Client: every field of the Manager and Engine view types maps to the view model, one assertion per field (VT-MAP). |
 
 ### 4.2 Fixtures and datasets
 
-Fixtures live in `tests/fixtures/<component>` as data files, owned by the TA (content constraints) and materialized by the Test Developer, then reviewed by the TA. Seeds are integers recorded next to each golden transcript. Golden values are computed from independent sources, never by running the implementation. A deck fixture is written in the owning Engine's own canonical order and built through that Engine's own deck order object; no cross-game deck fixture exists.
+Fixtures live in `tests/fixtures/<component>` as data files, owned by the TA (content constraints) and materialized by the Test Developer, then reviewed by the TA. Seeds are integers recorded next to each golden transcript. Golden values are computed from independent sources, never by running the implementation. A deck fixture is an integer arrangement of the owning Engine's own canonical order (the Engine owns the mapping from integers to its cards); no cross-game deck fixture exists.
 
 | ID | Content | Used by |
 | --- | --- | --- |
@@ -124,7 +126,7 @@ Test design IDs are `VT-<area>-nn`. Every row names the level, dataset and expec
 | SHELL-AC-07 | VT-IP parity compare | P | FX-PARITY | Identical cell, pile, hand, turn, result and reason transcripts |
 | SHELL-AC-08 | VT-OPS-01 clean-start AppHost scenario | I | Clean workspace, documented prerequisites | Dashboard shows web app ready; both clients play TTT without endpoint edits |
 
-Indirect: GAM-SH-003 (each component owns its contracts and objects; no shared library) has no AC. VT-S-01 asserts the reference graph and layout and VT-S-04 asserts that no two components share a type (section 9). GAM-IN-001 to GAM-IN-003 and TTT-IN-001 are direction items verified by document review (validation traceability) and VT-S-01.
+Indirect: GAM-SH-003 (each component owns its contracts and objects; Ifx holds none) has no AC. VT-S-01 asserts the reference graph and layout, VT-S-04 asserts that no two components share a business type and VT-S-05 that Ifx holds no business content (section 9). GAM-IN-001 to GAM-IN-003 and TTT-IN-001 are direction items verified by document review (validation traceability) and VT-S-01.
 
 ### 6.2 Tic-Tac-Toe (AC-01 to AC-15, aliased TTT-AC-nn)
 
@@ -226,11 +228,11 @@ Scoring tests marked **CEO review** depend on ADR-016 readings.
 | INT-S4 | Leave to the catalog (INT-06) | Both clients | Session removed; no files written; Blazor circuit close discards | Returning shows a fresh game |
 | INT-S5 | Accessible play (INT-07) | Both clients | Section 8 | n/a |
 | INT-S6 | Parity (INT-08) | Both clients | Section 7 harness | First divergence reported |
-| INT-S7 | Card games with deck order (INT-02) | Composition root with seeded and fixture permutations | Same seed gives the same deal on both clients | A permutation that is not valid for the Engine is rejected by the Engine |
+| INT-S7 | Card games with deck order (INT-02) | Composition root with seeded and fixture arrangements | Same seed gives the same deal on both clients | An arrangement that is not valid for the Engine is rejected by the Engine |
 | INT-S8 | Gin Rummy hand-over | Both clients | Hidden hand not rendered nor sent | Cancelled confirmation keeps both hidden |
 | INT-S9 | Local environment (INT-09) | AppHost | Dashboard ready; both clients complete a game | Missing prerequisite is reported by the documented check |
 
-Every substitute (Engine double, Access double, fixture deck order) is allowed in unit tests only and is removed from the acceptance path of INT-S1 to INT-S9, which use production components and the seeded or fixture permutation from Util.Randomness.
+Every substitute (Engine double, Access double, fixture deck order) is allowed in unit tests only and is removed from the acceptance path of INT-S1 to INT-S9, which use production components and the seeded or fixture arrangement from Util.Randomness.
 
 ## 8. Accessibility verification (SHELL-AC-05, TTT-AC-13, Q-05)
 
@@ -259,9 +261,9 @@ Each row is **applicable**, **notApplicable** or **unresolved** per the project-
 | accessibility | Applicable | Section 8 and Q-05 | VT-A11Y-01 to -04 |
 | operations | Applicable | Clean start through AppHost on a documented machine shows web app ready within 120 s; health endpoint is ready; logs hold no game state beyond key and outcome (Q-10) | VT-OPS-01, VT-OPS-02 |
 | verification | Applicable | Engine line coverage at least 95% and branch coverage at least 90% (a report, not proof, per the standard); all tests deterministic (three consecutive identical runs); no test depends on the clock, network or ambient randomness; independence recorded per work item | CI coverage report, VT-DET-01 |
-| technology | Applicable | Build with warnings as errors, nullable on, C# 14, SDK per `global.json`; layout check clean (`Test-CSharpLayout`); reference graph follows the closed hierarchy (Clients to Managers; Managers to their own Engine, Access and Util; Engines and Access to nothing; no Engine to Engine; no Manager to Manager; no reference to another component's `.Service`); no two components share a type; no private field starts with an underscore; async methods end in `Async` with `CancellationToken` last | VT-S-01 reference-graph and naming tests, VT-S-04 no-shared-type test, build gate |
+| technology | Applicable | Build with warnings as errors, nullable on, C# 14, SDK per `global.json`; layout check clean (`Test-CSharpLayout`); reference graph follows the closed hierarchy (Clients to the two Managers and type-only to Engine contracts; Managers to Access, Util and the Ifx engine interface; Engines to Ifx and `vc.Ifx` only; Access to `vc.Ifx` only; no Engine to Engine; no Manager to Manager; no reference to another component's `.Service`); no two components share a business type; Ifx holds no business content; no private field starts with an underscore; async methods end in `Async` with `CancellationToken` last | VT-S-01 reference-graph and naming tests, VT-S-04 no-shared-type test, VT-S-05 Ifx content scan, build gate |
 
-Static tests: VT-S-01 loads project references and asserts the hierarchy; VT-S-02 checks naming rules with the analyzer set; VT-S-03 checks that engines reference no I/O, clock, `System.Random` or Access types (Q-02); VT-S-04 asserts that no public type name or definition is declared in two components' `.Contract` projects except through the Governance reuse path and that each `.Contract` project builds in isolation (Q-13).
+Static tests: VT-S-01 loads project references and asserts the hierarchy; VT-S-02 checks naming rules with the analyzer set; VT-S-03 checks that engines reference no I/O, clock, `System.Random` or Access types (Q-02); VT-S-04 asserts that no public type name or definition is declared in two components' `.Contract` projects except through the Governance reuse path and that each `.Contract` project builds in isolation (Q-13); VT-S-05 scans the suite-local Ifx projects and fails on any suit, rank, color, value, rule, outcome or result type, any engine behavior, and any provider implementation other than a null provider.
 
 ## 10. Test impact of pending decisions
 
@@ -272,8 +274,11 @@ Static tests: VT-S-01 loads project references and asserts the hierarchy; VT-S-0
 | ADR-009 hosting (EA to confirm) | VT-GIN-09, INT-S4, INT-S9 | A change of hosting revises the Blazor harness |
 | Q-03, Q-04 thresholds | VT-PERF-01, VT-PERF-02 | Thresholds change with EA and PO confirmation |
 | Ontology not yet approved | All | Expected outcomes cite entry revision 1; stale evidence after ontology approval is rerun |
-| ADR-028 response shape (CEO decision) | Every contract test that asserts `Success` and error codes | Assertions go through the response shape; a per-component response alternative revises assertions only |
-| ADR-029 JSON state in one Access (CEO review) | Access.GameState tests, every Manager's save and restore tests | A per-game state Access moves these tests to six Access test projects |
+| ADR-033 one generic Session Manager (CEO decision) | Manager.Session tests, C-09, parity harness scripts | Rejection restores six per-game Manager test projects and per-Manager mapping tests |
+| ADR-034 `vc.Ifx` response envelope (CEO decision) | Every contract test that asserts `Success` and error codes | Assertions go through the envelope; a per-component response alternative revises assertions only |
+| ADR-035 `Pile<TItem>` in Ifx (CEO decision) | Ifx.Piles tests, card Engine deck tests | Rejection removes Ifx.Piles tests and adds per-Engine pile tests |
+| ADR-036 catalog parameters (CEO decision) | Parameter-text tests in Access.Catalog, Manager.Session and each Engine; fixtures pin parameter text | Rejection removes those tests and the parameter fixtures |
+| ADR-029 JSON state in one Access (CEO review) | Access.GameState tests, Manager.Session save and restore tests | A per-game state Access moves these tests to six Access test projects |
 
 A changed expected outcome requires a traceable baseline and a revised verification design; a production change alone never changes a regression test.
 

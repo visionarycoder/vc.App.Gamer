@@ -3,7 +3,7 @@ title: Gamer work status
 address: suite/plan/status
 owner: agent/pm
 status: draft
-version: 0.4.0
+version: 0.5.0
 ---
 
 # Gamer work status
@@ -13,7 +13,7 @@ version: 0.4.0
 The CEO authorized the launch and restart in session.
 
 - **Direction:** build the seven games in [requirements](../business/requirements) as specified: shell, tic-tac-toe, checkers, chess, solitaire, gin rummy, five-card stud.
-- **Technology:** .NET per `global.json`, C# 14, MAUI and Blazor clients over pure rules engines. The launch note's "suite-local Ifx" is superseded by the CEO ruling of 2026-12-07 that each component owns its own contracts and objects (no shared Ifx; ADR-022), with separate Resource Access components for the catalog JSON and game state (ADR-029).
+- **Technology:** .NET per `global.json`, C# 14, MAUI and Blazor clients over pure rules engines. The launch note's "suite-local Ifx" is restored in restricted form by the CEO rulings of 2026-12-07 (ADR-030): two Ifx layers (universal `vc.Ifx` consumed as a helper library; suite-local Ifx with interfaces, abstract generics, non-business helpers and null providers only), business objects owned by each component, and separate Resource Access components for the catalog JSON and game state (ADR-029, ADR-031).
 - **Waiver:** the CEO waived the independent Scribe, auditor, supervisor and qualification steps for this repository. The CEO acts as Scribe and auditor, and this record is written without a Scribe receipt.
 - **Reset:** the CEO authorized deleting `src/` and `tests/` to restart implementation.
 
@@ -24,8 +24,8 @@ The CEO authorized the launch and restart in session.
 | Requirements intake | Registered in [intake](../business/intake.json) |
 | Ontology | Draft, awaiting PO approval and CEO confirmation |
 | Gate | `ready`: discovery and scheduling only |
-| Design | Draft system design, interactions, decisions and validation (SA, 0.2.0, reworked for component-owned contracts), draft [verification design](../design/verification-design.md) (TA, 0.2.0). See [design](../design/README.md). Not approved |
-| Plan | Draft [project plan](project-plan.md) (PM, 0.2.0, nine increments). Not approved. The `planned` gate must pass before implementation |
+| Design | Draft system design, interactions, decisions and validation (SA, 0.3.0, two Ifx layers; ADR-033 to 036 need CEO decision), draft [verification design](../design/verification-design.md) (TA, 0.3.0). See [design](../design/README.md). Not approved |
+| Plan | Draft [project plan](project-plan.md) (PM, 0.3.0, nine increments). Not approved. The `planned` gate must pass before implementation |
 
 ## Gate remains `ready`
 

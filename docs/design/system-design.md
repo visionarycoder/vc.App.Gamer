@@ -3,7 +3,7 @@ title: Gamer system design
 address: suite/design/system-design
 owner: agent/sa
 status: draft
-version: 0.2.0
+version: 0.3.0
 last_updated: 2026-12-07
 tags: [gamer, design, system-design, vbd]
 ---
@@ -13,6 +13,8 @@ tags: [gamer, design, system-design, vbd]
 SA System Design for the seven-game Gamer suite, following the pinned Governance method (`method/system-design`: requirements-analysis, volatility-analysis, decomposition, structure, composition, design-validation) and the implementation standards `architecture-and-vbd-boundaries`, `contracts-and-public-surface`, `solution-and-project-organization` and `util-components`. Draft. The CEO waived independent SA approval and acts as Scribe and auditor for this repository ([status](../plan/status.md)); no Scribe receipt exists.
 
 **Revision 0.2.0 applies the CEO ruling of 2026-12-07:** each component owns its own contracts and its own objects. God-objects and global or shared contracts are banned. Revision 0.1.0 had a suite-local Ifx (`Ifx.Games`, `Ifx.Cards`, `Ifx.Grids`, `Ifx.Responses`) and a common `IGameRules` contract; both are removed (ADR-022 to ADR-029 supersede ADR-001, 003 to 008, 017, 019, 020 as marked in [decisions](decisions.md)).
+
+**Revision 0.3.0 applies further CEO rulings of 2026-12-07 on the Ifx.** Global interfaces are allowed; business instances and objects in Ifx are not. Ifx is two layers: the universal upstream `vc.Ifx` (pinned, read-only, consumed as a helper library) and a suite-local Ifx (`vc.Gamer.Ifx.*` under `src/ifx`) for needs specific to this suite. The suite-local Ifx may hold only interfaces, abstract generic types with no business information, technical helpers and envelopes, provider interfaces and null (no-op or empty) provider defaults; it holds no business information (suits, colors, values, rules, outcomes, results), no engine behavior and no real provider implementation, which live in Access or Util components (ADR-030). Every data store is a Resource Access component, in memory by default (ADR-031). Randomness stays a Util alone (ADR-032). Four evaluations are recorded for CEO decision, and this revision's baseline adopts the SA recommendation of each so the documents stay consistent: one generic Session Manager driving every Engine through a generic Ifx engine interface (ADR-033, replaces six per-game Managers), the Ifx response envelope (ADR-034, resolves ADR-028), a minimal abstract generic pile shape for card games (ADR-035), and Engine parameters read from catalog JSON (ADR-036). Each ADR gives the fallback if the CEO decides otherwise. Per-game Engines still own their state, move, view, outcome and card types.
 
 Companion documents: [interactions](interactions.md) (composition), [decisions](decisions.md) (ADR-nnn), [validation](validation.md) (design validation and requirement traceability), [verification design](verification-design.md) (TA).
 
@@ -27,7 +29,7 @@ Companion documents: [interactions](interactions.md) (composition), [decisions](
 | CEO decisions of 2026-12-07 | Ontology Resolutions, plus the ownership ruling | Applied (OQ-01, 02, 08, 10, 14, 16, 17, 18, 19; component ownership). |
 | PO proposed resolutions | Ontology Resolutions | Applied provisionally (OQ-03 to 07, 09, 11 to 13, 15, 20). |
 | Technology | `global.json` SDK 11.0.100, `rollForward: latestFeature`, no prerelease | Applied. C# language version 14 is pinned explicitly in the build props. |
-| Pinned upstream | Governance 963a687, Ifx d93da50, Agentic eae0aa4 | Read-only. The suite creates no Ifx project (ADR-022). The Ifx revision d93da50 was not found locally (ADR-028). |
+| Pinned upstream | Governance 963a687, Ifx d93da50, Agentic eae0aa4 | Read-only. The suite-local Ifx may consume the universal `vc.Ifx` (Governance `ifx-reuse-escalation`). The Ifx revision d93da50 was not found locally (ADR-034). |
 
 ## 2. Requirements analysis
 
@@ -40,28 +42,30 @@ Behavior is the seven requirement documents. No requirement is edited here. Arch
 5. **Accessibility for every game** by keyboard and screen reader without color alone (SHELL-FR-005, TTT-BR-008, OQ-20).
 6. **Traceability** (GAM-IN-001): every requirement ID resolves to a component and an interaction ([validation](validation.md)).
 7. **Chess move generation cost** (CHS-AC-02 perft) is the one real performance pressure (U-1).
-8. **Ownership ruling:** no shared contracts or objects between components; consumers translate at the boundary.
+8. **Ownership ruling:** every component owns its business objects; no business object is shared. Global interfaces and business-free generic types are allowed in Ifx (ADR-030).
+9. **Six engines behind one session workflow.** Every game runs the same lifecycle (start, apply an action, view, start again, leave, save and load state). A one-to-one Manager per Engine was judged a smell, so the lifecycle is one generic Manager and the game differences are in the Engines (ADR-033).
 
 The design does not decompose by feature, screen or use case. A rule set is decomposed because it is an independent volatility (section 3), not because it is a feature.
 
 ## 3. Volatility analysis
 
-Volatility ordering: Client > Manager > Engine > Access. Similar vocabulary is not a shared volatility. Card games all say rank and suit but Ace is low in Solitaire foundations, low in Gin Rummy runs, and high or low only in a Five-Card Stud straight; sharing a card type would couple three independent rule sets (ADR-025).
+Volatility ordering: Client > Manager > Engine > Access. Similar vocabulary is not a shared volatility. Card games all say rank and suit but Ace is low in Solitaire foundations, low in Gin Rummy runs, and high or low only in a Five-Card Stud straight; a shared card type carrying rank, suit or value would couple three independent rule sets, so each Engine owns its card type. Only the business-free shape of a pile of items is common (ADR-035).
 
 | ID | Volatility (what may change) | Why independent | Existing boundary? | Containing boundary |
 | --- | --- | --- | --- | --- |
 | V-01 | UI toolkit, form factor and rendering: MAUI, Blazor, future Android, iOS, macOS, theming, localization | Highest rate of change | None | **Clients** (each owns its view models; ADR-027) |
 | V-02 | The set of games, their category, order and availability (additive per shell document) | Games are added without changing other games | None | **Manager.Catalog**, with **Access.Catalog** hiding where the listing comes from |
-| V-03 | How a player's session with one particular game progresses: start, turn flow, restart, hand-over, leave, and what the session view shows | Differs by game (Gin hand-over, card dealing, chain captures) and is expected to change per game | None | One **Manager per game** (`<Game>Session`): `TicTacToeSession`, `CheckersSession`, `ChessSession`, `SolitaireSession`, `GinRummySession`, `FiveCardStudSession` |
-| V-04 | Where and how game state (board, players, piles, hands) is stored: process memory today, durable store later (explicitly deferred scope) | OQ-01 and OQ-02 may be revisited | None | **Access.GameState** (CEO input: a separate Resource Access for game state) |
+| V-03 | How a player's session progresses, independent of which game: start, apply an action, view, start again, leave, save and load state, deal arrangement. Game-specific flow (Gin hand-over, chain captures, pass counting) is a rule and sits in V-05 to V-10 | The lifecycle is the same for every game; the 1:1 Manager per Engine was judged a smell | None | One **Manager.Session**, generic over the game's own types and driving any Engine through the Ifx engine interface (ADR-033) |
+| V-04 | Where and how game state (board, players, piles, hands) is stored: process memory today, durable store later (explicitly deferred scope). Every data store is a Resource Access, even in memory (ADR-031) | OQ-01 and OQ-02 may be revisited | None | **Access.GameState** (CEO input: a separate Resource Access for game state) |
 | V-05 to V-10 | Rules of one game each: Tic-Tac-Toe, Checkers, Chess, Solitaire, Gin Rummy, Five-Card Stud (including pending variants: pass counting, scoring, promotion, betting) | Each rule set changes independently | None | One **Engine** per game (`<Game>Refereeing`), each pure, each with its own contract and objects |
-| V-11 | Randomness source: random in production, seeded or fixture in tests, a future audited shuffler | Determinism needed by tests on both clients (OQ-07) | None | **Util.Randomness** (generic, no business content) |
+| V-11 | Randomness source: random in production, seeded or fixture in tests, a future audited shuffler | Determinism needed by tests on both clients (OQ-07) | None | **Util.Randomness** alone, a Util with no business content and no Ifx abstraction (ADR-032) |
 | V-12 | Hidden-information policy per game (what a viewer may see) | Private-hand rules belong to the game rules | None | The owning **Engine**'s view; the **Manager** passes only what the engine returns |
 | V-13 | Hosting and orchestration: Aspire AppHost, Blazor hosting model, MAUI targets | Infrastructure choices vary independently of behavior | None | **Hosting** projects |
 | V-14 | Accessibility presentation: announcement wording, focus order, non-color cues | Changes with assistive technology and platform | None | Each **Client** (verified against TA-owned wording patterns) |
-| V-15 | Storage and format of the catalog: the list of games and their rules, held as JSON documents (CEO input) | The list and the rules text change at every game release | None | **Access.Catalog** |
+| V-15 | Storage and format of the catalog: the list of games and their rules, held as JSON documents (CEO input); optionally each game's rule parameters (scoring values, pass limits, initial layouts) as opaque text per game (ADR-036) | The list, the rules text and tunable values change at every game release | None | **Access.Catalog** |
+| V-16 | The shape of the game-engine seam and the response envelope: generic interfaces declared once, with no business content | A technical, slow-moving seam; business types stay with their owner | None | **Ifx** (interfaces, abstract generic types, envelopes only; ADR-030, ADR-033, ADR-034, ADR-035) |
 
-Rejected boundaries: a boundary per use case or per screen; a shared "game rules" or "card" library (a similarity, not a volatility; couples games; ADR-022, ADR-025); a single Session Manager with a lowest-common-denominator game contract (a god contract that every game change would touch; ADR-023); a shared presentation project for the two clients (ADR-027); a generic rules Util (business content).
+Rejected boundaries: a boundary per use case or per screen; a shared "game rules" or "card" library carrying suits, ranks, values, rules or outcomes (a similarity, not a volatility; couples games; ADR-022, ADR-030); an Ifx that evaluates rules or implements a provider (an engine in disguise; ADR-030); a shared presentation project for the two clients (ADR-027); a generic rules Util (business content); a rules interpreter driven by catalog JSON (ADR-036).
 
 ## 4. Decomposition
 
@@ -74,12 +78,7 @@ Component types follow `architecture-and-vbd-boundaries`. Engine capabilities ar
 | `suite/component/client/maui` | Client | `vc.Gamer.Client.Maui` | V-01, V-14 | MAUI desktop client (Windows first): catalog and a screen per game | Client AA |
 | `suite/component/client/blazor` | Client | `vc.Gamer.Client.Blazor` | V-01, V-14 | Blazor Web App client: catalog and a screen per game | Client AA |
 | `suite/component/manager/catalog` | Manager | Catalog | V-02 | Lists games with category and availability | Manager AA |
-| `suite/component/manager/tic-tac-toe-session` | Manager | TicTacToeSession | V-03 | Tic-Tac-Toe session use cases | Manager AA |
-| `suite/component/manager/checkers-session` | Manager | CheckersSession | V-03 | Checkers session use cases | Manager AA |
-| `suite/component/manager/chess-session` | Manager | ChessSession | V-03 | Chess session use cases | Manager AA |
-| `suite/component/manager/solitaire-session` | Manager | SolitaireSession | V-03 | Solitaire session use cases, including the deal | Manager AA |
-| `suite/component/manager/gin-rummy-session` | Manager | GinRummySession | V-03, V-12 | Gin Rummy session use cases, deal, hand-over flow | Manager AA |
-| `suite/component/manager/five-card-stud-session` | Manager | FiveCardStudSession | V-03 | Five-Card Stud session use cases, including the deal | Manager AA |
+| `suite/component/manager/session` | Manager | Session | V-03 | One generic Session Manager. `SessionManager<TState, TMove, TView, TOutcome>` runs the session lifecycle for any Engine through the Ifx engine interface and persists through `Access.GameState`. Composition registers one closed instance per game (ADR-033) | Manager AA |
 | `suite/component/engine/tic-tac-toe-refereeing` | Engine | TicTacToeRefereeing | V-05 | Tic-Tac-Toe rules | Engine AA |
 | `suite/component/engine/checkers-refereeing` | Engine | CheckersRefereeing | V-06 | American checkers rules | Engine AA |
 | `suite/component/engine/chess-refereeing` | Engine | ChessRefereeing | V-07 | Standard chess rules | Engine AA |
@@ -88,43 +87,90 @@ Component types follow `architecture-and-vbd-boundaries`. Engine capabilities ar
 | `suite/component/engine/five-card-stud-refereeing` | Engine | FiveCardStudRefereeing | V-10 | Deal, hand ranking, showdown | Engine AA |
 | `suite/component/access/catalog` | Access | Catalog | V-15 | Resource Access that stores the catalog as JSON: the list of games and their rules (display text). Read-only at run time | Access AA |
 | `suite/component/access/game-state` | Access | GameState | V-04 | Separate Resource Access that stores game state (board, players and so on) per session as JSON; in memory today | Access AA |
-| `suite/component/util/randomness` | Util | `vc.Gamer.Util.Randomness` | V-11 | Seeded, fixture and random permutations | Util AA |
+| `suite/component/util/randomness` | Util | `vc.Gamer.Util.Randomness` | V-11 | Seeded, fixture and random arrangements (permutations of 0 to count minus 1) | Util AA |
+| `suite/component/ifx/engines` | Ifx | `vc.Gamer.Ifx.Engines` | V-16 | Declaration only: the generic engine interface `IRefereeingEngine<TState, TMove, TView, TOutcome>` (ADR-033) and `IEngineParametersProvider` with a null default (ADR-036) | Ifx AA |
+| `suite/component/ifx/piles` | Ifx | `vc.Gamer.Ifx.Piles` | V-16 | Abstract generic `Pile<TItem>` with no business information (ADR-035). Present only if the CEO accepts ADR-035 | Ifx AA |
 | `suite/component/hosting/composition` | Hosting | `vc.Gamer.Hosting.Composition` | V-13 | The composition root: registers every component module for both clients and tests | DevOps AA |
 | `suite/component/hosting/apphost` | Hosting | `vc.Gamer.Hosting.AppHost` | V-13 | Aspire AppHost | DevOps AA |
 | `suite/component/hosting/servicedefaults` | Hosting | `vc.Gamer.Hosting.ServiceDefaults` | V-13 | Telemetry, health and resilience defaults for the web host | DevOps AA |
 
 Application Architect owners are roles; the PM assigns them. Each component has exactly one durable AA for Detailed Design and publishes its own contract.
 
-The system has two Resource Access components and they are separate (ADR-029): `Access.Catalog` stores the catalog (games and their rules) as JSON, and `Access.GameState` stores game state. Neither reaches an external service (no accounts or network per CEO decisions): the catalog JSON ships with the application as an embedded resource, and game state is held in process memory and discarded on leaving (OQ-01, OQ-02). Each exists to contain its own volatility (V-15, V-04). **Engines remain pure:** they never call Access, and the rules text held in the catalog is display content only; no engine reads it, and no rule is executed from JSON.
+The system has two Resource Access components and they are separate (ADR-029): `Access.Catalog` stores the catalog (games, their rules and, if ADR-036 is accepted, each game's opaque parameter text) as JSON, and `Access.GameState` stores game state. Every data store is a Resource Access component even when it is in memory; the in-memory implementation is a valid default and no storage implementation lives in Ifx (ADR-031). Neither reaches an external service (no accounts or network per CEO decisions): the catalog JSON ships with the application as an embedded resource, and game state is held in process memory and discarded on leaving (OQ-01, OQ-02). Each exists to contain its own volatility (V-15, V-04). **Engines remain pure:** they never call Access; the Manager passes a game's opaque parameter text to the Engine when it starts a game (ADR-036), and the rules text held in the catalog is display content only. No rule is executed from JSON.
+
+Ifx components are not Engines. The suite-local Ifx holds declarations, null defaults and business-free generic types only (section 5.0), and sits outside the Manager, Engine, Access and Util hierarchy; the universal `vc.Ifx` is an upstream package.
 
 ### 4.2 Engine rules
 
 1. **One pure rules engine per game**: no I/O, clock, random source, static mutable state or UI types. Output depends only on inputs; state is immutable.
-2. An Engine calls no other component. It depends on nothing but the language runtime and, for the response shape, the universal `vc.Ifx` package (ADR-028).
-3. Every Engine owns its own contract, state, view, outcome and rejection reasons, and its own copies of the primitives it needs (square, card, deck, hand). Two engines never share a type.
-4. A new game is a new Engine, a new Session Manager, a catalog row, and client screens. No other game's contract changes.
+2. An Engine calls no other component. It depends on the language runtime, the Ifx engine interface it implements, the Ifx response envelope (ADR-034) and, if adopted, `Ifx.Piles` (ADR-035).
+3. Every Engine owns its own state, move, view, outcome, rejection reasons, and its own card, rank, suit, square and similar business types. Two engines never share a business type.
+4. A new game is a new Engine, a catalog row, one closed registration and client screens. No other game's contract changes and no Manager changes.
 
 ## 5. Structure
+
+### 5.0 Ifx: two layers (ADR-030, ADR-034)
+
+**Layer 1, universal `vc.Ifx` (upstream, read-only).** The suite consumes the pinned `vc.Ifx` package (revision d93da50, framework-lock.json) as a helper library: it never modifies it and a suite ticket cannot authorize upstream changes. What the suite uses from it:
+
+| Use | Verified at the pin | Assumed, to be confirmed |
+| --- | --- | --- |
+| Response envelope: `ComponentResponse<T>` in `vc.Ifx.Component` with `Success`, `ErrorsCollection`, `FaultsCollection`, and `Value`; `Error` (name, code, description, recoverability) and `Fault` in `vc.Ifx.Errors` | Types and members read from git at the pin | Using the response inside pure Engines without side effects; mapping stable rejection reason codes to `Error` names |
+| Other helpers where they fit (text codes in `vc.Ifx.Text`, pagination, temporal) | Namespaces listed in the README | None needed today; the Engines use no clock (`IClock` exists in `vc.Ifx.Temporal` but is not used) |
+| Not used: `ICache`, `IRepository`, providers, proxies, hosting, messaging, secrets | Present at the pin | They would put a storage or I/O capability outside an Access component (ADR-031) |
+
+Verified from git at the pin: package id `vc.Ifx`, version prefix 5.0.6, targets `net10.0` (plus windows and android variants), and the packaged Roslyn analyzers (Engine, Manager, Access and dependency-direction rules). Assumed, not tested: that the `net10.0` package restores and runs from `net11.0` projects, the package feed, and that the analyzers raise no false positive against this design. The EA confirms these.
+
+**Layer 2, suite-local Ifx (`src/ifx`, projects `vc.Gamer.Ifx.*`, owned by the Ifx AA).** For needs specific to this suite that the universal package does not cover. It may consume layer 1.
+
+| May hold | Must not hold |
+| --- | --- |
+| Interfaces, including provider interfaces (declarations only), and a **null provider** as a default (no-op or empty behavior, no business content, no real storage) | Any business information or instance: suits, colors, ranks, values, rules, outcomes, results, scores |
+| Abstract generic types parameterised on a component's own types, with no suit, color, rank or value information | Engine behavior or rule evaluation: Ifx cannot be an Engine |
+| Technical, non-business helpers and envelopes (arrangement lists) | Any real provider implementation (in-memory, JSON, file, database, random): those live in Access or Util components |
+
+Current suite-local content, each subject to the CEO decision in its ADR: `Ifx.Engines` holds the generic engine interface (ADR-033) and `IEngineParametersProvider` with its `NullEngineParametersProvider` default that returns empty text, which means the Engine's code defaults (ADR-036; the real provider is implemented in the `Access.Catalog` service, never in Ifx); `Ifx.Piles` holds the abstract pile (ADR-035). Storage and randomness have no Ifx provider interface: `Access.GameState` and `Util.Randomness` publish their own contracts (ADR-031, ADR-032). A candidate that fails the table goes through Governance `cross-component-reuse` and `ifx-reuse-escalation` as a separate ADR.
+
+### 5.0.1 The generic engine interface (declaration only)
+
+Declared in `Ifx.Engines`; every Engine implements it with its own types. Members, fixed in Detailed Design by the Ifx AA:
+
+| Member | Meaning |
+| --- | --- |
+| `ArrangementSize` | Count of items the Engine needs ordered for a deal (0 for board games, 52 for card games). A plain integer, no business meaning |
+| `Start(parameters, arrangement)` | Returns a new `TState` or a rejection. `parameters` is opaque text (empty means the Engine's defaults; ADR-036); `arrangement` is a list of distinct integers 0 to `ArrangementSize` minus 1 that the Engine maps to its own cards |
+| `StartAgain(state, arrangement)` | New game or, for Gin Rummy, the next hand; rejected while play is in progress |
+| `Apply(state, move)` | The Engine's own `TMove` returns a new state or a rejection with a stable reason code; the old state is untouched |
+| `ViewOf(state, seat)` | The Engine's own `TView` for a seat number (0, 1); hidden-information redaction is the Engine's (ADR-012) |
+| `OutcomeOf(state)` | The Engine's own `TOutcome`, or none while play continues |
+| `Snapshot(state)` and `Restore(text)` | The Engine's own text form of its state and a validating reverse; the Manager stores the text opaquely |
+
+All members are pure and synchronous. Game-specific verbs (place a mark, move a piece, draw, discard, knock, gin, confirm hand-over) are values of the Engine's own `TMove`, not members of the interface.
+
+### 5.0.2 Dependency note for Clients
+
+A Client must construct an Engine's `TMove` and read its `TView`, so it references each game's Engine `.Contract` for those types only; it never calls an Engine. The Manager is the only caller of an Engine (ADR-033). If the CEO prefers no Client-to-Engine type reference, the fallback is per-game Managers (ADR-033).
 
 ### 5.1 Allowed dependency direction (closed hierarchy)
 
 | Caller | May call |
 | --- | --- |
-| Client (MAUI, Blazor) | `Manager.Catalog` and the six `<Game>Session` Manager contracts |
+| Client (MAUI, Blazor) | `Manager.Catalog` and `Manager.Session` (closed per game). Type-only reference to each game's Engine `.Contract` (5.0.2) |
 | Manager.Catalog | `Access.Catalog` |
-| `<Game>Session` Manager | Its own game's Engine contract only; `Access.GameState`; `Access.Catalog` (only to read its own game's rules text for the rules view); `Util.Randomness` (card games) |
-| Engine | Nothing in the suite |
+| Manager.Session | Any Engine through the Ifx engine interface only; `Access.GameState`; `Util.Randomness` (when `ArrangementSize` is above 0); `IEngineParametersProvider` (a null default or the `Access.Catalog` service; ADR-036) |
+| Engine | Nothing in the suite; implements the Ifx engine interface and uses Ifx types |
 | Access | Nothing in the suite |
-| Any | Any Util |
+| Any | Any Util; the universal `vc.Ifx` and the suite-local Ifx declarations and generic types |
 
-No Client to Engine or Access. No Engine to Engine. No Manager to Manager. A consumer references only the owning component's `.Contract` project, never its `.Service`, and never copies its types.
+No Client calls an Engine or Access. No Engine calls an Engine. No Manager calls a Manager. A consumer references only the owning component's `.Contract` project, never its `.Service`, and never copies its types. Ifx is referenced by everyone that implements or consumes its interfaces and calls nothing.
 
 ### 5.2 Ownership and translation
 
 - Each component's `.Contract` project holds its interface, requests, responses, objects, enumerations and reason codes. Nothing else is public.
-- A consumer translates at the boundary: the Manager maps its own request into the Engine's contract objects, and maps the Engine's view and outcome into its own session view and outcome; the Client maps the Manager's view into its own view model. Translation is mechanical and unaltered (SHELL-FR-003: the shell neither alters nor hides a result); a test per Manager proves each mapping is lossless.
-- Duplication is accepted over coupling. Not shared: result, move or action, view, card, rank, suit, deck, hand, square, player or role, rejection, response-of-a-game types.
-- The only suite-wide convention is the response shape (`Success`, `ErrorsCollection`, `FaultsCollection`) required by `contracts-and-public-surface`. It comes from the universal upstream `vc.Ifx` package, not from a suite-local library (ADR-028, CEO decision).
+- **Business objects are never shared and never in Ifx.** Not shared: result, move, view, card, rank, suit, deck order, hand, square, player or role, rejection and outcome types. Each Engine owns its own; duplication across Engines is accepted over coupling.
+- **Manager to Engine** passes the Engine's own types through the generic Manager (`TMove`, `TView`, `TOutcome`), so no translation of game objects happens there; the Manager treats them as opaque. **Manager to Access** translates: the Manager maps its own session record to `Access.GameState` objects (the Engine's snapshot text travels as the opaque board text) and maps `Access.Catalog` objects to its own. **Client to Manager**: the Client maps the Manager's session view to its own view models.
+- Unaltered results (SHELL-FR-003): the Manager returns the Engine's view and outcome unchanged; a test proves it never changes or hides a result.
+- The response envelope (`Success`, `ErrorsCollection`, `FaultsCollection`, from `contracts-and-public-surface`) is the universal `vc.Ifx` `ComponentResponse<T>` (ADR-034).
 
 ### 5.3 Contracts by component
 
@@ -132,37 +178,38 @@ Members are fixed in each component's Detailed Design by its AA. This is the own
 
 | Component | Contract (own operations) | Owned objects |
 | --- | --- | --- |
-| Manager.Catalog | `ListGamesAsync(ct)` | `CatalogEntry` (game key, name, category, availability, planned sequence), `GameCategory` |
-| Access.Catalog | `ListGamesAsync(ct)`, `GetGameAsync(gameKey, ct)` (the JSON catalog document is parsed inside Access) | `CatalogGame` (key, name, category, sequence, shipped flag, `RulesText` sections: heading and paragraphs), `CatalogRulesSection` |
-| Access.GameState | `CreateAsync(gameKey, state, ct)`, `ReadAsync(sessionKey, ct)`, `ReplaceAsync(sessionKey, state, ct)`, `RemoveAsync(sessionKey, ct)` | `GameStateRecord` (`SessionKey`, `GameKey`, `Players` list of `StatePlayer` name and seat, `Board` JSON document text written and read by the owning Manager and never interpreted by Access, `Revision` counter for stale-write rejection), `StatePlayer`, `SessionKey` |
-| Util.Randomness | `CreatePermutation(count)`, `CreateSeededPermutation(count, seed)` | `Permutation` (a list of distinct integers 0 to count minus 1) |
-| Engine `TicTacToeRefereeing` | `Start`, `StartAgain(state)`, `PlaceMark(state, mark, cell)`, `ViewOf(state)`; every Engine also has `Snapshot(state)` and `Restore(snapshot)` (section 5.4.1) | `TicTacToeState`, `TicTacToeMark`, `TicTacToeCell`, `TicTacToeView`, `TicTacToeOutcome`, `TicTacToeRejection` |
-| Engine `CheckersRefereeing` | `Start`, `StartAgain`, `MovePiece(state, from, to)`, `ViewOf` | `CheckersState`, `CheckersSquare`, `CheckersPiece` (man or king), `CheckersSide`, `CheckersView`, `CheckersOutcome`, `CheckersRejection` |
-| Engine `ChessRefereeing` | `Start`, `StartAgain`, `MovePiece(state, from, to)` (queen promotion automatic), `ViewOf` | `ChessState`, `ChessSquare`, `ChessPiece`, `ChessSide`, `ChessView`, `ChessOutcome`, `ChessRejection` |
-| Engine `SolitaireRefereeing` | `Start(deckOrder)`, `StartAgain(state, deckOrder)`, `DrawCard(state)`, `MoveCards(state, source, destination)`, `ViewOf` | `SolitaireState`, `SolitaireCard`, `SolitaireDeckOrder` (a permutation of the engine's canonical 52-card order), `SolitaireView`, `SolitaireOutcome`, `SolitaireRejection` |
-| Engine `GinRummyRefereeing` | `Start(deckOrder)`, `StartNextHand(state, deckOrder)`, `DrawCard(state, source)`, `Discard(state, card)`, `Knock(state, card)`, `Gin(state, card)`, `ConfirmHandOver(state, player)`, `ViewFor(state, viewer)` | `GinRummyState`, `GinRummyCard`, `GinRummyDeckOrder`, `GinRummyHand`, `GinRummyPlayer`, `GinRummyView` (redacted per viewer), `GinRummyHandOutcome`, `GinRummyGameOutcome`, `GinRummyRejection` |
-| Engine `FiveCardStudRefereeing` | `Start(deckOrder)`, `StartAgain(state, deckOrder)`, `ViewOf` | `FiveCardStudState`, `FiveCardStudCard`, `FiveCardStudDeckOrder`, `FiveCardStudHand`, `FiveCardStudRank`, `FiveCardStudView`, `FiveCardStudOutcome` |
-| Manager `<Game>Session` | Game-specific, asynchronous operations in ontology terms, for example `StartSessionAsync(ct)`, `PlaceMarkAsync(sessionId, cell, ct)`, `StartAgainAsync`, `GetViewAsync`, `LeaveSessionAsync`. Card games add `DrawCardAsync`; Gin Rummy adds `DiscardAsync`, `KnockAsync`, `GinAsync`, `ConfirmHandOverAsync`, `StartNextHandAsync`; Solitaire adds `MoveCardsAsync`; board games add `MovePieceAsync` | `<Game>SessionView`, `<Game>SessionOutcome`, `<Game>SessionRejection` and the game's own operand objects (cell, square, card, pile reference) |
+| Manager.Catalog | `ListGamesAsync(ct)`, `GetRulesAsync(gameKey, ct)` | `CatalogEntry` (game key, name, category, availability, planned sequence), `GameCategory`, `RulesSection` |
+| Manager.Session | `ISessionManager<TMove, TView, TOutcome>`: `StartSessionAsync(playerNames, ct)`, `ApplyAsync(sessionId, move, ct)`, `GetViewAsync(sessionId, seat, ct)`, `StartAgainAsync(sessionId, ct)`, `LeaveSessionAsync(sessionId, ct)`. The implementation `SessionManager<TState, TMove, TView, TOutcome>` is closed per game by composition | `SessionView<TView, TOutcome>` (session id, the Engine's own view, the Engine's own outcome or none, revision), `SessionRecord` (its own record that it maps to `Access.GameState`); the game types are the Engines', passed through |
+| Access.Catalog | `ListGamesAsync(ct)`, `GetGameAsync(gameKey, ct)` (the JSON catalog document is parsed inside Access) | `CatalogGame` (key, name, category, sequence, shipped flag, `RulesText` sections, `ParametersText` opaque JSON text per game, never interpreted by Access; ADR-036), `CatalogRulesSection` |
+| Access.GameState | `CreateAsync(gameKey, state, ct)`, `ReadAsync(sessionKey, ct)`, `ReplaceAsync(sessionKey, state, ct)`, `RemoveAsync(sessionKey, ct)`; the default implementation is in memory (ADR-031) | `GameStateRecord` (`SessionKey`, `GameKey`, `Players` list of `StatePlayer` name and seat, `Board` text written and read by the owning Manager and never interpreted by Access, `Revision` counter for stale-write rejection), `StatePlayer`, `SessionKey` |
+| Util.Randomness | `CreatePermutation(count)`, `CreateSeededPermutation(count, seed)` (ADR-032) | `Permutation` (a list of distinct integers 0 to count minus 1) |
+| Ifx.Engines | `IRefereeingEngine<TState, TMove, TView, TOutcome>` (section 5.0.1) and `IEngineParametersProvider` (`GetParametersText(gameKey)`; `NullEngineParametersProvider` returns empty text); declarations and the null default only | none (no business object) |
+| Ifx.Piles | `Pile<TItem>`: abstract, immutable, ordered; count, top, draw, add, build from a canonical list and an arrangement; no card information (ADR-035) | none |
+| Engine `TicTacToeRefereeing` | The interface members; `TMove` carries place mark (mark, cell) | `TicTacToeState`, `TicTacToeMark`, `TicTacToeCell`, `TicTacToeMove`, `TicTacToeView`, `TicTacToeOutcome` |
+| Engine `CheckersRefereeing` | The interface members; `TMove` carries move piece (from, to) | `CheckersState`, `CheckersSquare`, `CheckersPiece` (man or king), `CheckersSide`, `CheckersMove`, `CheckersView`, `CheckersOutcome` |
+| Engine `ChessRefereeing` | The interface members; `TMove` carries move piece (from, to; queen promotion automatic) | `ChessState`, `ChessSquare`, `ChessPiece`, `ChessSide`, `ChessMove`, `ChessView`, `ChessOutcome` |
+| Engine `SolitaireRefereeing` | The interface members; `TMove` carries draw card or move cards (source, destination) | `SolitaireState`, `SolitaireCard`, `SolitaireMove`, `SolitaireView`, `SolitaireOutcome` |
+| Engine `GinRummyRefereeing` | The interface members; `TMove` carries draw card (source), discard, knock, gin and confirm hand-over; `StartAgain` is the next hand or a new game | `GinRummyState`, `GinRummyCard`, `GinRummyHand`, `GinRummyMove`, `GinRummyView` (redacted per seat), `GinRummyOutcome` |
+| Engine `FiveCardStudRefereeing` | The interface members; `TMove` is empty (the deal is the start) | `FiveCardStudState`, `FiveCardStudCard`, `FiveCardStudHand`, `FiveCardStudRank`, `FiveCardStudMove`, `FiveCardStudView`, `FiveCardStudOutcome` |
 
-Operation conventions that are not shared types: Engines are synchronous and pure (CPU-bound, no I/O, no cancellation token); Manager, Access and Catalog operations are asynchronous, end in `Async` and take `CancellationToken` last. Every operation returns the response shape. A rejected action is `Success = false` with an error holding a stable reason code and display text (ontology `game/reject-move`), the session unchanged, and the Manager returns the unchanged view with it. Each Engine's `deckOrder` is a permutation of that engine's own canonical card order, defined in its Detailed Design (rank within suit within suit order). The Engine never shuffles.
+Operation conventions: Engines are synchronous and pure (CPU-bound, no I/O, no cancellation token); Manager and Access operations are asynchronous, end in `Async` and take `CancellationToken` last. Every operation returns the response envelope. A rejected action is `Success = false` with an error holding a stable reason code and display text (ontology `game/reject-move`), the session unchanged, and the Manager returns the unchanged view with it. Each Engine's canonical card order is defined in its Detailed Design (rank within suit within suit order); the arrangement is a list of integers it maps to that order. The Engine never shuffles.
 
 ### 5.4 How the shell discovers games without a god interface
 
-1. **Catalog** is data owned by `Access.Catalog`: a JSON document of games (key, display name, category, planned sequence, shipped flag) and their rules text, parsed inside Access into its own `CatalogGame` objects. `Manager.Catalog` turns the list into its own `CatalogEntry` list, marking unshipped games unavailable. It knows nothing about engines or session Managers. The catalog holds descriptive rules text for display (the rules view, SHELL-FR and per-game rules requirements); it is never executed and no Engine reads it.
-2. Each **Client** owns a screen per game keyed by the catalog game key and a reference to that game's own Manager contract. Selecting an available entry opens that game's screen, which calls that game's `<Game>Session` Manager. A catalog entry that is available but has no screen in a client is shown as unavailable by that client (tested by the catalog-consistency scenario INT-S1).
-3. Each **Session Manager** invokes **its own game's Engine through that Engine's own contract only**, and persists and reloads game state through `Access.GameState`. No Manager sees another game's Engine.
-4. **Hosting.Composition** registers each Engine, Manager and Access in the dependency container for both clients and tests. It adds no contract of its own.
-5. Adding a game: its Engine and Manager (new components), one entry in the catalog JSON, one screen per client, one registration. No existing contract changes.
+1. **Catalog** is data owned by `Access.Catalog`: a JSON document of games (key, display name, category, planned sequence, shipped flag), their rules text and, if ADR-036 is accepted, opaque parameter text, parsed inside Access into its own `CatalogGame` objects. `Manager.Catalog` turns the list into its own `CatalogEntry` list, marking unshipped games unavailable, and serves the rules text. It knows nothing about Engines or `Manager.Session`.
+2. Each **Client** owns a screen per game keyed by the catalog game key. The screen resolves the `ISessionManager<TMove, TView, TOutcome>` closed over that game's own Engine types. A catalog entry that is available but has no screen in a client is shown as unavailable by that client (INT-S1).
+3. **Manager.Session** drives the Engine through the Ifx engine interface only; it does not know which game it runs beyond its closed type arguments and game key. It persists and reloads state through `Access.GameState`.
+4. **Hosting.Composition** registers each Engine as `IRefereeingEngine<...>`, closes `SessionManager<...>` per game, and registers Access and Util. It adds no contract.
+5. Adding a game: its Engine (new component), one entry in the catalog JSON, one closed registration, one screen per client. No existing contract changes and the Manager does not change.
 
 ### 5.4.1 Game state persistence and Engine purity
 
-Engines stay pure and never call Access. The Manager is the only caller of `Access.GameState` for its game and does this translation at its boundary:
+Engines stay pure and never call Access. The Manager is the only caller of `Access.GameState` and:
 
-1. **Save.** After an Engine call succeeds, the Manager asks the Engine for its own `Snapshot(state)`, a plain-data object (board or piles, players, turn, counters, deck remainder) owned by the Engine. The Manager maps it to its own `<Game>SessionSnapshot`, serializes that to JSON text, and sends it as `GameStateRecord.Board` with the players to `Access.GameState` (`CreateAsync` or `ReplaceAsync`).
-2. **Load.** The Manager reads the record, deserializes its own snapshot, maps it to the Engine's snapshot object, and calls the Engine's `Restore(snapshot)`, which validates it and returns an engine state or a rejection. Access never interprets the JSON, so it never needs a game's types.
-3. Every Engine therefore adds `Snapshot(state)` and `Restore(snapshot)` to its own contract, and its own snapshot object. This does not share any type; the JSON shape is the Manager's own and is versioned by the Manager.
-4. The record `Revision` rises on each replace; a stale replace is rejected by Access (second window, double submit).
-5. Discard on leaving (OQ-01) is `Access.GameState.RemoveAsync`; nothing outlives the process (OQ-02). A future durable store changes only `Access.GameState`.
+1. **Save.** After `Apply`, `Start` or `StartAgain` succeeds, the Manager calls the Engine's `Snapshot(state)` (text, owned and versioned by the Engine) and sends it as `GameStateRecord.Board` with the player names to `Access.GameState` (`CreateAsync` or `ReplaceAsync`). It stores nothing for a rejection.
+2. **Load.** The Manager reads the record and calls the Engine's `Restore(text)`, which validates it and returns a state or a rejection. Access never interprets the text, so it needs no game type.
+3. The record `Revision` rises on each replace; a stale replace is rejected by Access (second window, double submit).
+4. Discard on leaving (OQ-01) is `Access.GameState.RemoveAsync`; nothing outlives the process (OQ-02). A future durable store changes only `Access.GameState` (ADR-031).
 
 ### 5.5 Project layout
 
@@ -173,28 +220,30 @@ docs/docs.csproj
 src/client/desktop/vc.Gamer.Client.Maui
 src/client/web/vc.Gamer.Client.Blazor
 src/component/manager/vc.Gamer.Manager.Catalog.{Contract,Service}
-src/component/manager/vc.Gamer.Manager.<Game>Session.{Contract,Service}   six games
+src/component/manager/vc.Gamer.Manager.Session.{Contract,Service}        generic, closed per game by composition
 src/component/engine/vc.Gamer.Engine.<Game>Refereeing.{Contract,Service}  six games
 src/component/access/vc.Gamer.Access.{Catalog,GameState}.{Contract,Service}   (Catalog embeds its JSON document)
 src/hosting/vc.Gamer.Hosting.{Composition,AppHost,ServiceDefaults}
+src/ifx/vc.Gamer.Ifx.Engines                                        suite-local Ifx, declarations and null defaults
+src/ifx/vc.Gamer.Ifx.Piles                                          only if ADR-035 is accepted
 src/util/vc.Gamer.Util.Randomness                                   (exception E-2)
-tests/unit/{client,component,hosting}
+tests/unit/{client,component,ifx,hosting}
 tests/integration
 ```
 
-There is no `src/ifx` and no shared client folder. The single layout exception is **E-2** (`src/util`, because the default layout has no Util location), recorded in ADR-020. Each unit test project mirrors one component and references only that component's `.Contract` and `.Service`.
+There is no shared client folder. `src/ifx` is the default layout's suite-local Ifx location; it holds only the two layers' suite-local part (section 5.0). The single layout exception is **E-2** (`src/util`, because the default layout has no Util location), recorded in ADR-020. Each unit test project mirrors one component and references only that component's `.Contract` and `.Service`. The universal `vc.Ifx` is a NuGet package, not a project in the solution.
 
 ### 5.6 Language and code constraints
 
-.NET per `global.json` (SDK 11.0.100); libraries target `net11.0`; C# 14 pinned (`LangVersion` 14); nullable enabled. No underscore-prefixed private fields. Every asynchronous method ends in `Async` and takes a `CancellationToken` as its last parameter. Constructor order: logger first, component dependencies, then framework dependencies. Handler placement under `Internal/Handlers`. Component responses use the response shape (ADR-028). One namespace per project root, file-scoped, one top-level type per file, `vc.` prefix.
+.NET per `global.json` (SDK 11.0.100); libraries target `net11.0`; C# 14 pinned (`LangVersion` 14); nullable enabled. No underscore-prefixed private fields. Every asynchronous method ends in `Async` and takes a `CancellationToken` as its last parameter. Constructor order: logger first, component dependencies, then framework dependencies. Handler placement under `Internal/Handlers`. Component responses use the Ifx response shape from the universal `vc.Ifx` (`ComponentResponse<T>` with `Success`, `ErrorsCollection`, `FaultsCollection`; ADR-034). One namespace per project root, file-scoped, one top-level type per file, `vc.` prefix.
 
 ## 6. Composition (summary)
 
 Full ordered sequences are in [interactions](interactions.md). In outline:
 
 1. A client calls `Manager.Catalog.ListGamesAsync`, shows each game once, and opens the selected game's screen.
-2. The screen calls its game's Manager. The Manager creates or loads the game-state record through `Access.GameState` (translating through its engine's `Snapshot` and `Restore`), asks `Util.Randomness` for a permutation when the game deals cards, calls its own Engine, saves the new state, and returns its own session view.
-3. The client renders only its Manager's session view. Parity (SHELL-AC-07) is verified by the harness comparing what each client shows with that Manager's session view; it is not a property of shared presentation code.
+2. The screen resolves its game's closed `ISessionManager`. The Manager creates or loads the game-state record through `Access.GameState` (the Engine's `Snapshot` text and `Restore`), asks `Util.Randomness` for an arrangement when the Engine needs one, calls the Engine through the Ifx interface, saves the new state, and returns the session view with the Engine's own view.
+3. The client renders only the Manager's session view. Parity (SHELL-AC-07) is verified by the harness comparing what each client shows with that session view; it is not a property of shared presentation code.
 
 ### 6.1 Client composition
 
@@ -222,7 +271,7 @@ Proposed by the SA for EA and PO confirmation (inventory U-1). Measures are veri
 | Q-10 Observability | Structured logging and OpenTelemetry through `ServiceDefaults` for the web host; no game state beyond key and outcome in logs | DevOps AA |
 | Q-11 Build | Warnings as errors, nullable, central package management, deterministic builds, `Test-CSharpLayout` layout check | Standards |
 | Q-12 Extensibility | Adding a game adds components and rows and changes no existing component's contract (section 5.4) | Contract-surface regression: no published contract of another component changes |
-| Q-13 Ownership | No project references a `.Service` of another component, and no two components share a type; each component's contract compiles in isolation | Reference-graph test and contract-isolation build (verification design VT-S-01, VT-S-04) |
+| Q-13 Ownership | No project references a `.Service` of another component, and no two components share a business type; the suite-local Ifx holds no business type, engine behavior or real provider; each component's contract compiles in isolation | Reference-graph test, Ifx content scan and contract-isolation build (verification design VT-S-01, VT-S-04, VT-S-05) |
 
 ## 8. Technology decisions and choices needed from the EA
 
@@ -231,11 +280,11 @@ Proposed by the SA for EA and PO confirmation (inventory U-1). Measures are veri
 | .NET | SDK 11.0.100 per `global.json` | Confirm |
 | MAUI target | Windows only first; Android, iOS, macOS deferred (shell document) | Confirm and record MAUI version |
 | Blazor hosting model | Blazor Web App, interactive server (ADR-009) | Confirm or select WebAssembly |
-| Response shape | Universal upstream `vc.Ifx` package (ADR-028) | Confirm the pinned revision is obtainable, or approve per-component response types |
+| Response shape and helpers | Universal upstream `vc.Ifx` consumed as a helper library (ADR-034). Verified at pin d93da50: package `vc.Ifx`, version prefix 5.0.6, targets `net10.0` (consumable from `net11.0`) | Confirm the package source and the net10.0-to-net11.0 consumption, and that the packaged analyzers' Engine, Manager and Access rules agree with this design |
 | Aspire | AppHost with ServiceDefaults; version aligned to SDK | Record version |
 | Supported browsers | Evergreen desktop browsers | Record |
 | Test frameworks | As recorded by TA | TA |
 
 ## 9. Impacted components and downstream information
 
-Impacted components: all new. The PM needs: the component list (section 4.1), contract publication order per component (each component publishes its own contract before its service, and a consumer waits only for the contracts it calls: Engine and Access and Util contracts, then the Manager that calls them, then the clients), and the open items in [validation](validation.md). Delivery order is in the [project plan](../plan/project-plan.md). Test Architect impact: contract tests per owning component, fixture permutations, perft, the parity harness comparing each client with its Manager's session view, keyboard and screen-reader scenarios per client.
+Impacted components: all new. The PM needs: the component list (section 4.1), contract publication order per component (the suite-local Ifx declarations first, since every Engine implements them; then each component publishes its own contract before its service, and a consumer waits only for the contracts it calls: Engine and Access and Util contracts, then the Manager that calls them, then the clients), and the open items in [validation](validation.md). Delivery order is in the [project plan](../plan/project-plan.md). Test Architect impact: contract tests per owning component, fixture permutations, perft, the parity harness comparing each client with its Manager's session view, keyboard and screen-reader scenarios per client.
