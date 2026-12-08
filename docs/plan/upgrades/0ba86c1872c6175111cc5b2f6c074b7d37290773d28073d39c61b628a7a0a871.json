@@ -1,0 +1,7 @@
+{
+  "suiteId": "5a153ec3-5a64-44d0-8f16-156374c45602",
+  "from": "0ba86c1872c6175111cc5b2f6c074b7d37290773d28073d39c61b628a7a0a871",
+  "to": "cd6a1a3c719fb84571b94ae05c9375e14363fb445e330717e057374a1a07d306",
+  "decision": "gamer/upgrade/framework-7e745a7@1",
+  "previous": "{\n  \"schemaVersion\": 1,\n  \"repositories\": {\n    \"governance\": {\n      \"repository\": \"visionarycoder/vc.Governance\",\n      \"revision\": \"48f5ee46546a3bcc93b8ddfe1cbd03fcac830f20\"\n    },\n    \"ifx\": {\n      \"repository\": \"visionarycoder/vc.Ifx\",\n      \"revision\": \"115bce5faaf726868769639fb2fce254610ecd41\"\n    },\n    \"agentic\": {\n      \"repository\": \"visionarycoder/vc.Agentic\",\n      \"revision\": \"df76c930e7df42a42210d072a0c95ff7e807775c\"\n    }\n  }\n}\n"
+}

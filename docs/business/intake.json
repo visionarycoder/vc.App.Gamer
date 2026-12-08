@@ -2,8 +2,33 @@
   "schemaVersion": 1,
   "inputs": [
     {
+      "path": "docs/business/requirements/checkers.md",
+      "sha256": "026920d36e7badc9cc55ea5e411c008f5ac14864ae7c61e2df1c554ed9fdcecf",
+      "classification": "original-input"
+    },
+    {
+      "path": "docs/business/requirements/chess.md",
+      "sha256": "b171374b81edf3060a58cd8a727e5f8c65207320d6c21c6d819228894b042387",
+      "classification": "original-input"
+    },
+    {
+      "path": "docs/business/requirements/five-card-stud.md",
+      "sha256": "e919dfec85d47a62f238ae6088e2fa302ea474752de674f811b28ea9a12f9064",
+      "classification": "original-input"
+    },
+    {
       "path": "docs/business/requirements/gamer-shell.md",
       "sha256": "60ab321f24166b8bcd8fcfd4f0418e46897782a95a793745f8c6c36ae6f50b93",
+      "classification": "original-input"
+    },
+    {
+      "path": "docs/business/requirements/gin-rummy.md",
+      "sha256": "535b1da60366c06cd31061b383ed4e623326e66d565849d437cd5ae4b81298ac",
+      "classification": "original-input"
+    },
+    {
+      "path": "docs/business/requirements/solitaire.md",
+      "sha256": "7559c9289a23baa712d2ea2fc3ccb1227a060dbef748b8a230fe0845128831bf",
       "classification": "original-input"
     },
     {
