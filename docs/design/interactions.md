@@ -3,14 +3,14 @@ title: Gamer component interactions
 address: suite/design/interactions
 owner: agent/sa
 status: draft
-version: 0.4.0
-last_updated: 2026-12-08
+version: 0.3.0
+last_updated: 2026-12-07
 tags: [gamer, design, composition, interactions]
 ---
 
 # Gamer component interactions
 
-Ordered interactions that satisfy each use case, following `method/system-design/composition`. Components and addresses are in the [system design](system-design.md); decisions are in [decisions](decisions.md). Requirement IDs are traced in [validation](validation.md). Nouns and verbs resolve to the draft [ontology](../business/ontology.md) (0.6.0) at revision 1.
+Ordered interactions that satisfy each use case, following `method/system-design/composition`. Components and addresses are in the [[system-design|system design]]; decisions are in [[decisions|decisions]]. Requirement IDs are traced in [[validation|validation]]. Nouns and verbs resolve to the draft [[ontology|ontology]] (0.6.0) at revision 1.
 
 Revision 0.4.0 (2026-12-08) rechecks against Governance a829ee5: the generic engine interface call (ADR-033) and the parameters provider (ADR-036) conflict with the IFX scope wording (system design 5.0.3, C-1 and C-2). The sequences below are the CEO-ruled baseline. Under F-1 each step "Manager.Session calls the Engine through the Ifx interface" becomes "the `<Game>Session` Manager calls its Engine's own contract", and under F-3 the "parameters provider" step becomes "Manager.Session calls `Access.Catalog.GetGameAsync` and reads `ParametersText`"; all other steps are unchanged. The Client-to-Engine type-only reference is IX-09 in the boundary type inventory (5.7).
 
@@ -103,6 +103,72 @@ Common pattern for every game verb:
 ## INT-S1 Catalog consistency (integration check)
 
 1. Composition registers one closed `SessionManager` and one Engine per shipped game. The check lists the catalog through `CatMgr` and, for each available entry, asserts that a closed Manager for that key is registered and that each client has a screen for it. Unavailable entries must have neither in the shipped build. A mismatch fails the check. This replaces any central game registry.
+
+## Session lifecycle activity diagrams
+
+Mermaid activity diagrams for the common gameplay loop. Step names match the INT sections above.
+
+### Start a session (INT-02)
+
+```mermaid
+flowchart TD
+    S([Start]) --> A[Client opens the game screen and resolves the closed ISessionManager]
+    A --> B[SesMgr.StartSessionAsync with player names]
+    B --> C{Engine ArrangementSize above 0?}
+    C -- yes --> D[Rnd creates a permutation of that size]
+    C -- no --> E[Board games skip the arrangement]
+    D --> F[Read parameter text from Access.Catalog]
+    E --> F
+    F --> G[Eng.Start with parameters and arrangement]
+    G --> H{Engine accepted start?}
+    H -- yes --> I[Eng.Snapshot, then StateAcc.CreateAsync]
+    I --> J[Return SessionView with session id, Engine view and outcome]
+    H -- no --> K[Return rejection with reason code, nothing stored]
+    J --> Z([End])
+    K --> Z
+```
+
+### Perform a game action (INT-03)
+
+```mermaid
+flowchart TD
+    S([Start]) --> A[One gesture becomes one ApplyAsync call carrying the Engine move value]
+    A --> B[SesMgr reads the stored record and Eng.Restore]
+    B --> C{Stored state restores?}
+    C -- no --> D[Return fault, storage unchanged]
+    C -- yes --> E[Eng.Apply with state and move]
+    E --> F{Engine accepts the move?}
+    F -- no --> G[Store nothing]
+    G --> H[Return rejection with the stable reason code and unchanged view]
+    F -- yes --> I[Eng.Snapshot, then StateAcc.ReplaceAsync with the revision read]
+    I --> J{Revision current?}
+    J -- no --> K[Return rejection with the current view]
+    J -- yes --> L[Return Success with the Engine view and outcome]
+    D --> M[Client renders the view and announces turn changes]
+    H --> M
+    K --> M
+    L --> M
+    M --> Z([End])
+```
+
+### Finish, start again, leave (INT-04, INT-05, INT-06)
+
+```mermaid
+flowchart TD
+    S([Start]) --> A[An accepted action leaves a state whose outcome reports a finished game]
+    A --> B[SesMgr returns the Engine outcome unchanged, pass-through]
+    B --> C[Client displays the result and keeps the final board visible]
+    C --> D{Player choice?}
+    D -- start again --> E[SesMgr.StartAgainAsync]
+    E --> F[Eng.StartAgain rejects while a game is in progress]
+    F --> G[Fresh state, fresh arrangement when ArrangementSize is above 0]
+    G --> H[Replace the stored record under the same session id]
+    D -- leave --> I[SesMgr.LeaveSessionAsync]
+    I --> J[StateAcc.RemoveAsync, nothing persists]
+    J --> K[Navigate to the catalog, INT-01]
+    H --> Z([End])
+    K --> Z
+```
 
 ## Per-game use case sequences
 

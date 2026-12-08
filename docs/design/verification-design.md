@@ -3,9 +3,9 @@ title: Gamer verification design
 address: suite/design/verification-design
 owner: agent/ta
 status: draft
-version: 0.4.0
-last_updated: 2026-12-08
-tags: [gamer, design, verification]
+version: 0.3.0
+last_updated: 2026-12-07
+tags: [gamer, design, verification, ta]
 ---
 
 # Gamer verification design
@@ -22,9 +22,9 @@ Written by the TA role under the verification workflow pinned at Governance a829
 
 | Input | Revision | State |
 | --- | --- | --- |
-| [Ontology](../business/ontology.md) | 0.6.0, entries at revision 1 | Draft, not approved, no digest |
-| [Requirements inventory](../business/requirements-inventory.md) and seven requirement documents | 0.2.3 and drafts 0.1.x | Draft |
-| [System design](system-design.md), [interactions](interactions.md), [decisions](decisions.md), [validation](validation.md) | 0.4.0 | Draft, SA owned |
+| [[ontology|Ontology]] | 0.6.0, entries at revision 1 | Draft, not approved, no digest |
+| [[requirements-inventory|Requirements inventory]] and seven requirement documents | 0.2.3 and drafts 0.1.x | Draft |
+| [[system-design|System design]], [[interactions|interactions]], [[decisions|decisions]], [[validation|validation]] | 0.4.0 | Draft, SA owned |
 | Unit-testing, integration-support and definition-of-done standards | Governance a829ee5 | Pinned, read-only |
 
 Expected outcomes below follow the ontology resolutions, not the unresolved wording in the original acceptance rows. Where an original row says "documented choice" (GIN-AC-02, GIN-AC-03, SOL-AC-02, CHK-AC-07, CHS-AC-06) the test design states the resolved outcome and cites the OQ and ADR. A change of any resolved rule invalidates the marked tests (section 10).
@@ -65,7 +65,7 @@ Expected outcomes below follow the ontology resolutions, not the unresolved word
 
 ## 4. Test infrastructure
 
-Owned by the TA, implemented by Test Developers, delivered in increment 1 (see [project plan](../plan/project-plan.md)). There is **no shared test kit**: no common abstract suite, no shared fakes library, no shared game fixtures project. Shared infrastructure is limited to the test framework, the coverage tool and CI configuration. Fixtures are data files owned by the TA and each test project reads only its own component's fixture folder.
+Owned by the TA, implemented by Test Developers, delivered in increment 1 (see [[project-plan|project plan]]). There is **no shared test kit**: no common abstract suite, no shared fakes library, no shared game fixtures project. Shared infrastructure is limited to the test framework, the coverage tool and CI configuration. Fixtures are data files owned by the TA and each test project reads only its own component's fixture folder.
 
 ### 4.1 Contract test checklist per owning component
 

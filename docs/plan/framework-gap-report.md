@@ -4,6 +4,8 @@ address: suite/plan/framework-gap-report-2
 owner: agent/pm
 status: draft
 version: 0.3.0
+last_updated: 2026-12-08
+tags: [gamer, plan, framework, gaps]
 ---
 
 # Framework gap report 2

@@ -5,7 +5,7 @@ owner: agent/po
 status: draft
 version: 0.1.1
 last_updated: 2026-12-04
-tags: [gamer, requirements, tic-tac-toe]
+tags: [gamer, tic-tac-toe, requirements]
 ---
 
 # Tic-Tac-Toe requirements

@@ -3,14 +3,14 @@ title: Gamer requirements inventory
 address: suite/business/requirements-inventory
 owner: agent/po
 status: draft
-version: 0.2.4
-last_updated: 2026-12-08
+version: 0.2.3
+last_updated: 2026-12-07
 tags: [gamer, requirements, inventory]
 ---
 
 # Gamer requirements inventory
 
-PO inventory of every original outcome and requirement ID in the seven documents indexed by [intake.json](intake.json), prepared for the requirements review in the project-delivery workflow. Originals are preserved unchanged; nothing is revised, removed or deferred here. Terms are defined in the draft [ontology](ontology.md) and its open questions (OQ-nn). The dispositions below are PO proposals; none is a decision until the owner records it. On 2026-12-07 the CEO decided OQ-01, OQ-02, OQ-08, OQ-10, OQ-14, OQ-16, OQ-17, OQ-18 and OQ-19, and the PO proposed a resolution for every other open question; all are recorded in the ontology Resolutions section (version 0.6.0). The later OQ-16 decision limits Solitaire to 3 passes through the stock (SOL-BR-002 recycle limit, SOL-AC-02, SOL-AC-06 stuck). The CEO rulings on component ownership and Ifx restrict the suite-local Ifx direction of GAM-SH-003 to a suite-local Ifx with no business content plus the universal `vc.Ifx` helper library. CEO approval of the ontology is pending. No target is inferred: a missing target is `unresolved`.
+PO inventory of every original outcome and requirement ID in the seven documents indexed by [intake.json](intake.json), prepared for the requirements review in the project-delivery workflow. Originals are preserved unchanged; nothing is revised, removed or deferred here. Terms are defined in the draft [[ontology|ontology]] and its open questions (OQ-nn). The dispositions below are PO proposals; none is a decision until the owner records it. On 2026-12-07 the CEO decided OQ-01, OQ-02, OQ-08, OQ-10, OQ-14, OQ-16, OQ-17, OQ-18 and OQ-19, and the PO proposed a resolution for every other open question; all are recorded in the ontology Resolutions section (version 0.6.0). The later OQ-16 decision limits Solitaire to 3 passes through the stock (SOL-BR-002 recycle limit, SOL-AC-02, SOL-AC-06 stuck). The CEO rulings on component ownership and Ifx restrict the suite-local Ifx direction of GAM-SH-003 to a suite-local Ifx with no business content plus the universal `vc.Ifx` helper library. CEO approval of the ontology is pending. No target is inferred: a missing target is `unresolved`.
 
 Application: **Gamer** (one application, the shell). Features: Shell, Tic-Tac-Toe, Checkers, Solitaire, Gin Rummy, Five-Card Stud, Chess. Acceptance IDs (AC) verify the rules in the same row. Two defects in the originals are recorded in OQ-05: TTT acceptance IDs are unprefixed, and GAM-TR-001 to GAM-TR-003 are defined in both the shell and Tic-Tac-Toe documents.
 
@@ -85,4 +85,4 @@ Applicable notes. Behavior: journeys and acceptance in the IDs above. Terminolog
 
 ## Rule-level questions
 
-Conflicts and ambiguities in the originals are tracked in the [ontology](ontology.md) open questions. All are answered in its Resolutions section: CEO decided OQ-01, OQ-02, OQ-08, OQ-10, OQ-14, OQ-16, OQ-17, OQ-18 and OQ-19; PO proposed OQ-03 to OQ-07, OQ-09, OQ-11 to OQ-13, OQ-15 and OQ-20. Dependent design work may proceed on the draft; CEO approval of the ontology is still required before the System Design is approved.
+Conflicts and ambiguities in the originals are tracked in the [[ontology|ontology]] open questions. All are answered in its Resolutions section: CEO decided OQ-01, OQ-02, OQ-08, OQ-10, OQ-14, OQ-16, OQ-17, OQ-18 and OQ-19; PO proposed OQ-03 to OQ-07, OQ-09, OQ-11 to OQ-13, OQ-15 and OQ-20. Dependent design work may proceed on the draft; CEO approval of the ontology is still required before the System Design is approved.

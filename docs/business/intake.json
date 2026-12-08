@@ -18,7 +18,7 @@
     },
     {
       "path": "docs/business/requirements/gamer-shell.md",
-      "sha256": "60ab321f24166b8bcd8fcfd4f0418e46897782a95a793745f8c6c36ae6f50b93",
+      "sha256": "8aac0704d4f8c75743792ad647a7b0847cfe701b7e545aad6b8ae9dae058105c",
       "classification": "original-input"
     },
     {
@@ -33,7 +33,7 @@
     },
     {
       "path": "docs/business/requirements/tic-tac-toe.md",
-      "sha256": "2295f5cb6055699b65e89179bf6a8cddb3528df70ae64a80e39d9be173c81c99",
+      "sha256": "627acf7e2a5fe38098ea6e16f7999848e7365d51d6f80caa009f3879e42fdebd",
       "classification": "original-input"
     }
   ]

@@ -3,14 +3,14 @@ title: Gamer architecture decisions
 address: suite/design/decisions
 owner: agent/sa
 status: draft
-version: 0.4.0
-last_updated: 2026-12-08
+version: 0.3.0
+last_updated: 2026-12-07
 tags: [gamer, design, adr]
 ---
 
 # Gamer architecture decisions
 
-ADR list for the [system design](system-design.md). Each record has an ID, status, context, decision and consequences. Status `proposed` means SA proposed and awaiting CEO or EA confirmation (the CEO waived independent approval and acts as approver). Status `applied` means the decision implements a CEO decision of 2026-12-07 recorded in the [ontology](../business/ontology.md) Resolutions. Items marked **CEO review** are those the SA chose beyond what the CEO decided. **Revision 0.2.0** applied the CEO ruling that each component owns its own contracts and objects and the CEO input of two separate Resource Access components. **Revision 0.3.0** applies the CEO Ifx rulings: global interfaces are allowed and business objects are not (ADR-030), storage is always an Access (ADR-031), randomness is a Util (ADR-032), the four evaluations for CEO decision (ADR-033 to ADR-036), two Ifx layers, and null provider defaults. History is kept: ADR-001, 003 to 008 and 023 and 028 are superseded, and ADR-010, 011, 017, 019, 020, 022, 024, 025, 026, 027 and 029 are amended as marked. Status `superseded` text is retained unchanged for history. **Revision 0.4.0 (2026-12-08)** rechecks the ADRs against re-pinned Governance a829ee5: ADR-033 and ADR-036 are marked `conflicts with Governance` with a conforming fallback, ADR-035 is conditional, ADR-034's shape is mandated by Governance, and ADR-037 records the review. No CEO ruling was changed.
+ADR list for the [[system-design|system design]]. Each record has an ID, status, context, decision and consequences. Status `proposed` means SA proposed and awaiting CEO or EA confirmation (the CEO waived independent approval and acts as approver). Status `applied` means the decision implements a CEO decision of 2026-12-07 recorded in the [[ontology|ontology]] Resolutions. Items marked **CEO review** are those the SA chose beyond what the CEO decided. **Revision 0.2.0** applied the CEO ruling that each component owns its own contracts and objects and the CEO input of two separate Resource Access components. **Revision 0.3.0** applies the CEO Ifx rulings: global interfaces are allowed and business objects are not (ADR-030), storage is always an Access (ADR-031), randomness is a Util (ADR-032), the four evaluations for CEO decision (ADR-033 to ADR-036), two Ifx layers, and null provider defaults. History is kept: ADR-001, 003 to 008 and 023 and 028 are superseded, and ADR-010, 011, 017, 019, 020, 022, 024, 025, 026, 027 and 029 are amended as marked. Status `superseded` text is retained unchanged for history. **Revision 0.4.0 (2026-12-08)** rechecks the ADRs against re-pinned Governance a829ee5: ADR-033 and ADR-036 are marked `conflicts with Governance` with a conforming fallback, ADR-035 is conditional, ADR-034's shape is mandated by Governance, and ADR-037 records the review. No CEO ruling was changed.
 | ID | Title | Status |
 | --- | --- | --- |
 | ADR-001 | Volatility-based component set | **superseded by ADR-023** |
@@ -55,7 +55,7 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
 
 - **Status:** superseded by ADR-023 (revision 0.2.0). Retained for history.
 - **Context:** Seven requirement documents invite one component per game or screen.
-- **Decision:** Decompose by volatility ([system design](system-design.md) section 3): Clients, a Catalog Manager and a Session Manager, six Engines, one Access, one Util and Ifx. No Manager per game.
+- **Decision:** Decompose by volatility ([[system-design|system design]] section 3): Clients, a Catalog Manager and a Session Manager, six Engines, one Access, one Util and Ifx. No Manager per game.
 - **Consequences:** Adding a game touches an Engine, catalog metadata, client presentation and composition only. The Managers stay unchanged.
 
 ## ADR-002 One pure, immutable, synchronous rules engine per game
@@ -185,7 +185,7 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
 ## ADR-020 Solution layout exceptions
 
 - **Status:** amended by ADR-027: E-1 is withdrawn; only E-2 (`src/util`) remains.
-- **Decision:** Exceptions E-1 (`src/client/shared`) and E-2 (`src/util`), see [system design](system-design.md) section 5.4.
+- **Decision:** Exceptions E-1 (`src/client/shared`) and E-2 (`src/util`), see [[system-design|system design]] section 5.4.
 - **Consequences:** The initializer skill and solution file must include these folders.
 
 ## ADR-021 Solitaire three-pass stock and stuck detection

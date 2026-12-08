@@ -3,14 +3,14 @@ title: Gamer design validation and traceability
 address: suite/design/validation
 owner: agent/sa
 status: draft
-version: 0.4.0
-last_updated: 2026-12-08
+version: 0.3.0
+last_updated: 2026-12-07
 tags: [gamer, design, validation, traceability]
 ---
 
 # Gamer design validation and traceability
 
-Design validation per `method/system-design/design-validation` for the [system design](system-design.md) revision 0.4.0, with the [interactions](interactions.md) and [decisions](decisions.md). Component abbreviations: **Cl** the two clients (each with its own presentation); **Cat** `Manager.Catalog`; **Ses-X** the generic `Manager.Session` closed over game X's Engine types (one component, ADR-033); **Eng-X** the Engine of game X (TTT, CHK, CHS, SOL, GIN, FCS); **AccC** `Access.Catalog` (catalog JSON); **AccG** `Access.GameState`; **Rnd** `Util.Randomness`; **Ifx** the suite-local Ifx (`Ifx.Engines`, `Ifx.Piles`); **vcIfx** the universal upstream `vc.Ifx`; **Host** hosting and composition. Revision 0.3.0 replaces the per-game Managers and the no-Ifx rule with one generic Manager and two Ifx layers (ADR-030 to ADR-036). Revision 0.4.0 rechecks against Governance a829ee5 (ADR-037).
+Design validation per `method/system-design/design-validation` for the [[system-design|system design]] revision 0.4.0, with the [[interactions|interactions]] and [[decisions|decisions]]. Component abbreviations: **Cl** the two clients (each with its own presentation); **Cat** `Manager.Catalog`; **Ses-X** the generic `Manager.Session` closed over game X's Engine types (one component, ADR-033); **Eng-X** the Engine of game X (TTT, CHK, CHS, SOL, GIN, FCS); **AccC** `Access.Catalog` (catalog JSON); **AccG** `Access.GameState`; **Rnd** `Util.Randomness`; **Ifx** the suite-local Ifx (`Ifx.Engines`, `Ifx.Piles`); **vcIfx** the universal upstream `vc.Ifx`; **Host** hosting and composition. Revision 0.3.0 replaces the per-game Managers and the no-Ifx rule with one generic Manager and two Ifx layers (ADR-030 to ADR-036). Revision 0.4.0 rechecks against Governance a829ee5 (ADR-037).
 
 ## Validation checklist
 
@@ -160,7 +160,7 @@ Parity acceptance for every game (CHK-AC-08, SOL-AC-07, GIN-AC-07, FCS-AC-05, CH
 | ID | Item | Owner |
 | --- | --- | --- |
 | V-1 | CEO approves the ontology; the design then cites entry digests and the validation check on ontology resolution closes | CEO and PO |
-| V-2 | CEO reviews the SA choices marked **CEO review** or **CEO decision needed** in [decisions](decisions.md): ADR-009, 016 (Gin and undercut totals, empty-stock timing), 021 (Solitaire three-pass interpretation), 027 (no shared presentation), 029 (opaque JSON board in one `Access.GameState` or one state Access per game), 033 (one generic Session Manager and Ifx engine interface, or per-game Managers; **conflicts with Governance, C-1**), 034 (use of the `vc.Ifx` package; the shape is Governance-mandated), 035 (abstract pile in Ifx; conditional, rename, C-3), 036 (engine parameters from catalog JSON; the Ifx provider and null default conflict, C-2); ADR-032 (Util-only randomness) is an SA choice to confirm | CEO |
+| V-2 | CEO reviews the SA choices marked **CEO review** or **CEO decision needed** in [[decisions|decisions]]: ADR-009, 016 (Gin and undercut totals, empty-stock timing), 021 (Solitaire three-pass interpretation), 027 (no shared presentation), 029 (opaque JSON board in one `Access.GameState` or one state Access per game), 033 (one generic Session Manager and Ifx engine interface, or per-game Managers; **conflicts with Governance, C-1**), 034 (use of the `vc.Ifx` package; the shape is Governance-mandated), 035 (abstract pile in Ifx; conditional, rename, C-3), 036 (engine parameters from catalog JSON; the Ifx provider and null default conflict, C-2); ADR-032 (Util-only randomness) is an SA choice to confirm | CEO |
 | V-3 | EA confirms .NET, MAUI platforms and version, Blazor hosting, Aspire version, browsers, and the assumed `vc.Ifx` items at pin c1cc15a (net10.0 package from net11.0 projects, feed, analyzer false positives; record the artifact actually used per `framework-adoption`; verified items are in ADR-034) | EA |
 | V-4 | EA and PO confirm quality targets Q-03 and Q-04 (inventory U-1) | EA, PO |
 | V-5 | Security Architect review of shared-device and Blazor circuit privacy, and of the stored board JSON which holds hidden hands in memory (inventory U-3, U-4) | Security Architect |

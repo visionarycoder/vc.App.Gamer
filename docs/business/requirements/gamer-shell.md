@@ -24,7 +24,7 @@ Original CEO statements, preserved verbatim. The 2026-12-04 statements were reco
 | GAM-IN-001 | "I want it to be an exemplar for using the vc.Framework." | 2026-12-04 | Requirements stay traceable through design, implementation and verification. |
 | GAM-IN-002 | "I agree with the implementation sequence." | 2026-12-04 | Sequence: Tic-Tac-Toe, Checkers, Solitaire, Gin Rummy, Five-Card Stud, Chess. |
 | GAM-IN-003 | "I want to implement clients in Maui and Blazor. Use Aspire." | 2026-12-04 | Both clients and the Aspire AppHost are in scope. |
-| TTT-IN-001 | "Can you create the requirements documentation for Tic-tac-toe?" | 2026-12-04 | Tic-Tac-Toe requirements exist at [tic-tac-toe.md](tic-tac-toe.md) revision 0.1.1. |
+| TTT-IN-001 | "Can you create the requirements documentation for Tic-tac-toe?" | 2026-12-04 | Tic-Tac-Toe requirements exist at [[tic-tac-toe|tic-tac-toe.md]] revision 0.1.1. |
 
 ## Game catalog
 
@@ -32,7 +32,7 @@ Categories are first-class: the shell groups games by category and the contract 
 
 | Category | Games (agreed sequence) | Requirements document |
 | --- | --- | --- |
-| Board | Tic-Tac-Toe, Checkers | [tic-tac-toe.md](tic-tac-toe.md), checkers.md |
+| Board | Tic-Tac-Toe, Checkers | [[tic-tac-toe|tic-tac-toe.md]], checkers.md |
 | Card | Solitaire, Gin Rummy, Five-Card Stud | solitaire.md, gin-rummy.md, five-card-stud.md |
 | Strategy | Chess | chess.md |
 
