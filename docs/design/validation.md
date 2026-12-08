@@ -3,14 +3,14 @@ title: Gamer design validation and traceability
 address: suite/design/validation
 owner: agent/sa
 status: draft
-version: 0.3.0
-last_updated: 2026-12-07
+version: 0.4.0
+last_updated: 2026-12-08
 tags: [gamer, design, validation, traceability]
 ---
 
 # Gamer design validation and traceability
 
-Design validation per `method/system-design/design-validation` for the [system design](system-design.md) revision 0.3.0, with the [interactions](interactions.md) and [decisions](decisions.md). Component abbreviations: **Cl** the two clients (each with its own presentation); **Cat** `Manager.Catalog`; **Ses-X** the generic `Manager.Session` closed over game X's Engine types (one component, ADR-033); **Eng-X** the Engine of game X (TTT, CHK, CHS, SOL, GIN, FCS); **AccC** `Access.Catalog` (catalog JSON); **AccG** `Access.GameState`; **Rnd** `Util.Randomness`; **Ifx** the suite-local Ifx (`Ifx.Engines`, `Ifx.Piles`); **vcIfx** the universal upstream `vc.Ifx`; **Host** hosting and composition. Revision 0.3.0 replaces the per-game Managers and the no-Ifx rule with one generic Manager and two Ifx layers (ADR-030 to ADR-036).
+Design validation per `method/system-design/design-validation` for the [system design](system-design.md) revision 0.4.0, with the [interactions](interactions.md) and [decisions](decisions.md). Component abbreviations: **Cl** the two clients (each with its own presentation); **Cat** `Manager.Catalog`; **Ses-X** the generic `Manager.Session` closed over game X's Engine types (one component, ADR-033); **Eng-X** the Engine of game X (TTT, CHK, CHS, SOL, GIN, FCS); **AccC** `Access.Catalog` (catalog JSON); **AccG** `Access.GameState`; **Rnd** `Util.Randomness`; **Ifx** the suite-local Ifx (`Ifx.Engines`, `Ifx.Piles`); **vcIfx** the universal upstream `vc.Ifx`; **Host** hosting and composition. Revision 0.3.0 replaces the per-game Managers and the no-Ifx rule with one generic Manager and two Ifx layers (ADR-030 to ADR-036). Revision 0.4.0 rechecks against Governance a829ee5 (ADR-037).
 
 ## Validation checklist
 
@@ -18,20 +18,39 @@ Design validation per `method/system-design/design-validation` for the [system d
 | --- | --- | --- |
 | Every component boundary has a stated volatility rationale | Pass | System design section 3 and 4.1 (V-01 to V-16) |
 | No component shares a business contract or object with another; each owns its own; Ifx holds none | Pass | System design 5.0, 5.2 and 5.3; ADR-022, ADR-024, ADR-030; Q-13; VT-S-04, VT-S-05 |
-| Ifx content obeys the rules (interfaces, abstract generics with no business information, helpers, null provider defaults only; no engine behavior, no real provider) | Pass | System design 5.0; ADR-030, ADR-033, ADR-035, ADR-036 |
+| Ifx content obeys the rules (domain-neutral technical APIs and generics only; no business operation interface, engine behavior, business type or real provider) | **Fail pending CEO decision** | `IRefereeingEngine` (C-1) and `IEngineParametersProvider` with its null default (C-2) conflict with `architecture-and-vbd-boundaries#ifx-scope`; `Pile<TItem>` (C-3) conditionally conforms. System design 5.0.3; ADR-033, 035, 036, 037 |
+| Ownership evidence: every cross-boundary type has one named owner, an approved interaction per consumer and a contract revision (`structure#boundary-type-inventory`) | **Partial** | System design 5.7: all types have a single owner except `IRefereeingEngine` and `IEngineParametersProvider` (competing owners, C-1, C-2) and the Client-to-Engine type reference (C-8) |
+| Boundary review (`decomposition#review-boundary-choices`) | Pass with note | A Manager forwarding to one Engine arises only under fallback F-1 and must then show its volatility; Catalog category is display data; repeated card types are accepted duplication (ADR-025, 037) |
+| Conflicting placement directives dispositioned (`requirements-analysis`) | Recorded; affected design held | System design 2.1; GAM-SH-003 wording and the ontology `component-ownership` entry (V-8) |
+| Mermaid diagrams match the design (`system-design#diagramming`) | Pass | System design 5.8: component flow and start-session activity (labelled decisions, failure paths) |
 | Satisfies approved requirements without rewriting them | Pass, with ontology approval pending | Traceability below; no requirement document was edited |
-| Nouns, verbs and rules resolve to the exact published ontology entries | **Open** | The ontology 0.5.0 is draft and unpublished; no digest. Entries are cited at revision 1. Approval is a separate CEO step |
+| Nouns, verbs and rules resolve to the exact published ontology entries | **Open** | The ontology 0.6.0 is draft and unpublished; no digest. Entries are cited at revision 1. Approval is a separate CEO step |
 | Changed responsibilities have deterministic owners | Pass | One AA per component (system design 4.1) |
 | Cross-component interactions are explicit | Pass | INT-01 to INT-09, INT-S1 and per-game sequences |
 | Contract impacts identified | Pass | Section 5.0 to 5.3; all contracts are new, owned by their component and published before services; Ifx publishes first |
 | Engines are pure | Pass | Engines call nothing (5.1); persistence is the Manager's use of `Snapshot` and `Restore` text (5.4.1); parameters arrive as an argument (ADR-036) |
 | Every data store is a Resource Access | Pass | `Access.GameState`, `Access.Catalog`; ADR-031 |
 | Test Architect impact identified | Pass | Contract tests per owning component, Ifx content scan, fixture arrangements, perft, pass-through tests, parity harness, accessibility scenarios |
-| Existing Surface entries considered | Pass (none exist) | New suite; the pinned `vc.Ifx` was read at d93da50 (ADR-034); its verified and assumed items are recorded |
+| Existing Surface entries considered | Pass (none exist) | New suite; the pinned `vc.Ifx` was read at d93da50 and c1cc15a (ADR-034); its verified and assumed items are recorded |
 | Ripple minimized | Pass | Adding a game adds an Engine, a catalog JSON entry, a registration and one screen per client; no existing contract and no Manager changes (Q-12) |
-| Required Change Sets and decision records exist | Partial | ADR-001 to ADR-036 exist (supersessions marked); no Change Set because the suite is new and the CEO waived the process |
+| Required Change Sets and decision records exist | Partial | ADR-001 to ADR-037 exist (supersessions marked); no Change Set because the suite is new and the CEO waived the process |
 
-Closed-hierarchy check: Clients call only `Manager.Catalog` and `Manager.Session` (with a type-only reference to each Engine's contract). `Manager.Catalog` calls `Access.Catalog`. `Manager.Session` calls Engines through the Ifx interface, `Access.GameState`, `Util.Randomness` and `IEngineParametersProvider`. Engines and Access call nothing in the suite. No Engine calls an Engine, no Manager calls a Manager, no Client calls an Engine or Access. No business contract or object is shared. Passes, subject to the CEO decisions on ADR-033 and ADR-034.
+Closed-hierarchy check: Clients call only `Manager.Catalog` and `Manager.Session` (with a type-only reference to each Engine's contract). `Manager.Catalog` calls `Access.Catalog`. `Manager.Session` calls Engines through the Ifx interface, `Access.GameState`, `Util.Randomness` and `IEngineParametersProvider`. Engines and Access call nothing in the suite. No Engine calls an Engine, no Manager calls a Manager, no Client calls an Engine or Access. No business contract or object is shared, except the two Ifx interfaces under C-1 and C-2. Passes only after the CEO decides ADR-033, ADR-035 and ADR-036 (the ADR-034 shape is Governance-mandated).
+
+## Design evidence (revision 0.4.0, Governance a829ee5)
+
+The SA ran these checks on system design 0.4.0 (`design-validation`); the independent approver (the CEO) repeats them. Evidence is the cited sections and ADRs at that revision.
+
+| Check | Finding |
+| --- | --- |
+| Business types or rules in Ifx or Util | None in Util. Ifx: C-1, C-2 conflict; C-3 conditional |
+| Component service contracts in Ifx | `IRefereeingEngine`, `IEngineParametersProvider` (C-1, C-2) |
+| Hidden stack, static helper and resource ownership in Util | `Util.Randomness` static helper, no business content, no hidden Access (C-5) |
+| Store ownership | In-memory and JSON stores are Access (C-6) |
+| Closed hierarchy | Conforms; Client-to-Engine type reference needs an approved interaction (C-8) |
+| Boundary type inventory reconciled to 5.3 | Done (5.7); two competing-owner rows |
+| Diagrams | Present, names match 4.1 and 5.1 |
+| Prior approvals | None were recorded. Any approval of an earlier revision is reset by 0.4.0 and must be re-obtained |
 
 ## Traceability
 
@@ -141,11 +160,13 @@ Parity acceptance for every game (CHK-AC-08, SOL-AC-07, GIN-AC-07, FCS-AC-05, CH
 | ID | Item | Owner |
 | --- | --- | --- |
 | V-1 | CEO approves the ontology; the design then cites entry digests and the validation check on ontology resolution closes | CEO and PO |
-| V-2 | CEO reviews the SA choices marked **CEO review** or **CEO decision needed** in [decisions](decisions.md): ADR-009, 016 (Gin and undercut totals, empty-stock timing), 021 (Solitaire three-pass interpretation), 027 (no shared presentation), 029 (opaque JSON board in one `Access.GameState` or one state Access per game), 033 (one generic Session Manager and Ifx engine interface, or per-game Managers), 034 (response envelope from `vc.Ifx`), 035 (abstract `Pile<TItem>` in Ifx), 036 (engine parameters from catalog JSON); ADR-032 (Util-only randomness) is an SA choice to confirm | CEO |
-| V-3 | EA confirms .NET, MAUI platforms and version, Blazor hosting, Aspire version, browsers, and the assumed `vc.Ifx` items at pin d93da50 (net10.0 package from net11.0 projects, feed, analyzer false positives; verified items are in ADR-034) | EA |
+| V-2 | CEO reviews the SA choices marked **CEO review** or **CEO decision needed** in [decisions](decisions.md): ADR-009, 016 (Gin and undercut totals, empty-stock timing), 021 (Solitaire three-pass interpretation), 027 (no shared presentation), 029 (opaque JSON board in one `Access.GameState` or one state Access per game), 033 (one generic Session Manager and Ifx engine interface, or per-game Managers; **conflicts with Governance, C-1**), 034 (use of the `vc.Ifx` package; the shape is Governance-mandated), 035 (abstract pile in Ifx; conditional, rename, C-3), 036 (engine parameters from catalog JSON; the Ifx provider and null default conflict, C-2); ADR-032 (Util-only randomness) is an SA choice to confirm | CEO |
+| V-3 | EA confirms .NET, MAUI platforms and version, Blazor hosting, Aspire version, browsers, and the assumed `vc.Ifx` items at pin c1cc15a (net10.0 package from net11.0 projects, feed, analyzer false positives; record the artifact actually used per `framework-adoption`; verified items are in ADR-034) | EA |
 | V-4 | EA and PO confirm quality targets Q-03 and Q-04 (inventory U-1) | EA, PO |
 | V-5 | Security Architect review of shared-device and Blazor circuit privacy, and of the stored board JSON which holds hidden hands in memory (inventory U-3, U-4) | Security Architect |
 | V-6 | TA designs fixture deck orders per Engine, perft, mapping and parity tests; confirms the insufficient-material set | TA |
 | V-7 | Layout exception E-2 accepted (ADR-020); E-1 is withdrawn (ADR-027) | SA, CEO |
+| V-8 | PO confirms the ontology `component-ownership` entry states business meaning only (placement belongs in the design) and dispositions the GAM-SH-003 wording | PO |
+| V-9 | CEO decides C-1, C-2, C-3 (system design 5.0.3); the SA then revises the design; approvals are re-obtained | CEO, SA |
 
 Design approval: the SA cannot approve its own revision; the CEO acts as approver under the waiver. Approval is pending: CEO: ______ Date: ______

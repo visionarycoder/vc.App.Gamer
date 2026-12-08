@@ -3,7 +3,9 @@ title: Gamer work status
 address: suite/plan/status
 owner: agent/pm
 status: draft
-version: 0.5.0
+version: 0.6.0
+last_updated: 2026-12-08
+tags: [gamer, plan, status]
 ---
 
 # Gamer work status
@@ -24,8 +26,8 @@ The CEO authorized the launch and restart in session.
 | Requirements intake | Registered in [intake](../business/intake.json) |
 | Ontology | Draft, awaiting PO approval and CEO confirmation |
 | Gate | `ready`: discovery and scheduling only |
-| Design | Draft system design, interactions, decisions and validation (SA, 0.3.0, two Ifx layers; ADR-033 to 036 need CEO decision), draft [verification design](../design/verification-design.md) (TA, 0.3.0). See [design](../design/README.md). Not approved |
-| Plan | Draft [project plan](project-plan.md) (PM, 0.3.0, nine increments). Not approved. The `planned` gate must pass before implementation |
+| Design | Draft system design, interactions, decisions and validation (SA, 0.4.0, rechecked against Governance a829ee5; ADR-033, 035 and 036 conflict with or only conditionally meet Governance and need CEO decision), draft [verification design](../design/verification-design.md) (TA, 0.4.0). See [design](../design/README.md). Not approved; earlier approvals reset |
+| Plan | Draft [project plan](project-plan.md) (PM, 0.4.0, nine increments). Not approved. The gate stays `ready` until the CEO records the conflict decisions and the four approvals; the `planned` gate must pass before implementation |
 
 ## Gate remains `ready`
 

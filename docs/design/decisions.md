@@ -3,15 +3,14 @@ title: Gamer architecture decisions
 address: suite/design/decisions
 owner: agent/sa
 status: draft
-version: 0.3.0
-last_updated: 2026-12-07
+version: 0.4.0
+last_updated: 2026-12-08
 tags: [gamer, design, adr]
 ---
 
 # Gamer architecture decisions
 
-ADR list for the [system design](system-design.md). Each record has an ID, status, context, decision and consequences. Status `proposed` means SA proposed and awaiting CEO or EA confirmation (the CEO waived independent approval and acts as approver). Status `applied` means the decision implements a CEO decision of 2026-12-07 recorded in the [ontology](../business/ontology.md) Resolutions. Items marked **CEO review** are those the SA chose beyond what the CEO decided. **Revision 0.2.0** applied the CEO ruling that each component owns its own contracts and objects and the CEO input of two separate Resource Access components. **Revision 0.3.0** applies the CEO Ifx rulings: global interfaces are allowed and business objects are not (ADR-030), storage is always an Access (ADR-031), randomness is a Util (ADR-032), the four evaluations for CEO decision (ADR-033 to ADR-036), two Ifx layers, and null provider defaults. History is kept: ADR-001, 003 to 008 and 023 and 028 are superseded, and ADR-010, 011, 017, 019, 020, 022, 024, 025, 026, 027 and 029 are amended as marked. Status `superseded` text is retained unchanged for history.
-
+ADR list for the [system design](system-design.md). Each record has an ID, status, context, decision and consequences. Status `proposed` means SA proposed and awaiting CEO or EA confirmation (the CEO waived independent approval and acts as approver). Status `applied` means the decision implements a CEO decision of 2026-12-07 recorded in the [ontology](../business/ontology.md) Resolutions. Items marked **CEO review** are those the SA chose beyond what the CEO decided. **Revision 0.2.0** applied the CEO ruling that each component owns its own contracts and objects and the CEO input of two separate Resource Access components. **Revision 0.3.0** applies the CEO Ifx rulings: global interfaces are allowed and business objects are not (ADR-030), storage is always an Access (ADR-031), randomness is a Util (ADR-032), the four evaluations for CEO decision (ADR-033 to ADR-036), two Ifx layers, and null provider defaults. History is kept: ADR-001, 003 to 008 and 023 and 028 are superseded, and ADR-010, 011, 017, 019, 020, 022, 024, 025, 026, 027 and 029 are amended as marked. Status `superseded` text is retained unchanged for history. **Revision 0.4.0 (2026-12-08)** rechecks the ADRs against re-pinned Governance a829ee5: ADR-033 and ADR-036 are marked `conflicts with Governance` with a conforming fallback, ADR-035 is conditional, ADR-034's shape is mandated by Governance, and ADR-037 records the review. No CEO ruling was changed.
 | ID | Title | Status |
 | --- | --- | --- |
 | ADR-001 | Volatility-based component set | **superseded by ADR-023** |
@@ -46,10 +45,11 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
 | ADR-030 | Two Ifx layers: universal `vc.Ifx` consumed; suite-local Ifx with strict content rules and null defaults | applies the CEO rulings |
 | ADR-031 | Every data store is a Resource Access component, in memory by default | applies the CEO rulings |
 | ADR-032 | Randomness is a Util alone, with no Ifx abstraction | applies the CEO ruling (choice recorded), SA choice |
-| ADR-033 | One generic Session Manager and a generic Ifx engine interface | proposed, **CEO decision needed** |
-| ADR-034 | Response envelope and helpers from universal `vc.Ifx` | proposed, **CEO decision needed** (resolves ADR-028) |
-| ADR-035 | Abstract generic pile shape in the suite-local Ifx | proposed, **CEO decision needed** |
-| ADR-036 | Engine parameters from catalog JSON, rule logic stays in code | proposed, **CEO decision needed** |
+| ADR-033 | One generic Session Manager and a generic Ifx engine interface | proposed, **conflicts with Governance a829ee5; CEO decision needed** |
+| ADR-034 | Response envelope and helpers from universal `vc.Ifx` | shape **mandated by Governance**; use of `vc.Ifx` proposed, EA confirms (resolves ADR-028) |
+| ADR-035 | Abstract generic pile shape in the suite-local Ifx | proposed, **conditionally conforms (rename to a neutral type); CEO decision needed** |
+| ADR-036 | Engine parameters from catalog JSON, rule logic stays in code | catalog-JSON parameters conform; Ifx provider and null default **conflict with Governance a829ee5; CEO decision needed** |
+| ADR-037 | Governance a829ee5 conformance review and fallback designs | proposed, records the review |
 
 ## ADR-001 Volatility-based component set
 
@@ -203,7 +203,7 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
 
 - **Status:** proposed; applies the CEO ruling of 2026-12-07. Supersedes ADR-003 and ADR-004. **Amended by ADR-030:** the ban on any suite-local Ifx is replaced by a restricted suite-local Ifx; the ownership of business objects stands unchanged.
 - **Context:** Revision 0.1 shared `IGameRules`, `GameAction`, `GameState`, `GameView`, `GameResult`, `Card`, `Deck` and `Square` through a suite-local Ifx. That is a god-contract: every game change touches every consumer. Similar vocabulary is not shared volatility (system design section 3).
-- **Decision:** Every Client, Manager, Engine, Access and Util owns its contract and its objects, published with its `.Contract` project. A consumer references only the owner's `.Contract`, never copies or re-exports its types, and translates at its own boundary. No `vc.Gamer.Ifx.*` project exists. The one suite-wide convention is the response shape (ADR-028). Shared parts are considered only through Governance `cross-component-reuse`, `ifx-reuse-escalation` and `util-components` at pinned revision 963a687 and are recorded as a separate ADR for CEO decision. Only `Util.Randomness`, which has no business content, qualifies today (ADR-026).
+- **Decision:** Every Client, Manager, Engine, Access and Util owns its contract and its objects, published with its `.Contract` project. A consumer references only the owner's `.Contract`, never copies or re-exports its types, and translates at its own boundary. No `vc.Gamer.Ifx.*` project exists. The one suite-wide convention is the response shape (ADR-028). Shared parts are considered only through Governance `cross-component-reuse`, `ifx-reuse-escalation` and `util-components` at pinned revision a829ee5 and are recorded as a separate ADR for CEO decision. Only `Util.Randomness`, which has no business content, qualifies today (ADR-026).
 - **Consequences:** Duplication across components (square, card, rank) is accepted over coupling. Each boundary has a mapping, tested for losslessness. The cost is more mapping code; the benefit is that games change independently.
 - **Alternatives rejected:** a shared Ifx primitives library; a shared Games contract.
 
@@ -243,7 +243,7 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
 ## ADR-028 Response shape from the universal vc.Ifx package
 
 - **Status:** superseded by ADR-034. Retained for history.
-- **Context:** `contracts-and-public-surface` mandates the Ifx response shape (`Success`, `ErrorsCollection`, `FaultsCollection`). A suite-local Ifx is banned (ADR-022). The pinned vc.Ifx revision d93da50 is not available locally.
+- **Context:** `contracts-and-public-surface` mandates the Ifx response shape (`Success`, `ErrorsCollection`, `FaultsCollection`). A suite-local Ifx is banned (ADR-022). The pinned vc.Ifx revision d93da50 was not available locally at the time (later fetched; see ADR-034).
 - **Decision (SA default):** consume the universal upstream `vc.Ifx` package for the response shape only. It is infrastructure, not suite business vocabulary, and carries no game types.
 - **Alternative:** each component declares its own response types with the same shape, avoiding even that dependency but breaking the standard's single shape. CEO to choose; the EA confirms the package is obtainable.
 
@@ -262,11 +262,12 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
 - **Status:** applies the CEO rulings of 2026-12-07 (global interfaces allowed, business objects banned; null provider default allowed; two Ifx layers). Amends ADR-022.
 - **Context:** The earlier ruling banned any shared contract. The CEO then allowed global interfaces and business-free generic types, but not business instances, engine behavior or real providers, and directed the use of the upstream `vc.Ifx` as a helper library plus a suite-local Ifx for suite-specific needs. Governance `ifx-reuse-escalation` allows a suite-local Ifx under `src/ifx` that may consume the universal `vc.Ifx`.
 - **Decision:**
-  1. **Layer 1, universal `vc.Ifx`** (pinned in framework-lock.json at d93da50): consumed as a package, never modified. Used for the response envelope (ADR-034) and any fitting helper.
+  1. **Layer 1, universal `vc.Ifx`** (pinned in framework-lock.json at c1cc15a): consumed as a package, never modified. Used for the response envelope (ADR-034) and any fitting helper.
   2. **Layer 2, suite-local Ifx** (`vc.Gamer.Ifx.*`, owned by an Ifx AA): may hold interfaces, abstract generic types parameterised on a component's own types with no business information, technical non-business helpers and envelopes, provider interfaces, and a **null provider** default (no-op or empty behavior, no business content, no real storage). It must not hold business information or instances (suits, colors, ranks, values, rules, outcomes, results), engine behavior or rule evaluation, or any real provider implementation. All real providers (in-memory, JSON and so on) live in Access or Util components. Ifx is never an Engine.
   3. New suite-local candidates beyond ADR-033, 035 and 036 go through `cross-component-reuse` and `ifx-reuse-escalation` and a new ADR.
 - **Consequences:** Business objects stay owned by their component (ADR-022, ADR-024). A static scan (VT-S-05) checks that Ifx projects contain no business type, no rule logic and no non-null provider. The Ifx publishes before Engines because they implement its interfaces.
 - **Alternatives rejected:** no suite-local Ifx (ADR-022 original); a rich shared Ifx of cards, results and rules.
+- **Governance a829ee5 note (ADR-037):** Layer 2 content must meet `architecture-and-vbd-boundaries#ifx-scope`: only "domain-neutral technical capabilities and their technical APIs". "An interface that defines a business operation or a Manager-to-Engine interaction remains a component contract even when every input and output is generic." The rule that Layer 2 may hold "provider interfaces" and a null provider therefore applies to technical providers only; business-operation interfaces are excluded. This narrows the ruling's reading; the ruling text itself is unchanged and the conflicts are ADR-033 and ADR-036.
 
 ## ADR-031 Every data store is a Resource Access component, in memory by default
 
@@ -283,7 +284,9 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
 
 ## ADR-033 One generic Session Manager and a generic Ifx engine interface
 
-- **Status:** proposed, **CEO decision needed**. Supersedes ADR-023; amends ADR-024, ADR-026 and ADR-027. SA recommendation: adopt.
+- **Status:** proposed, **conflicts with Governance a829ee5 (`docs/implementation-standards/architecture-and-vbd-boundaries.md`, IFX scope); CEO decision needed**. Supersedes ADR-023; amends ADR-024, ADR-026 and ADR-027. The CEO ruling is kept as the baseline until decided.
+- **Conflict:** "An interface that defines a business operation or a Manager-to-Engine interaction remains a component contract even when every input and output is generic." (same text in `vc.Ifx` `docs/architecture/root-library-consolidation.md`). `IRefereeingEngine` is a Manager-to-Engine interface, so it is a component contract, not Ifx content, and each Engine would have to publish its own.
+- **Conforming fallback F-1 (SA recommendation for conformance):** each Engine publishes its own contract; one `<Game>Session` Manager per Engine (ADR-023 restored), each translating at its boundary. `decomposition#review-boundary-choices` requires showing what independent change each Manager isolates (its session record and mapping, Gin Rummy hand-over, Solitaire pass handling); if none, the SA revises. **F-2 (needs CEO and EA decision):** one `Manager.Session` declaring its own engine port in `Manager.Session.Contract`, with per-game adapters in `Hosting.Composition`.
 - **Context:** The CEO judged the 1:1 mapping of a Manager per Engine a smell. Every game runs the same lifecycle (start, apply, view, start again, leave, save and load), so the six Managers would repeat one workflow.
 - **Decision:** The suite-local `Ifx.Engines` declares `IRefereeingEngine<TState, TMove, TView, TOutcome>` (declaration only): `ArrangementSize`, `Start(parameters, arrangement)`, `StartAgain(state, arrangement)`, `Apply(state, move)`, `ViewOf(state, seat)`, `OutcomeOf(state)`, `Snapshot(state)` and `Restore(text)`. `Manager.Session` is one generic Manager, `SessionManager<TState, TMove, TView, TOutcome>`, closed per game by composition. Game types stay the Engine's own; nothing in Ifx names a suit, mark, square, result or rule. The interface carries no behavior and the Manager contains no game rule.
 - **Consequences:** Adding a game adds an Engine, a catalog row, a registration and screens; no Manager changes. The trade-off: a Client must reference each Engine's `.Contract` for the move and view types, which is a type-only reference (the Client never calls an Engine). Game objects pass through the Manager without translation, so the per-Manager mapping tests disappear and a pass-through test replaces them. Gin Rummy's hand-over is a move value. Players are seat numbers with display names held by the Manager.
@@ -292,8 +295,9 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
 
 ## ADR-034 Response envelope and helpers from universal `vc.Ifx`
 
-- **Status:** proposed, **CEO decision needed**. Supersedes ADR-028 (resolves it in favor of `vc.Ifx`).
-- **Context:** The CEO directed use of the pinned `vc.Ifx` as a helper library where its shapes fit. The pinned revision d93da50 was fetched and read.
+- **Status:** shape **mandated by Governance a829ee5**; use of the `vc.Ifx` package proposed, EA to confirm. Supersedes ADR-028 (resolves it in favor of `vc.Ifx`).
+- **Governance:** `architecture-and-vbd-boundaries`: "Component responses carry `Success`, `ErrorsCollection`, and `FaultsCollection`." The shape is no longer a CEO choice; only whether the suite takes the `vc.Ifx` package or an identical local type remains. Re-verified at Ifx c1cc15a: documentation changes only; version prefix 5.0.6 and `net10.0` are unchanged. The record of the artifact actually used (package or source) is required by `framework-adoption` and is an EA action.
+- **Context:** The CEO directed use of the pinned `vc.Ifx` as a helper library where its shapes fit. The earlier pin d93da50 was fetched and read, and c1cc15a was fetched afterwards.
 - **Decision:** Every component returns `vc.Ifx.Component.ComponentResponse<T>` (`Success`, `ErrorsCollection`, `FaultsCollection`, `Value`); a rejection is `Success = false` with an `Error` whose name is the stable reason code. The suite declares no response type of its own. Other `vc.Ifx` helpers are used only where they fit and never in a way that adds storage or I/O to an Engine; `ICache`, `IRepository`, proxies and providers are not used.
 - **Verified at the pin:** package id `vc.Ifx`, version prefix 5.0.6, target frameworks `net10.0` (and windows, android variants), the types and members of `ComponentResponse`, `ComponentResponse<T>` and `Error`, and the packaged analyzers' Engine, Manager and Access rules. **Assumed, not verified:** restore and use of the `net10.0` package from `net11.0` projects, the package feed, no analyzer false positives against this design, and that `Error` fits the stable reason-code model.
 - **Consequences:** No suite response type; Engines take a package dependency (so "Engine depends on nothing" becomes "depends on the language runtime, `vc.Ifx` response types and the Ifx interface").
@@ -301,7 +305,8 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
 
 ## ADR-035 Abstract generic pile shape in the suite-local Ifx
 
-- **Status:** proposed, **CEO decision needed**. Amends ADR-025. SA recommendation: adopt the minimal form.
+- **Status:** proposed, **conditionally conforms to Governance a829ee5; CEO decision needed**. Amends ADR-025. SA recommendation: adopt the minimal form only after the rename.
+- **Governance:** `architecture-and-vbd-boundaries#ifx-scope`: "A bounded buffer can have capacity and ordering rules that apply to any element type" and "Use neutral names for technical types and test whether the same API and rules apply in an unrelated business domain." `Pile`, `draw`, `top` and "build from a canonical list plus an arrangement" are card-shaped. **Condition:** rename to a neutral immutable ordered sequence with generic operations, with invariants stated in the Ifx Detailed Design; otherwise the fallback applies.
 - **Context:** Three card Engines each need an immutable ordered pile of their own items with draw, add and count, and the same step of applying an arrangement to a canonical list.
 - **Decision:** `Ifx.Piles` holds an abstract `Pile<TItem>` (immutable, ordered; count, top, draw, add, and construction from a canonical list plus an arrangement). It has no suit, color, rank or value information. Each Engine owns its card, rank and suit types and its canonical order, and derives its deck and hand from the pile. No `Deck` or `Hand` type with card knowledge is shared.
 - **Consequences:** Less duplication of pile mechanics; one more Ifx dependency, and a change to `Pile<TItem>` affects three Engines (so it is kept minimal). Ifx tests use a non-card item type.
@@ -309,8 +314,18 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
 
 ## ADR-036 Engine parameters from catalog JSON; rule logic stays in code
 
-- **Status:** proposed, **CEO decision needed**. Amends ADR-029. SA recommendation: adopt for scalar parameters and initial layouts only.
+- **Status:** catalog-JSON parameters conform; the Ifx provider and null default **conflict with Governance a829ee5; CEO decision needed**. Amends ADR-029.
+- **Conflict:** "An interface that defines a business operation or a Manager-to-Engine interaction remains a component contract even when every input and output is generic." `IEngineParametersProvider` returns business decision parameters. **Conforming fallback F-3:** `Access.Catalog` publishes the parameter text in its own contract; `Manager.Session` reads it directly (Manager to Access) and passes it to the Engine start. No Ifx provider and no null default. This matches `data-access-standards#rules` ("An Access component may own storage and retrieval of versioned decision parameters ... The responsible Engine applies the business rules") and builds no rules interpreter.
 - **Context:** Scoring values (Gin bonuses 25, target 100), the Solitaire pass limit (3), the Checkers king-only draw count (40) and initial layouts could be tunable without a rebuild. A rules interpreter driven by JSON is out of scope.
 - **Decision:** `Access.Catalog` keeps an opaque parameter text per game and never interprets it. `Ifx.Engines` declares `IEngineParametersProvider` with `NullEngineParametersProvider` (empty text) as the default; the real provider is the `Access.Catalog` service, not Ifx. `Manager.Session` passes the text to `Engine.Start`. Each Engine owns the schema, validates it, and falls back to code defaults when the text is empty. Movement tables, move generation, scoring formulas and meld logic stay in code.
 - **Consequences:** Parameters are traceable (the catalog JSON is versioned) but changing them changes the rules, so acceptance fixtures must pin the parameter text. Parameters are stored with the snapshot, so a game in progress keeps the values it started with.
 - **Fallback if the CEO rejects:** drop the provider and the `parameters` argument; Engines use constants.
+
+## ADR-037 Governance a829ee5 conformance review and fallback designs
+
+- **Status:** proposed; records the review of revision 0.4.0. No CEO ruling is changed.
+- **Context:** The suite was re-pinned (Governance a829ee5, Ifx c1cc15a, Agentic 8e1c9e9). New text covers IFX scope and ownership, boundary type inventory, design evidence and Mermaid diagrams.
+- **Decision:** Keep every CEO ruling as the baseline. Record each conflict with its quote and a conforming fallback (system design 5.0.3): C-1 ADR-033 (fallback F-1 per-game Managers, alternative F-2), C-2 ADR-036 (fallback F-3 through `Access.Catalog`), C-3 ADR-035 (rename or per-Engine piles). Add the boundary type inventory (5.7) and Mermaid diagrams (5.8). Hold design approval until the CEO decides C-1 to C-3.
+- **Boundary review (`decomposition#review-boundary-choices`):** a Manager forwarding to one Engine (applies only under F-1; each Manager must justify its volatility); the Catalog category (a display grouping, not a boundary); repeated card types (accepted duplication, ADR-025, or the neutral sequence of ADR-035).
+- **Consequences:** If the CEO adopts F-1, F-3 and the ADR-035 fallback, the suite-local Ifx is empty and not created, ADR-023 is restored, and ADR-033 and ADR-036 become rejected.
+

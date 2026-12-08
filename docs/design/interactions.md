@@ -3,14 +3,16 @@ title: Gamer component interactions
 address: suite/design/interactions
 owner: agent/sa
 status: draft
-version: 0.3.0
-last_updated: 2026-12-07
+version: 0.4.0
+last_updated: 2026-12-08
 tags: [gamer, design, composition, interactions]
 ---
 
 # Gamer component interactions
 
-Ordered interactions that satisfy each use case, following `method/system-design/composition`. Components and addresses are in the [system design](system-design.md); decisions are in [decisions](decisions.md). Requirement IDs are traced in [validation](validation.md). Nouns and verbs resolve to the draft [ontology](../business/ontology.md) (0.5.0) at revision 1.
+Ordered interactions that satisfy each use case, following `method/system-design/composition`. Components and addresses are in the [system design](system-design.md); decisions are in [decisions](decisions.md). Requirement IDs are traced in [validation](validation.md). Nouns and verbs resolve to the draft [ontology](../business/ontology.md) (0.6.0) at revision 1.
+
+Revision 0.4.0 (2026-12-08) rechecks against Governance a829ee5: the generic engine interface call (ADR-033) and the parameters provider (ADR-036) conflict with the IFX scope wording (system design 5.0.3, C-1 and C-2). The sequences below are the CEO-ruled baseline. Under F-1 each step "Manager.Session calls the Engine through the Ifx interface" becomes "the `<Game>Session` Manager calls its Engine's own contract", and under F-3 the "parameters provider" step becomes "Manager.Session calls `Access.Catalog.GetGameAsync` and reads `ParametersText`"; all other steps are unchanged. The Client-to-Engine type-only reference is IX-09 in the boundary type inventory (5.7).
 
 Revision 0.3.0 applies the CEO rulings on the Ifx (ADR-030 to ADR-036): one generic `Manager.Session` drives every Engine through the suite-local Ifx engine interface, and the response envelope comes from the universal `vc.Ifx`. Two separate Resource Access components remain (ADR-029, ADR-031): `Access.Catalog` (catalog JSON) and `Access.GameState` (state). Where the CEO decisions of ADR-033 to ADR-036 are pending, the baseline below is the SA recommendation; each ADR names the fallback.
 

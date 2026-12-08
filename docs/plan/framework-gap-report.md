@@ -3,144 +3,145 @@ title: Framework gap report 2
 address: suite/plan/framework-gap-report-2
 owner: agent/pm
 status: draft
-version: 0.2.0
+version: 0.3.0
 ---
 
 # Framework gap report 2
 
-Guidance misses found while designing Gamer. Checked against Governance `origin/main` at `d9c4c1a` (#38) and Ifx `13faad7` (#55). Each gap gives what happened, what the text says now, why that was not enough, a proposed fix and a check that proves the fix.
+Guidance misses found while designing Gamer. Re-checked against Governance `a829ee5` (adds #39 ownership evidence before design approval, #40 design evidence and approval-reset findings, #41 Markdown metadata and Mermaid), Ifx `c1cc15a`, Agentic `8e1c9e9` and Framework `cd06daf` (hydrate command, validation scope). Each open gap gives what happened, what the text says now, why that was not enough, a proposed fix and a check.
 
-Ownership terms below: *CEO ruling* means a direction given in the Gamer session on 2026-12-07 that the Governance text does not yet state.
+*CEO ruling* means a direction given in the Gamer session on 2026-12-07 that the Governance text does not state.
 
-## Already covered by #38 (verify only)
+Status key: **Covered** (quote given), **Partially covered** (remainder stated), **Open** (searched, nothing found). Paths are under `vc.Governance` unless noted: `IS` = `docs/implementation-standards`, `SD` = `docs/software-delivery-governance`, `TM` = `docs/the-method`.
 
-| Item | Where it is now covered |
+## Status summary at a829ee5
+
+| Gap | Title | Status |
+| --- | --- | --- |
+| A1 | Abstract domain-shaped shells in IFX | Partially covered |
+| A2 | Providers and null defaults | Open |
+| A3 | Manager-to-Engine abstraction | Partially covered |
+| B1 | Every data store is an Access component | Covered |
+| B2 | Util forms | Covered |
+| B3 | Two-layer Ifx | Partially covered |
+| B4 | Data-driven rules | Covered |
+| B5 | Decomposition smells | Covered |
+| C1 | Ontology baking in architecture | Covered (but see E1) |
+| C2 | Requirements that prescribe structure | Covered |
+| C3 | Type owned by nobody | Covered |
+| C4 | Solo-CEO waiver | Open |
+| C5 | Restart | Covered |
+| C6 | Pinned revisions unavailable locally | Partially covered |
+| C7 | Validator depth | Partially covered |
+| D1 | No pre-publish SA self-check | Covered |
+| E1-E3 | New gaps | Open |
+
+Totals for A1-D1: 9 covered, 5 partially covered, 2 open. Three new gaps (E1-E3) are open.
+
+## Already covered (verify only)
+
+| Item | Where it is covered |
 | --- | --- |
-| Shared business contracts and god-objects banned | `contracts-and-public-surface.md`, Rules, third bullet |
-| Business types may not live in IFX or Util | `architecture-and-vbd-boundaries.md`, "IFX scope"; `contracts-and-public-surface.md` fourth bullet |
-| Conflicting placement or sharing directives in requirements, ontology or prompts | `design-validation.md`, Validate, sixth bullet |
-| Ownership verification at design validation | `design-validation.md`, Validate, fifth bullet |
-| Response shape is the Ifx shape (`Success`, `ErrorsCollection`, `FaultsCollection`) | `contracts-and-public-surface.md`, Rules. This makes the Gamer ADR-034 question already decided by Governance. |
+| Shared business contracts and god-objects banned (#38) | `IS/architecture/contracts-and-public-surface.md`, Rules: "Suite-global business contract assemblies, common business object packages, and god-objects that combine independent component responsibilities or invariants are prohibited regardless of project, package, folder or namespace name." |
+| Business types may not live in IFX or Util (#38) | `architecture-and-vbd-boundaries.md`, IFX scope: "IFX and Util must never define, host, re-export or depend on them." |
+| Conflicting placement directives (#38) | `TM/system-design/design-validation.md`, Validate: "Verify disposition of conflicting placement or sharing directives found in requirements, ontology, prompts or existing implementations." |
+| Response shape is the Ifx shape | `contracts-and-public-surface.md`, Rules: "Component responses use the Ifx response shape: `Success: bool`, `ErrorsCollection: ErrorCollection`, and `FaultsCollection: FaultCollection`." |
+| **B1** Every store is Access | `IS/data-and-security/data-access-standards.md`, Rules: "Assign each authoritative suite data store to an Access component, including in-memory stores that retain records across calls." Also `architecture-and-vbd-boundaries.md`, Component types: "**Access** – owns query and storage volatility for a resource, including an authoritative in-memory store." Hidden stacks: `IS/architecture/util-components.md`, Rules: "Any hidden Access component owns its resource and follows the Access rules within the Util." Residual wording on caches is E3. |
+| **B2** Util forms | `util-components.md`, Definition: "Choose a static helper, a wrapper around an external subsystem, or a single entry library backed by a private VBD stack when the capability needs those internal boundaries." Rules: "A Util must not contain business-related content." |
+| **B4** Data-driven rules | `data-access-standards.md`, Rules: "An Access component may own storage and retrieval of versioned decision parameters such as rates, limits and lookup tables. The responsible Engine applies the business rules… If the design introduces executable expressions or a rules interpreter, identify its volatility and obtain the SA's design decision before implementation." Gamer ADR-036 already agrees. |
+| **B5** Decomposition smells | `TM/system-design/decomposition.md`, "Review boundary choices": "Examine a Manager that only forwards to one Engine, components that mirror a feature list, category labels used as boundaries and a stable concept repeated solely because of a proposed boundary." Referenced from `design-validation.md`, first bullet. |
+| **C1** Ontology holds business meaning only | `TM/ontology.md`, Purpose: "Record component placement, contract ownership and project layout in System Design and Detailed Design. Preserve any proposed placement directive with its original input and route it through intake." Design side: `design-validation.md`: "Resolve placement against approved architecture and use ontology citations for business meaning." The stale `local-ontology.md` is E1. |
+| **C2** Intake screens structure directives | `SD/workflows/framework-adoption.md`, "Intake before and after handoff", Proposed requirement row: "Flag component placement, sharing, dependencies and other proposed design choices for accountable review." Also "At intake preserve each proposed architecture directive and the product outcome it was meant to support." |
+| **C3** Type owned by nobody | `TM/system-design/structure.md`, "Boundary type inventory": "Trace operation parameters, results, event payloads, and domain-bearing types exposed through wrappers or generic arguments. For each entry record the interaction, defining project or artifact, single owner, approved consumers… A type with competing definitions or no accountable owner blocks approval of the affected interaction." `design-validation.md`: "Reconcile the boundary type inventory with the affected contracts and reject missing owners or competing definitions." |
+| **C5** Restart | `SD/workflows/framework-adoption.md`, "Authorized development reset": "A request to restart development starts a scoped change under the existing launch unless the CEO explicitly issues a new launch… Preserve original intake, approved requirements and ontology, decisions, grant history, journal and receipts. Preserve the prior code and design revisions in the recovery record." and "Reapprove affected designs and plans and verify publication prerequisites before issuing fresh dependent assignments." Removal needs "explicit removal or replacement approval from the responsible AA for application code and the TA for test assets". |
+| **D1** SA self-check | `design-validation.md`, Validate: "The SA runs these checks on the draft and records findings and evidence with the submitted revision. The independent approver repeats the checks against that exact revision." Searched Agentic `8e1c9e9` (`*.md`) for a matching SA procedure: none; the rule lives only in Governance. |
+| Design approval and reset findings (#39, #40) | `design-validation.md`, Completion: "The SA cannot approve its own revision… Silence never approves a design." and "A revision invalidates its approvals and affected downstream evidence." Mermaid: "Review the required System Design Mermaid diagrams against the written boundaries and interaction paths." |
+| Engine-to-Engine banned | `architecture-and-vbd-boundaries.md`, Call hierarchy: "Engines must not call other Engines." (context for E2) |
 
 ## A. Conflicts between CEO rulings and the current text
 
-### A1. Abstract domain-shaped shells in IFX
+### A1. Abstract domain-shaped shells in IFX — Partially covered
 
 - **What happened.** The CEO ruled: IFX may hold an abstract generic card with no suit, color or value. The design agent proposed a `Pile<TItem>` in the suite-local Ifx to remove duplication across three card Engines (ADR-035).
-- **Current text.** "Business rules, component service contracts, and domain-bearing types belong to the owning component… Generic parameters, common naming, or multiple consumers do not make a business capability technical." (`architecture-and-vbd-boundaries.md`, IFX scope)
-- **Why a gap.** A "card" or "pile" is a domain noun even when its members are generic. The text cannot say whether it is allowed. An agent reading it strictly rejects the CEO ruling. An agent reading it loosely can put a whole business type in IFX behind a generic parameter.
-- **Proposed fix.** State the test. For example: IFX may hold a generic container only when its name and members are domain-neutral (for example `Pile<T>`, not `Card`, `Deck`, `Hand`) and it carries no domain constraint, rule or invariant. Name the rejected cases.
-- **Check.** A reviewer can classify `Pile<T>`, `Deck<T>`, `Card<TValue>`, and `Board<TCell>` as allowed or rejected from the text alone.
+- **Status at a829ee5.** `architecture-and-vbd-boundaries.md`, IFX scope: "Evaluate a proposed IFX type by its responsibility, public API, invariants and dependencies. A bounded buffer can have capacity and ordering rules that apply to any element type… Use neutral names for technical types and test whether the same API and rules apply in an unrelated business domain." This supplies a test and admits a `Pile<T>`-like container.
+- **Remaining.** The test rejects a type named `Card`, even an abstract one, so the CEO ruling still conflicts with the text. `Deck<T>`, `Card<TValue>` and `Board<TCell>` are not classified. The text does not say whether a CEO ruling that overrides the neutral-name rule needs a `ceo-override-decision` record.
+- **Proposed fix.** Add examples to IFX scope: `Pile<T>` allowed (neutral name, no domain rule); `Card`, `Deck`, `Hand` rejected (domain nouns). Cross-reference the CEO override record for exceptions.
+- **Check.** A reviewer classifies `Pile<T>`, `Deck<T>`, `Card<TValue>` and `Board<TCell>` from the text alone.
 
-### A2. Providers
+### A2. Providers and null defaults — Open
 
 - **What happened.** The CEO ruled that Ifx may hold provider interfaces and a null provider default, but never a real provider implementation. The first design put a randomness provider in Ifx.
-- **Current text.** No definition of "provider" in Governance. IFX scope lists "telemetry, serialization, clock abstractions and transport" as examples, which reads as permitting implementations.
-- **Why a gap.** "Clock abstraction" in IFX can be an interface or a working implementation. Nothing says which.
-- **Proposed fix.** Define provider: an interface that a component calls for a technical capability. IFX holds the interface and a null (no-op) default. A provider with behavior or storage is implemented in a Util or an Access component.
-- **Check.** A time, random and storage provider each map to a clear owner.
+- **Status at a829ee5.** Searched Governance `a829ee5` (`IS`, `TM/system-design`, `SD`) and Ifx `c1cc15a` `*.md` for `provider`, `null provider`, `no-op`, `NullObject`. Governance uses "provider" only for the contract-publishing component ("A provider owns the published payload for its operation or event.") and lists "clock abstractions" as IFX content. `solution-and-project-organization.md` says "Keep provider SDKs in their implementations" and discourages folders named `Providers`. Ifx docs mention providers only for bus and persistence in agent prompts. No technical definition, no null default rule, no owner for a real implementation.
+- **Why a gap.** "Clock abstractions" can be an interface or a working implementation. The word "provider" has two meanings in the same document.
+- **Proposed fix.** In IFX scope define a technical provider: an interface a component calls for a technical capability. IFX holds the interface and a null (no-op or fixed) default. A provider with behavior, state or an external dependency is implemented in a Util (wrapper or static helper) or an Access component. Reserve "provider" for the contract-publishing role elsewhere, or rename it.
+- **Check.** Time, random and storage providers each map to one owner.
 
-### A3. Generic engine interface
+### A3. Manager-to-Engine abstraction — Partially covered
 
 - **What happened.** To remove a 1:1 Manager-to-Engine mapping, the design proposed one generic engine interface in Ifx, generic over each game's state, move and outcome types, so one Session Manager drives every Engine (ADR-033). The CEO also ruled "Ifx cannot be an engine".
-- **Current text.** "IFX may expose technical interfaces… independent of suite business domains." Also "component service contracts… cannot be relocated" into IFX.
-- **Why a gap.** A Manager-to-Engine abstraction is a contract between two components, which is a component service contract. It is also generic and behavior-free. The text does not say which wins.
-- **Proposed fix.** Rule explicitly whether an abstraction over a component boundary is technical or a service contract. If the answer is "service contract", the owning Manager publishes it and Engines adapt to it.
-- **Check.** The Gamer ADR-033 fallback (Manager-owned contract) and the Ifx-interface option each classify unambiguously.
+- **Status at a829ee5.** `architecture-and-vbd-boundaries.md`, IFX scope: "An interface that defines a business operation or a Manager-to-Engine interaction remains a component contract even when every input and output is generic." This decides the Ifx option: rejected.
+- **Remaining.** It does not say who owns a contract that several Engines implement for one Manager. Governance assigns a contract to its provider ("Reuse of a provider contract by multiple authorized consumers leaves ownership with the provider"), but there are many providers and one consumer. Nor does it say whether a polymorphic family of Engines behind one contract counts as a volatility or a smell (see decomposition review).
+- **Proposed fix.** In `contracts-and-public-surface.md` state who owns a contract implemented by several Engines (for example the consuming Manager's AA publishes it and each Engine adapts), and that this needs a recorded volatility rationale.
+- **Check.** Gamer ADR-033 fallback (Manager-owned contract) classifies from text with a named owner.
 
 ## B. Missing rules
 
-### B1. Every data store is an Access component
-
-- **What happened.** The first design placed the game list and rules in an Access component, and an in-memory store alone in a shell. The CEO ruled that every store is an Access component, even in memory.
-- **Current text.** Access is "query and persistence patterns; lowest expected rate of change." No sentence covers in-memory or cache stores.
-- **Why a gap.** An in-memory dictionary can be written anywhere. Also, `util-components.md` says a Util "may hide a complete VBD stack (Manager, Engine, Access) behind a single entry library", which lets storage hide inside a Util.
-- **Proposed fix.** Add to the Access definition: any component state that outlives a call, including in-memory, is held by an Access component. Add to Util: a hidden Access stack must still be named and owned as an Access, or restrict the allowance.
-- **Check.** A reviewer can reject an in-memory store inside a Util or Engine from the text.
-
-### B2. Util forms
-
-- **What happened.** The CEO ruled that Utils may be wrappers for subsystems or simple static helpers; randomness was a candidate.
-- **Current text.** "Utilities are usually static helpers." and the hidden-stack allowance.
-- **Why a gap.** "Usually" gives no limits, and a wrapper for an external subsystem is not named.
-- **Proposed fix.** List the forms: static helper, subsystem wrapper, hidden VBD stack for technical capabilities. Restate that business content is prohibited.
-- **Check.** A randomness Util, a JSON wrapper and a clock helper each fit a named form.
-
-### B3. Two-layer Ifx
+### B3. Two-layer Ifx — Partially covered
 
 - **What happened.** The CEO directed: use upstream `vc.Ifx` as a helper library, and create a suite-local Ifx for needs specific to this suite.
-- **Current text.** "IFX – the suite-local software framework…" in Governance. Ifx #55 defines the infrastructure scope but not how a suite consumes it.
-- **Why a gap.** Two things carry the name IFX: the upstream repository pinned in `framework-lock.json`, and a suite-local project. Nothing separates their rules, how the suite consumes the upstream package (package, source, or project reference), how the pin is checked, or who owns the local one.
-- **Proposed fix.** Add a "Consuming upstream Ifx" section to `framework-adoption.md`: package-only consumption at the pinned revision, no source copying, and the local Ifx lists what it adds and why upstream could not host it.
-- **Check.** A suite can answer "which Ifx does this type belong to" for any shared type.
-
-### B4. Data-driven rules
-
-- **What happened.** The CEO asked whether game rules could be stored in JSON. The honest answer is split: parameters yes, control flow no. The design recorded this as ADR-036.
-- **Current text.** None. Access is described as persistence patterns, Engine as behavior.
-- **Why a gap.** Without guidance, agents either embed rules in data and build an interpreter, or ignore data-driven parameters.
-- **Proposed fix.** State: parameters and configuration (tables, thresholds, layouts) may live in data owned by an Access component and be read by an Engine. Rule logic stays in the Engine. A rules interpreter is its own volatility and needs an SA decision.
-- **Check.** A scoring constant and a capture rule classify differently.
-
-### B5. Decomposition by feature list
-
-- **What happened.** The first design had one Engine per game and one Manager per game. The 1:1 Manager-to-Engine map and the "category" taxonomy (board, card, strategy) were not caught until the CEO challenged them.
-- **Current text.** `decomposition.md` asks "is this boundary based on volatility or merely on a feature/function name?" `design-validation.md` asks for "a stated volatility rationale".
-- **Why a gap.** A stated rationale is easy to write after the fact. Nothing lists the known smells.
-- **Proposed fix.** Add a smell list: a Manager that only forwards to one Engine, components that mirror the requirements list, category used as a volatility boundary, duplicated stable concepts forced by a boundary.
-- **Check.** Each smell produces a required rationale or a redesign.
+- **Status at a829ee5.** `SD/workflows/ifx-reuse-escalation.md`, Scope: "The suite-local IFX under `src/ifx/` may consume the universal `vc.Ifx` library." `framework-adoption.md`, step 1: "Record whether the suite consumes upstream Ifx. When upstream use is approved, record the consumption mode and resolved dependency. Record any local IFX additions under the suite-local IFX AA…"
+- **Remaining.** Allowed consumption modes are not listed (package, project reference or source copy). Nothing forbids copying upstream source. Nothing says how a shared type is attributed to upstream or local Ifx, how the pinned revision is checked against the consumed package, or what happens on a name clash.
+- **Proposed fix.** In `framework-adoption.md` list modes (package at the pinned revision is the default; no source copying), require the local Ifx to list additions and why upstream could not host them, and require a pin check at validation.
+- **Check.** For any shared type a suite can answer "which Ifx, which revision".
 
 ## C. Process and tooling gaps
 
-### C1. Ontology baking in architecture
-
-- **What happened.** The draft ontology defined "Suite-local Ifx: the shared library inside this suite holding game contracts, primitives and catalog metadata." The design inherited it. The ontology is approved before design.
-- **Current text.** The ontology is "the PO's business terminology". Nothing bars architecture terms.
-- **Proposed fix.** Ontology entries describe business concepts only. Component names, project layout and sharing decisions belong to System Design.
-- **Check.** PO checklist has the item; `design-validation.md` rejects a design that cites the ontology for placement.
-
-### C2. Requirements that prescribe structure
-
-- **What happened.** Requirement GAM-SH-003 specified a shared Ifx for contracts. The SA copied it.
-- **Current text.** Covered by `design-validation.md` (sixth bullet) at validation time, after the design exists.
-- **Remaining gap.** Intake does not screen. The conflict surfaces late.
-- **Proposed fix.** Add the same screen to requirements intake: flag any requirement that dictates component placement or sharing.
-
-### C3. Detecting a type owned by nobody
-
-- **What happened.** Types such as game result and card were defined in a shared project used by two or more components, with no single owner.
-- **Current text.** `design-validation.md` verifies ownership "for each affected business contract and object", but starts from objects already assigned an owner.
-- **Remaining gap.** It does not require listing every type used across a boundary.
-- **Proposed fix.** Require a table of every type that crosses a component boundary with its owner. Any type with two definers or no owner fails.
-
-### C4. Solo-CEO waiver
+### C4. Solo-CEO waiver — Open
 
 - **What happened.** Step 2 of project delivery needs a Scribe, an independent auditor and a supervisor. None existed. The CEO waived the independent steps in session, and readiness was recorded in `status.md` with no Scribe receipt.
-- **Current text.** "Before the Scribe exists the CEO retains the signed launch decision and installer receipts outside worker control."
-- **Why a gap.** That covers installation, not a long-running waiver. Nothing defines what a waiver allows, its expiry, or how agents mark records written under it.
-- **Proposed fix.** Define a recorded waiver mode: scope, which gates stay mandatory, how it is marked in records, and how to leave it.
+- **Status at a829ee5.** Searched `SD`, `TM`, `IS`, `docs/ONBOARDING.md`, `templates`, `tools/TOOLS.md` for `waiver`, `waive`, `solo`, `single person`, `one-person`. Only hits: the council "cannot… waive a domain review" (`authority/implementation-leadership-council.md`) and `project-delivery.md`, Initialize the suite: "Before the Scribe exists the CEO retains the signed launch decision and installer receipts outside worker control… The temporary grant permits only installation, registration, discovery intake and isolated qualification. No application implementation, production action, self-approval or unobserved write is permitted." That covers installation only. Framework `docs/operations.md` has `ceo pause/resume/restart/stop/start` but no waiver mode.
+- **Why a gap.** A one-person suite cannot meet the independence rules, and the text forbids self-approval without a sanctioned alternative.
+- **Proposed fix.** Define a recorded waiver mode: which independence checks are waived, which stay mandatory (published ontology, design approval, planned gate), how records written under it are marked, its expiry, and how to leave it.
+- **Check.** A reviewer can tell from a record whether it was produced under a waiver.
 
-### C5. Restart
+### C6. Pinned revisions unavailable locally — Partially covered
 
-- **What happened.** The CEO asked to "restart the development process" and then authorized deleting `src/` and `tests/`. The workflow offered no procedure.
-- **Current text.** The suite ID and CEO launch revision are the "restart key", with recovery rules in `framework-adoption.md`.
-- **Why a gap.** Nothing says what is preserved (intake, requirements, receipts), what may be discarded (code, designs), or which gate resets.
-- **Proposed fix.** Add a restart section: what is kept, what is deleted, and that the gate falls back to `ready` until design is reapproved.
+- **What happened.** Worktrees for the pinned Governance and Agentic revisions failed with "invalid reference" until `git fetch` ran.
+- **Status at a829ee5.** Framework `docs/operations.md`: "`hydrate --checkouts PATH` | Materialize the release's exact upstream commits in a dedicated directory. Reuse clean matching checkouts." `docs/distribution.md`: `python tools/framework.py hydrate --checkouts upstream --json`. Framework tests show failures for local changes, wrong commit and "Suite lock differs from this Framework release".
+- **Remaining.** Hydrate is bound to the Framework release's pins. A suite pinned to other revisions (as Gamer is during upgrade) cannot hydrate its own lock, and it is documented under the Framework distribution flow, not suite adoption. Not wired into `vc framework validate`.
+- **Proposed fix.** Let `hydrate` accept the suite's `framework-lock.json` read-only and document it in `framework-adoption.md`.
+- **Check.** Fresh clone, run one command, then `git show <pin>:<path>` works for every pin.
 
-### C6. Pinned revisions unavailable locally
-
-- **What happened.** Worktrees for the pinned Governance and Agentic revisions failed with "invalid reference" until `git fetch` ran. The pin guidance exists but no tooling materializes it.
-- **Proposed fix.** Add a `framework.py` command that fetches a pin read-only into a scratch directory.
-
-### C7. Validator depth
+### C7. Validator depth — Partially covered
 
 - **What happened.** `framework.py validate` returned `structure: valid` and `readiness: unchecked` throughout, including while the design violated the ownership rule.
-- **Proposed fix.** Add a design lint: flag business-type declarations in IFX, Util or shared projects, and flag a type defined by more than one project.
+- **Status at a829ee5.** Framework `docs/operations.md`: "`validate` | Check suite scaffold, baseline pins, intake and workflow. Reports design approval and readiness as unchecked." `tools/framework.py` returns `"validationScope": "adoption-structure"`, `"designApproval": "unchecked"`. The scope is now explicit, which removes the misleading reading. Governance `tools/check_instructions.py` checks only that Governance text contains the rules.
+- **Remaining.** No design or code lint. Business-type declarations in IFX, Util or shared projects, and a type defined in more than one project, are not detected anywhere. Searched Governance `tools/` for design lint, business type, declaration: only a C# layout check.
+- **Proposed fix.** Add an opt-in `vc framework lint design` that flags public type declarations in IFX, Util or `*.Common`-style projects, and one type name defined in more than one project, and reports its findings as evidence for the SA self-check.
+- **Check.** A fixture with a game type in the local Ifx fails the lint.
 
-## D. Agent behavior
+## E. New gaps
 
-### D1. No pre-publish self-check
+### E1. `local-ontology.md` contradicts the ontology rule
 
-- **What happened.** The SA agent repeated the requirement wording, then its own earlier plan, without testing them against the ownership rule. The CEO caught three architecture errors in review.
-- **Current text.** `design-validation.md` lists checks but states nobody runs them before the SA submits.
-- **Proposed fix.** In the SA procedure (Agentic), require the SA to run the validation list against the draft and record the result with the submission.
+- **What happened.** The CEO challenge on ontology (C1) is fixed in `TM/ontology.md`, but a second governing text still invites architecture terms.
+- **Current text.** `SD/infrastructure/local-ontology.md` (version 1.3.0, last updated 2026-12-05): "A governed local ontology defines business terms, architecture terms, component names, historical names, aliases, relationship types, domain concepts, and approved terminology." Versus `TM/ontology.md`: "Record component placement, contract ownership and project layout in System Design and Detailed Design."
+- **Why a gap.** A PO following the first text puts component names into the ontology, which is the Gamer C1 failure. The two texts disagree on whether component names are ontology content.
+- **Proposed fix.** Align `local-ontology.md`: business terms only in the PO ontology, architecture terms and component names in System Design. Name which artifact holds historical component names and aliases.
+- **Check.** One rule answers "where does the name of a component go".
+
+### E2. Shared behavior between Engines has no home
+
+- **What happened.** ADR-035 proposed a `Pile<TItem>` in the suite-local Ifx to remove duplication across three card Engines. The alternatives were not weighed against the Governance text.
+- **Current text.** `architecture-and-vbd-boundaries.md`, Call hierarchy: "Engines must not call other Engines." IFX scope bans business rules and domain-bearing types. `decomposition.md`, review: "a stable concept repeated solely because of a proposed boundary" is a smell.
+- **Why a gap.** The text names the smell and bans every sharing route (Engine call, IFX, Util) without stating the remedy: one Engine owning the shared rule, a Manager composing two Engines, or recorded acceptance of the duplicate.
+- **Proposed fix.** In decomposition, add the allowed remedies and when each applies. Also say that a stateless algorithm with no business meaning (such as shuffle) may be a Util or IFX helper, which ties to A1 and A2.
+- **Check.** A design with duplicated pile logic in two Engines gets exactly one required rationale or redesign.
+
+### E3. Cache and Util state ownership wording
+
+- **What happened.** The randomness provider (A2) and a session list raised the question of which held state is an Access store and which is Util or cache state.
+- **Current text.** `data-access-standards.md`, Rules: "Call-local values, client presentation state and replaceable performance caches retain their existing technical or client ownership. Treat a cache used as the authoritative record source as a store." `util-components.md` allows a hidden stack but gives no state rule.
+- **Why a gap.** "Existing technical ownership" has no named owner for a cache, and state held by a Util wrapper (a seeded generator) is not classified as either.
+- **Proposed fix.** Add: a replaceable cache is owned by the component that reads it or by a Util. Util state must be derivable, replaceable and non-authoritative. Anything else is an Access store.
+- **Check.** A seeded random source, a derived lookup cache and a session list classify differently.

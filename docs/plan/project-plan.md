@@ -3,21 +3,23 @@ title: Gamer project plan
 address: suite/plan/project-plan
 owner: agent/pm
 status: draft
-version: 0.3.0
+version: 0.4.0
+last_updated: 2026-12-08
+tags: [gamer, plan]
 ---
 
 # Gamer project plan
 
-PM plan for the seven-game suite under the CEO launch decision of 2026-12-07 ([status](status.md)). The CEO acts as Scribe, auditor and approver under the waiver. The gate remains `ready` until every item in section 9 is recorded. Nothing here authorizes implementation. **Revision 0.3.0** applies the CEO rulings on two Ifx layers (universal `vc.Ifx` consumed as a package, plus a restricted suite-local Ifx with null provider defaults only; ADR-030), Access-only storage (ADR-031), Util-only randomness (ADR-032), and records for CEO decision one generic Session Manager (ADR-033), the `vc.Ifx` envelope (ADR-034), `Pile<TItem>` (ADR-035) and catalog parameters (ADR-036). The plan has one Session Manager, a foundation increment that publishes the suite-local Ifx first, and per-component contract publication. If the CEO rejects ADR-033 the per-game Manager work items of revision 0.2.0 return in I2 and I4 to I8.
+PM plan for the seven-game suite under the CEO launch decision of 2026-12-07 ([status](status.md)). The CEO acts as Scribe, auditor and approver under the waiver. The gate remains `ready` until every item in section 9 is recorded. Nothing here authorizes implementation. **Revision 0.4.0 (2026-12-08)** follows the re-pin (Governance a829ee5, Ifx c1cc15a, Agentic 8e1c9e9). Design approval is held for the CEO decision on three Governance conflicts: ADR-033 (generic engine interface in Ifx), ADR-036 (parameters provider and null default in Ifx) and ADR-035 (neutral rename), see [system design](../design/system-design.md) 5.0.3. If the CEO adopts the conforming fallbacks (F-1 per-game Managers, F-3 parameters through `Access.Catalog`, per-Engine piles), the suite-local Ifx is not created and the I1 Ifx work items are removed while the per-game Manager work items return in I2 and I4 to I8. Any earlier design approval is reset by this revision. ADR-034's response shape is mandated by Governance. **Revision 0.3.0** applies the CEO rulings on two Ifx layers (universal `vc.Ifx` consumed as a package, plus a restricted suite-local Ifx with null provider defaults only; ADR-030), Access-only storage (ADR-031), Util-only randomness (ADR-032), and records for CEO decision one generic Session Manager (ADR-033), the `vc.Ifx` envelope (ADR-034), `Pile<TItem>` (ADR-035) and catalog parameters (ADR-036). The plan has one Session Manager, a foundation increment that publishes the suite-local Ifx first, and per-component contract publication. If the CEO rejects ADR-033 the per-game Manager work items of revision 0.2.0 return in I2 and I4 to I8.
 
 ## 1. Inputs
 
 | Input | Revision | State |
 | --- | --- | --- |
-| [Ontology](../business/ontology.md) | 0.5.0, entries at revision 1 | Draft, unapproved, no digest |
+| [Ontology](../business/ontology.md) | 0.6.0, entries at revision 1 | Draft, unapproved, no digest |
 | [Requirements inventory](../business/requirements-inventory.md) | 0.2.3 | Draft |
-| [System design](../design/system-design.md), [interactions](../design/interactions.md), [decisions](../design/decisions.md), [validation](../design/validation.md) | 0.3.0 each | Draft |
-| [Verification design](../design/verification-design.md) | 0.3.0 | Draft |
+| [System design](../design/system-design.md), [interactions](../design/interactions.md), [decisions](../design/decisions.md), [validation](../design/validation.md) | 0.4.0 each | Draft |
+| [Verification design](../design/verification-design.md) | 0.4.0 | Draft |
 
 ## 2. Delivery sequence
 
@@ -66,7 +68,7 @@ Work item IDs are `WI-<increment>-<nn>`. Dependencies are within the increment u
 | WI-1-06 | Util.Randomness design (specified seeded algorithm, fixture variant), implementation and tests | Util AA, PD, TD | none |
 | WI-1-07 | CI pipeline: build, unit tests, coverage, layout, reference-graph, no-shared-type and Ifx content scan (VT-S-01..05) | DevOps AA, DevOps | WI-1-01 |
 | WI-1-08 | Verification infrastructure: Windows runner capable of MAUI UI automation, Playwright browsers | Infrastructure AA and Developer, TA acceptance | WI-1-07 |
-| WI-1-09 | Confirm consumption of the pinned universal `vc.Ifx` (d93da50, ADR-034): restore the `net10.0` package from `net11.0` projects, package feed, analyzers produce no false positives against this design | EA, SA | CEO decision |
+| WI-1-09 | Confirm consumption of the pinned universal `vc.Ifx` (c1cc15a, ADR-034): restore the `net10.0` package from `net11.0` projects, package feed, analyzers produce no false positives against this design | EA, SA | CEO decision |
 
 Exit: Ifx, Util and the two Access components built and tested; CI green including the reference-graph, no-shared-type and Ifx content checks; TA accepts infrastructure.
 
@@ -223,7 +225,7 @@ Substitutes are limited to unit tests (per-component doubles, fixture arrangemen
 | R-6 | Hidden hand leaks over the Blazor circuit | VT-GIN-09, Security review WI-7-05 | Security Architect |
 | R-7 | Seeded shuffle drifts across runtimes | Specified algorithm in the Util design, golden arrangements (verification design 3) | Util AA, TA |
 | R-8 | Layout exception E-2 (`src/util`) rejected | SA and CEO decide before WI-1-01 | SA |
-| R-9 | Universal `vc.Ifx` (d93da50, verified by reading; ADR-034) may not restore from `net11.0` projects, may need a feed, or its analyzers may false-positive against this design | EA confirms before WI-1-03; fallback is per-component response types (ADR-034 alternative) | SA, EA |
+| R-9 | Universal `vc.Ifx` (c1cc15a, verified by reading; ADR-034) may not restore from `net11.0` projects, may need a feed, or its analyzers may false-positive against this design | EA confirms before WI-1-03; fallback is per-component response types (ADR-034 alternative) | SA, EA |
 | R-10 | Seven games with a thin team serialize delivery | I4 to I8 parallelizable after I3; the PM may reorder with CEO consent | PM |
 | R-11 | Duplicated vocabulary (cards, squares), double client presentation, and Engine contract references from the Clients (type-only, ADR-033) raise cost and drift risk | Accepted by CEO ruling (ADR-022, 025, 027); pass-through and mapping tests C-09 and parity tests contain drift | PM, TA |
 | R-12 | Opaque JSON board in `Access.GameState` hides schema drift between Engine versions | Engine-owned snapshot version field; Restore validates; per-game Access alternative in ADR-029 | SA |
@@ -234,9 +236,9 @@ Substitutes are limited to unit tests (per-component doubles, fixture arrangemen
 
 Record each approval with date; the gate stays `ready` until items 1 to 4 are complete.
 
-- [ ] 1. **Ontology approval.** Approve [ontology](../business/ontology.md) 0.5.0 (PO owns; CEO confirms). Includes the PO proposed resolutions OQ-03 to 07, 09, 11 to 13, 15, 20, and the Solitaire pass interpretation, and the `component-ownership` and two-layer Ifx definitions. CEO: ______ Date: ______
-- [ ] 2. **Design approval.** Approve [system design](../design/system-design.md), [interactions](../design/interactions.md), [decisions](../design/decisions.md) and [validation](../design/validation.md) 0.3.0, including the ownership and Ifx ADRs (022 to 027, 030 to 032), the **CEO review** ADRs (009, 016, 021, 027, 029), the **CEO decision** ADRs (033 one generic Session Manager, 034 `vc.Ifx` envelope, 035 `Pile<TItem>`, 036 catalog parameters) and layout exception E-2 (ADR-020). CEO: ______ Date: ______
-- [ ] 3. **Verification design approval.** Approve [verification design](../design/verification-design.md) 0.3.0 (SA conformance and TA plan approval waived). CEO: ______ Date: ______
+- [ ] 1. **Ontology approval.** Approve [ontology](../business/ontology.md) 0.6.0 (PO owns; CEO confirms). Includes the PO proposed resolutions OQ-03 to 07, 09, 11 to 13, 15, 20, and the Solitaire pass interpretation, and the trimmed `component-ownership` definition (business meaning only). CEO: ______ Date: ______
+- [ ] 2. **Design approval.** Approve [system design](../design/system-design.md), [interactions](../design/interactions.md), [decisions](../design/decisions.md) and [validation](../design/validation.md) 0.4.0, including the ownership and Ifx ADRs (022 to 027, 030 to 032), the **CEO review** ADRs (009, 016, 021, 027, 029), the **CEO decision** items on Governance conflicts (033 generic engine interface, 036 parameters provider and null default, 035 neutral `Pile` rename; fallbacks F-1, F-3 and per-Engine piles in system design 5.0.3), ADR-034 (shape mandated by Governance; confirm use of the `vc.Ifx` package) and layout exception E-2 (ADR-020). Approval of any earlier revision is reset. CEO: ______ Date: ______
+- [ ] 3. **Verification design approval.** Approve [verification design](../design/verification-design.md) 0.4.0 (SA conformance and TA plan approval waived). CEO: ______ Date: ______
 - [ ] 4. **Plan approval.** Approve this plan, including the sequence and the two refinements in section 2. CEO: ______ Date: ______
 - [ ] 5. EA confirms technology choices (system design section 8): .NET and MAUI versions and targets, Blazor hosting, Aspire version, browsers and UI-automation tooling.
 - [ ] 6. EA and PO confirm performance thresholds Q-03 and Q-04.

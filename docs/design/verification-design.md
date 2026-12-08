@@ -3,11 +3,16 @@ title: Gamer verification design
 address: suite/design/verification-design
 owner: agent/ta
 status: draft
-version: 0.3.0
+version: 0.4.0
+last_updated: 2026-12-08
+tags: [gamer, design, verification]
+---
 
 # Gamer verification design
 
-Written by the TA role under the verification workflow pinned at Governance 963a687 (`docs/software-delivery-governance/workflows/verification.md` and `docs/implementation-standards/verification-and-delivery/*`). The CEO waived the independent TA, Scribe and SA conformance steps for this repository and acts as approver. Approval of a revision is recorded in section 11. No test code exists yet; this document is the design the Test Developer implements after the `planned` gate.
+Written by the TA role under the verification workflow pinned at Governance a829ee5 (`docs/software-delivery-governance/workflows/verification.md` and `docs/implementation-standards/verification-and-delivery/*`). The CEO waived the independent TA, Scribe and SA conformance steps for this repository and acts as approver. Approval of a revision is recorded in section 11. No test code exists yet; this document is the design the Test Developer implements after the `planned` gate.
+
+**Revision 0.4.0 (2026-12-08)** rechecks the design against Governance a829ee5: the Ifx content scan follows the IFX scope (no business-operation or Manager-to-Engine interface in Ifx), and section 10 lists the tests that change if the CEO decides the conflicts C-1 to C-3 (system design 5.0.3). The boundary type inventory (system design 5.7) gives VT-S-04 its expected owner list. Contract tests stay per owning component.
 
 **Revision 0.3.0** follows the CEO rulings on two Ifx layers (ADR-030): the universal `vc.Ifx` consumed as a package and a restricted suite-local Ifx (`Ifx.Engines`, `Ifx.Piles`) with null provider defaults only; one generic `Manager.Session` replacing the six per-game Managers (ADR-033, CEO decision pending); the `vc.Ifx` response envelope (ADR-034); engine parameters from catalog JSON (ADR-036). Tests stay in the owning component's project. A test of a generic Ifx type uses a non-business item type, and per-Engine interface-conformance tests live in each Engine's own project (no shared conformance kit). If the CEO rejects ADR-033, the per-game Manager rows of revision 0.2.0 return.
 
@@ -17,10 +22,10 @@ Written by the TA role under the verification workflow pinned at Governance 963a
 
 | Input | Revision | State |
 | --- | --- | --- |
-| [Ontology](../business/ontology.md) | 0.5.0, entries at revision 1 | Draft, not approved, no digest |
+| [Ontology](../business/ontology.md) | 0.6.0, entries at revision 1 | Draft, not approved, no digest |
 | [Requirements inventory](../business/requirements-inventory.md) and seven requirement documents | 0.2.3 and drafts 0.1.x | Draft |
-| [System design](system-design.md), [interactions](interactions.md), [decisions](decisions.md), [validation](validation.md) | 0.3.0 | Draft, SA owned |
-| Unit-testing, integration-support and definition-of-done standards | Governance 963a687 | Pinned, read-only |
+| [System design](system-design.md), [interactions](interactions.md), [decisions](decisions.md), [validation](validation.md) | 0.4.0 | Draft, SA owned |
+| Unit-testing, integration-support and definition-of-done standards | Governance a829ee5 | Pinned, read-only |
 
 Expected outcomes below follow the ontology resolutions, not the unresolved wording in the original acceptance rows. Where an original row says "documented choice" (GIN-AC-02, GIN-AC-03, SOL-AC-02, CHK-AC-07, CHS-AC-06) the test design states the resolved outcome and cites the OQ and ADR. A change of any resolved rule invalidates the marked tests (section 10).
 
@@ -263,12 +268,15 @@ Each row is **applicable**, **notApplicable** or **unresolved** per the project-
 | verification | Applicable | Engine line coverage at least 95% and branch coverage at least 90% (a report, not proof, per the standard); all tests deterministic (three consecutive identical runs); no test depends on the clock, network or ambient randomness; independence recorded per work item | CI coverage report, VT-DET-01 |
 | technology | Applicable | Build with warnings as errors, nullable on, C# 14, SDK per `global.json`; layout check clean (`Test-CSharpLayout`); reference graph follows the closed hierarchy (Clients to the two Managers and type-only to Engine contracts; Managers to Access, Util and the Ifx engine interface; Engines to Ifx and `vc.Ifx` only; Access to `vc.Ifx` only; no Engine to Engine; no Manager to Manager; no reference to another component's `.Service`); no two components share a business type; Ifx holds no business content; no private field starts with an underscore; async methods end in `Async` with `CancellationToken` last | VT-S-01 reference-graph and naming tests, VT-S-04 no-shared-type test, VT-S-05 Ifx content scan, build gate |
 
-Static tests: VT-S-01 loads project references and asserts the hierarchy; VT-S-02 checks naming rules with the analyzer set; VT-S-03 checks that engines reference no I/O, clock, `System.Random` or Access types (Q-02); VT-S-04 asserts that no public type name or definition is declared in two components' `.Contract` projects except through the Governance reuse path and that each `.Contract` project builds in isolation (Q-13); VT-S-05 scans the suite-local Ifx projects and fails on any suit, rank, color, value, rule, outcome or result type, any engine behavior, and any provider implementation other than a null provider.
+Static tests: VT-S-01 loads project references and asserts the hierarchy; VT-S-02 checks naming rules with the analyzer set; VT-S-03 checks that engines reference no I/O, clock, `System.Random` or Access types (Q-02); VT-S-04 asserts that no public type name or definition is declared in two components' `.Contract` projects except through the Governance reuse path and that each `.Contract` project builds in isolation (Q-13); VT-S-05 scans the suite-local Ifx projects and fails on any suit, rank, color, value, rule, outcome or result type, any engine behavior, any interface that carries a business operation or a Manager-to-Engine interaction (`ifx-scope`), and any provider implementation other than a technical null provider; VT-S-04's expected owner list is the boundary type inventory (system design 5.7).
 
 ## 10. Test impact of pending decisions
 
 | Pending item | Tests affected | Rule |
 | --- | --- | --- |
+| C-1 ADR-033 conflicts with Governance (CEO decision) | VT-S-05, Manager.Session tests, per-Engine conformance tests, parity scripts | Fallback F-1 moves the engine interface into each Engine's `.Contract`, replaces the generic Manager tests with per-game Manager tests, and removes the Client-to-Engine type reference check |
+| C-2 ADR-036 provider interface (CEO decision) | VT-S-05, parameter tests in Manager.Session | Fallback F-3 drops provider and null-provider tests; Manager.Session reads parameter text from Access.Catalog |
+| C-3 ADR-035 neutral sequence (CEO decision) | Ifx.Piles tests | Rename changes test names only; the per-Engine fallback adds pile tests to each card Engine |
 | ADR-016 Gin scoring totals and the 25 plus difference reading | GIN-AC-06, VT-GIN-06, GIN-AC-02 | CEO review; a change revises these rows only |
 | ADR-021 pass counting (PO interpretation, CEO to confirm) | SOL-AC-02, SOL-AC-06, VT-SOL-02, VT-SOL-07 | A change of interpretation revises the fixtures only |
 | ADR-009 hosting (EA to confirm) | VT-GIN-09, INT-S4, INT-S9 | A change of hosting revises the Blazor harness |
