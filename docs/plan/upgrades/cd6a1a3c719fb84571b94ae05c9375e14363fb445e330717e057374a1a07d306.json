@@ -1,0 +1,7 @@
+{
+  "suiteId": "5a153ec3-5a64-44d0-8f16-156374c45602",
+  "from": "cd6a1a3c719fb84571b94ae05c9375e14363fb445e330717e057374a1a07d306",
+  "to": "a528928c1a48631a962526a42c57557f6d6bc85b8be49b64540281768c89aa28",
+  "decision": "ceo/gamer-framework-upgrade-2026-12-08@1",
+  "previous": "{\n  \"schemaVersion\": 1,\n  \"repositories\": {\n    \"governance\": {\n      \"repository\": \"visionarycoder/vc.Governance\",\n      \"revision\": \"963a687ef3d026883de3403b56f7a1dc19ff0828\"\n    },\n    \"ifx\": {\n      \"repository\": \"visionarycoder/vc.Ifx\",\n      \"revision\": \"d93da50fb63b1e5ffdb947583ebf1677d867eafa\"\n    },\n    \"agentic\": {\n      \"repository\": \"visionarycoder/vc.Agentic\",\n      \"revision\": \"eae0aa463126387cbfe2a7ac2af3f8e2593f1fab\"\n    }\n  }\n}\n"
+}
