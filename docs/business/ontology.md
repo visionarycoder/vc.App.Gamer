@@ -3,7 +3,7 @@ title: Gamer ontology
 address: suite/business/ontology
 owner: agent/po
 status: draft
-version: 0.3.0
+version: 0.3.1
 last_updated: 2026-12-07
 tags: [gamer, ontology]
 ---
@@ -12,7 +12,7 @@ tags: [gamer, ontology]
 
 Draft PO extraction of nouns, verbs and rules from the seven requirement documents indexed in [intake.json](intake.json). Nothing here is approved until the CEO approves it (see Approval): the PO records approval per entry and the CEO confirms product direction. Entry addresses follow `ontology/<domain>/<term>`. Domains: `shell`, `game` (shared by all games), `cards` (shared by the card games), `tic-tac-toe`, `checkers`, `chess`, `solitaire`, `gin-rummy`, `five-card-stud`. A source `@1` is the draft revision whose digest is recorded in intake.json. Every entry is revision 1; entries changed by the 0.3.0 resolutions remain revision 1 until approval, when the approved digest is recorded. Each requirement ID cited is in the named document. This revision supersedes 0.1.0, whose shell and shared terms are retained and re-addressed below.
 
-Revision 0.3.0 (2026-12-07) records the CEO's decisions and PO proposals for every open question. The CEO acts as Scribe for this repository (waiver in [status](../plan/status.md)).
+Revision 0.3.1 (2026-12-07) replaces the Gin Rummy empty-stock rule (OQ-17) with the CEO's three-pass rule. Revision 0.3.0 (2026-12-07) records the CEO's decisions and PO proposals for every open question. The CEO acts as Scribe for this repository (waiver in [status](../plan/status.md)).
 
 **Approval:** CEO approval of this ontology (draft to approved) is a separate step and is pending. CEO: ______ Date: ______
 
@@ -30,7 +30,7 @@ Status values: **CEO decided** (decision of 2026-12-07 recorded by the PO) and *
 | OQ-10 | CEO decided | Checkers is American draughts: men move forward only. A draw follows 40 consecutive king-only moves by each side (no capture, no man move). |
 | OQ-14 | CEO decided | Chess promotion is automatic to a queen. There is no underpromotion. |
 | OQ-16 | CEO decided | Solitaire: draw-one, unlimited stock recycling, Kings only on an empty tableau pile, waste-to-tableau and foundation-to-tableau moves allowed, stuck means no legal move exists. |
-| OQ-17 | CEO decided | Gin Rummy: the non-dealer plays first; an empty stock ends the hand as a draw (no score); a player may not draw the card they just discarded. |
+| OQ-17 | CEO decided | Gin Rummy: the non-dealer plays first; a player may not draw the card they just discarded. **Superseded in part (CEO, 2026-12-07, later decision):** the earlier "empty stock ends the hand as a draw" is replaced. When the stock is exhausted, the discard pile except its top card is turned over to form a new stock, allowing 3 total passes (loops) through the deck. The hand ends as a draw (no score) only when the stock would be exhausted after the 3rd pass. PO interpretation, CEO to confirm: a pass is one full pass through the 52-card deck from the stock, the initial stock is pass 1; turning over keeps the cards in reverse order without shuffling; the turn-over happens at the end of the turn in which the stock empties, after the discard. |
 | OQ-18 | CEO decided | Gin Rummy scoring: gin bonus 25, undercut bonus 25, a knock wins the deadwood difference; the game is played to 100; no layoff. |
 | OQ-19 | CEO decided | Keep the name Five-Card Stud. Five face-up cards each, no betting, no pot. Equal best hands tie. |
 
@@ -162,7 +162,7 @@ Source: gamer/business/tic-tac-toe/requirements@1 TTT-BR-006, gamer/business/che
 ## ontology/game/draw
 Revision: 1
 Kind: noun
-Definition: A terminal result in which no side wins. Triggers are game-specific: Tic-Tac-Toe full board, Checkers king-only counter, Chess stalemate and the other listed draws, Gin Rummy empty stock, Five-Card Stud identical hands.
+Definition: A terminal result in which no side wins. Triggers are game-specific: Tic-Tac-Toe full board, Checkers king-only counter, Chess stalemate and the other listed draws, Gin Rummy stock exhausted after the 3rd pass, Five-Card Stud identical hands.
 Source: gamer/business/tic-tac-toe/requirements@1 TTT-BR-004, gamer/business/checkers/requirements@1 CHK-BR-006, gamer/business/chess/requirements@1 CHS-BR-007
 ## ontology/game/new-game
 Revision: 1
@@ -197,7 +197,7 @@ Source: gamer/business/gin-rummy/requirements@1 GIN-BR-001, gamer/business/five-
 ## ontology/cards/stock
 Revision: 1
 Kind: noun
-Definition: The face-down pile from which cards are drawn. Solitaire: 24 cards after the deal. Gin Rummy: the remaining 31 cards after the deal and the first discard (OQ-17); an empty stock ends the hand as a draw.
+Definition: The face-down pile from which cards are drawn. Solitaire: 24 cards after the deal. Gin Rummy: the remaining 31 cards after the deal and the first discard (OQ-17), which is pass 1. When it is exhausted the discard pile except its top card is turned over to form a new stock, up to 3 passes in total; the hand ends as a draw when the stock would be exhausted after pass 3 (OQ-17, CEO decided; pass counting PO interpretation, CEO to confirm).
 Source: gamer/business/solitaire/requirements@1 SOL-BR-001, gamer/business/gin-rummy/requirements@1 GIN-BR-001
 ## ontology/cards/draw-card
 Revision: 1
@@ -362,7 +362,7 @@ Source: gamer/business/gin-rummy/requirements@1 GIN-BR-001, GIN-BR-002
 ## ontology/gin-rummy/turn-sequence
 Revision: 1
 Kind: rule
-Definition: A turn is exactly one draw (stock top or discard top, never the card that player just discarded) followed by exactly one discard. The non-dealer takes the first turn of each hand. Between turns a hand-over screen hides both hands until the incoming player confirms (OQ-08, OQ-17, CEO decided). The hand ends as a draw, with no score, when the stock is empty.
+Definition: A turn is exactly one draw (stock top or discard top, never the card that player just discarded) followed by exactly one discard. The non-dealer takes the first turn of each hand. Between turns a hand-over screen hides both hands until the incoming player confirms (OQ-08, OQ-17, CEO decided). When the stock is exhausted it is rebuilt from the discard pile except its top card, for up to 3 passes in total. The hand ends as a draw, with no score, only when the stock is exhausted after the 3rd pass (OQ-17, CEO decided; pass counting PO interpretation, CEO to confirm).
 Source: gamer/business/gin-rummy/requirements@1 GIN-BR-002
 ## ontology/gin-rummy/knock
 Revision: 1

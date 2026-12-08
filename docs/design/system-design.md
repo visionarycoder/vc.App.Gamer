@@ -78,7 +78,7 @@ Component types follow `standard/implementation/architecture-vbd`. Engine capabi
 | `suite/component/engine/checkers-refereeing` | Engine | CheckersRefereeing | V-06 | American checkers rules | Engine AA |
 | `suite/component/engine/chess-refereeing` | Engine | ChessRefereeing | V-07 | Standard chess rules | Engine AA |
 | `suite/component/engine/solitaire-refereeing` | Engine | SolitaireRefereeing | V-08 | Klondike draw-one rules | Engine AA |
-| `suite/component/engine/gin-rummy-refereeing` | Engine | GinRummyRefereeing | V-09, V-14 | Gin Rummy rules, scoring and hand-over redaction | Engine AA |
+| `suite/component/engine/gin-rummy-refereeing` | Engine | GinRummyRefereeing | V-09, V-14 | Gin Rummy rules, scoring, three-pass stock (ADR-021) and hand-over redaction | Engine AA |
 | `suite/component/engine/five-card-stud-refereeing` | Engine | FiveCardStudRefereeing | V-10 | Deal, hand ranking, showdown | Engine AA |
 | `suite/component/access/sessions` | Access | Sessions | V-04 | Holds and removes session state; in-memory | Access AA |
 | `suite/component/util/randomness` | Util | `vc.Gamer.Util.Randomness` | V-11 | Shuffle source for decks; seeded and fixture variants for tests | Util AA |

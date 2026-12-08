@@ -3,7 +3,7 @@ title: Gamer design validation and traceability
 address: suite/design/validation
 owner: agent/sa
 status: draft
-version: 0.1.0
+version: 0.1.1
 last_updated: 2026-12-07
 tags: [gamer, design, validation, traceability]
 ---
@@ -99,8 +99,8 @@ Every requirement ID of the seven documents appears below. AC IDs are the verifi
 
 | ID | Components | Interactions and ADR | Verification |
 | --- | --- | --- | --- |
-| GIN-BR-001 | Eng-GIN, Rnd | INT-02, ADR-012, ADR-016 | GIN-AC-01 |
-| GIN-BR-002 | Eng-GIN | per-game sequence | GIN-AC-02, AC-03 |
+| GIN-BR-001 | Eng-GIN, Rnd | INT-02, ADR-012, ADR-016, ADR-021 | GIN-AC-01 |
+| GIN-BR-002 | Eng-GIN | per-game sequence, ADR-021 (three-pass stock) | GIN-AC-02, AC-03 |
 | GIN-BR-003 | Eng-GIN | meld evaluation | GIN-AC-04 |
 | GIN-BR-004 | Eng-GIN | ADR-016 | GIN-AC-04, AC-05 |
 | GIN-BR-005 | Eng-GIN | ADR-016 | GIN-AC-05, AC-06 |
@@ -137,7 +137,7 @@ Parity acceptance for every game (CHK-AC-08, SOL-AC-07, GIN-AC-07, FCS-AC-05, CH
 | ID | Item | Owner |
 | --- | --- | --- |
 | V-1 | CEO approves the ontology; the design then cites entry digests and the validation check on ontology resolution closes | CEO and PO |
-| V-2 | CEO reviews the SA refinements marked **CEO review** in [decisions](decisions.md): ADR-007, 009, 014 (Solitaire stuck), 016 (Gin and undercut totals, empty-stock timing) | CEO |
+| V-2 | CEO reviews the SA refinements marked **CEO review** in [decisions](decisions.md): ADR-007, 009, 014 (Solitaire stuck), 016 (Gin and undercut totals), 021 (three-pass counting interpretation) | CEO |
 | V-3 | EA confirms .NET, MAUI platforms and version, Blazor hosting, Aspire version and browsers (system design section 8) | EA |
 | V-4 | EA and PO confirm quality targets Q-03 and Q-04 (inventory U-1) | EA, PO |
 | V-5 | Security Architect review of shared-device and Blazor circuit privacy (inventory U-3, U-4) | Security Architect |
