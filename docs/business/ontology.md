@@ -3,16 +3,16 @@ title: Gamer ontology
 address: suite/business/ontology
 owner: agent/po
 status: draft
-version: 0.3.1
+version: 0.4.0
 last_updated: 2026-12-07
 tags: [gamer, ontology]
 ---
 
 # Gamer ontology
 
-Draft PO extraction of nouns, verbs and rules from the seven requirement documents indexed in [intake.json](intake.json). Nothing here is approved until the CEO approves it (see Approval): the PO records approval per entry and the CEO confirms product direction. Entry addresses follow `ontology/<domain>/<term>`. Domains: `shell`, `game` (shared by all games), `cards` (shared by the card games), `tic-tac-toe`, `checkers`, `chess`, `solitaire`, `gin-rummy`, `five-card-stud`. A source `@1` is the draft revision whose digest is recorded in intake.json. Every entry is revision 1; entries changed by the 0.3.0 resolutions remain revision 1 until approval, when the approved digest is recorded. Each requirement ID cited is in the named document. This revision supersedes 0.1.0, whose shell and shared terms are retained and re-addressed below.
+Draft PO extraction of nouns, verbs and rules from the seven requirement documents indexed in [intake.json](intake.json). Nothing here is approved until the CEO approves it (see Approval): the PO records approval per entry and the CEO confirms product direction. Entry addresses follow `ontology/<domain>/<term>`. Domains: `shell`, `game` (business vocabulary common to all games), `cards` (business vocabulary common to the card games), `tic-tac-toe`, `checkers`, `chess`, `solitaire`, `gin-rummy`, `five-card-stud`. A source `@1` is the draft revision whose digest is recorded in intake.json. Every entry is revision 1; entries changed by the 0.3.0 resolutions remain revision 1 until approval, when the approved digest is recorded. Each requirement ID cited is in the named document. This revision supersedes 0.1.0, whose shell and shared terms are retained and re-addressed below.
 
-Revision 0.3.1 (2026-12-07) replaces the Solitaire unlimited recycling (OQ-16) with the CEO's three-pass limit. Revision 0.3.0 (2026-12-07) records the CEO's decisions and PO proposals for every open question. The CEO acts as Scribe for this repository (waiver in [status](../plan/status.md)).
+Revision 0.4.0 (2026-12-07) applies the CEO ruling on component ownership: shared business vocabulary is not shared code. Each component owns its own contracts and objects, so the shell entry `ontology/shell/suite-local-ifx` is removed and replaced by `ontology/shell/component-ownership`, and the entries `shell/game`, `shell/result`, `shell/client`, `game/rules-engine` and the OQ-04, OQ-06 and OQ-15 resolutions are reworded accordingly. Revision 0.3.1 (2026-12-07) replaces the Solitaire unlimited recycling (OQ-16) with the CEO's three-pass limit. Revision 0.3.0 (2026-12-07) records the CEO's decisions and PO proposals for every open question. The CEO acts as Scribe for this repository (waiver in [status](../plan/status.md)).
 
 **Approval:** CEO approval of this ontology (draft to approved) is a separate step and is pending. CEO: ______ Date: ______
 
@@ -39,15 +39,15 @@ Status values: **CEO decided** (decision of 2026-12-07 recorded by the PO) and *
 | ID | Status | Proposed resolution | Owner |
 | --- | --- | --- | --- |
 | OQ-03 | PO proposed | Category is a label carried by the game contract and used only for catalog grouping; it has no behavior. Board: Tic-Tac-Toe, Checkers. Card: the three card games. Strategy: Chess. | PO |
-| OQ-04 | PO proposed | The shell result contract is an outcome kind (win, draw, stuck) with the winning player role when the kind is win, plus a game-specific reason and detail. Solitaire win and stuck have no side. A Gin Rummy hand ends as a win or a draw and the game ends as a win. A Five-Card Stud tie is a draw. | PO |
+| OQ-04 | PO proposed | The result vocabulary is an outcome kind (win, draw, stuck) with the winning player role when the kind is win, plus a game-specific reason and detail. Each game engine and each session component expresses this vocabulary in its own object and translates at its boundary; no result type is shared across components. Solitaire win and stuck have no side. A Gin Rummy hand ends as a win or a draw and the game ends as a win. A Five-Card Stud tie is a draw. | PO |
 | OQ-05 | PO proposed | The shell document governs GAM-TR-001 to GAM-TR-003 (every shipped game, both clients). Tic-Tac-Toe acceptance IDs AC-01 to AC-15 are aliased TTT-AC-01 to TTT-AC-15; the TTT document's narrower wording is its first increment. | PO |
-| OQ-06 | PO proposed | "Identical presentation" means identical engine view state (cells, piles, hands, deck counts, turn, result, rejection reasons) rendered by each client, not identical pixels. | PO |
+| OQ-06 | PO proposed | "Identical presentation" means identical session view content (cells, piles, hands, deck counts, turn, result, rejection reasons) as published by each game's session component, rendered by each client, not identical pixels. | PO |
 | OQ-07 | PO proposed | Shuffling uses an injectable shuffle source. Production is random. Tests inject a seed or a fixture deck. The same injected deck yields identical results on both clients. | PO and TA |
 | OQ-09 | PO proposed | Piece is the shared Checkers noun for a man or a king. | PO |
 | OQ-11 | PO proposed | A man that reaches the far row during a capture is crowned and the turn ends (American draughts); it does not continue the chain as a king. | SA |
 | OQ-12 | PO proposed | Fifty-move rule: 50 consecutive moves by each side (100 half-moves) with no capture and no pawn move. A move is one player's turn. | PO |
 | OQ-13 | PO proposed | Position identity for repetition is piece placement, side to move, castling rights and en passant availability. Insufficient material is exactly king versus king and king plus one minor piece versus king. Draws are automatic; no claim is needed. | TA and PO |
-| OQ-15 | PO proposed | One shared square-coordinate notion (column letter, row number) with per-game orientation: Tic-Tac-Toe keeps columns A to C with row 1 at the top; Chess keeps files A to H and ranks 1 to 8 with White at rank 1; Checkers names squares on the same A to H and 1 to 8 grid with Red on rows 1 to 3. | AA and PO |
+| OQ-15 | PO proposed | One square-coordinate notion in the business vocabulary (column letter, row number); each game engine owns its own square object and orientation: Tic-Tac-Toe keeps columns A to C with row 1 at the top; Chess keeps files A to H and ranks 1 to 8 with White at rank 1; Checkers names squares on the same A to H and 1 to 8 grid with Red on rows 1 to 3. | AA and PO |
 | OQ-20 | PO proposed | Every game meets the WCAG 2.2 AA intent for keyboard operation, screen-reader names for every cell, piece and card, and a non-color cue: letters for marks, piece-type and side text, rank and suit names or symbols. | PO |
 
 # Original open questions
@@ -97,7 +97,7 @@ Source: gamer/business/shell/requirements@1 GAM-SH-001, Game catalog
 ## ontology/shell/game
 Revision: 1
 Kind: noun
-Definition: A playable rule set with a stable key owned by one rules engine. Adding a game needs a rules engine, a catalog entry and client presentation, and changes no other game's rules.
+Definition: A playable rule set with a stable key, owned by its own rules engine, session component and client screens. Adding a game needs its own rules engine, session component, catalog entry and client presentation, and changes no other game's rules or contracts.
 Source: gamer/business/shell/requirements@1 SHELL-FR-001, SHELL-FR-002, Game catalog
 ## ontology/shell/session
 Revision: 1
@@ -117,27 +117,27 @@ Source: gamer/business/shell/requirements@1 SHELL-FR-004
 ## ontology/shell/result
 Revision: 1
 Kind: noun
-Definition: The outcome a rules engine reports for a finished session. The shell displays it unchanged and cannot alter, invent or hide it. The shared vocabulary is an outcome kind (win, draw, stuck), the winning player role when a win, and a game-specific reason (OQ-04, PO proposed).
+Definition: The outcome a rules engine reports for a finished session. The shell displays it unchanged and cannot alter, invent or hide it. The vocabulary is an outcome kind (win, draw, stuck), the winning player role when a win, and a game-specific reason (OQ-04, PO proposed). Each component owns its own result object.
 Source: gamer/business/shell/requirements@1 SHELL-FR-003
 ## ontology/shell/client
 Revision: 1
 Kind: noun
-Definition: A presentation surface, either the .NET MAUI client or the Blazor web client. Clients share the rules engines and neither decides rules independently.
+Definition: A presentation surface, either the .NET MAUI client or the Blazor web client. Both clients use the same game rules engines through the game session components and neither decides rules independently.
 Source: gamer/business/shell/requirements@1 GAM-TR-001, GAM-TR-002
 ## ontology/shell/aspire-apphost
 Revision: 1
 Kind: noun
 Definition: The orchestration host that coordinates the local development environment, including the web app and backing services.
 Source: gamer/business/shell/requirements@1 GAM-TR-003
-## ontology/shell/suite-local-ifx
+## ontology/shell/component-ownership
 Revision: 1
-Kind: noun
-Definition: The shared library inside this suite holding game contracts, primitives and catalog metadata. Upstream vc.Ifx stays read-only.
-Source: gamer/business/shell/requirements@1 GAM-SH-003
+Kind: rule
+Definition: Every component of this suite owns its own contracts and its own domain objects, published with that component. A consumer depends only on the owning component's published contract and translates at the boundary. The suite has no shared contracts or primitives library (no suite-local Ifx); duplication across components is accepted over coupling. Formerly `ontology/shell/suite-local-ifx`, removed by the CEO ruling of 2026-12-07. Upstream vc.Ifx stays read-only.
+Source: gamer/business/shell/requirements@1 GAM-SH-003; CEO ruling of 2026-12-07
 ## ontology/game/rules-engine
 Revision: 1
 Kind: noun
-Definition: The component that owns one game's invariants: legality, turn order and terminal states. Pure: no UI, clock or storage. Both clients use the same engine.
+Definition: The component that owns one game's invariants: legality, turn order and terminal states, with its own contract and its own objects. Pure: no UI, clock or storage. Each game has exactly one, and engines do not share contracts. Both clients use the same engine through the game's session component.
 Source: gamer/business/shell/requirements@1 SHELL-FR-002, GAM-TR-002
 ## ontology/game/player
 Revision: 1
