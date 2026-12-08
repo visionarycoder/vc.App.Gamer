@@ -3,7 +3,7 @@ title: Gamer component interactions
 address: suite/design/interactions
 owner: agent/sa
 status: draft
-version: 0.1.1
+version: 0.1.0
 last_updated: 2026-12-07
 tags: [gamer, design, composition, interactions]
 ---
@@ -126,7 +126,7 @@ Each game uses INT-01 to INT-08. The sequences below add only the engine-owned s
 3. `draw-card` from the stock or discard (not the card the same role just discarded), then `discard`. Knock or gin accompany the discard when allowed.
 4. After the discard Eng returns to `AwaitingHandOver` for the other role.
 5. On knock or gin Eng reveals both hands, computes deadwood, scores (ADR-016), and either ends the hand with a continue action (`new-game` meaning the next hand with a fresh deck and alternate dealer) or ends the game at 100.
-6. When the stock is exhausted Eng turns the discard pile, except its top card, over to form a new stock (up to 3 passes in total, the initial stock being pass 1; ADR-021). The hand ends as a draw only when the stock is exhausted after the 3rd pass.
+6. An empty stock ends the hand as a draw.
 
 ### Five-Card Stud (FCS-BR-001 to 005)
 

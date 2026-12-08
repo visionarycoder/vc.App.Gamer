@@ -3,7 +3,7 @@ title: Gamer architecture decisions
 address: suite/design/decisions
 owner: agent/sa
 status: draft
-version: 0.1.1
+version: 0.1.0
 last_updated: 2026-12-07
 tags: [gamer, design, adr]
 ---
@@ -29,12 +29,11 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
 | ADR-013 | Checkers rules choices | applied and proposed (OQ-10, OQ-11) |
 | ADR-014 | Solitaire stuck detection | applied and proposed, **CEO review** (OQ-16) |
 | ADR-015 | Chess rules choices and performance approach | applied and proposed (OQ-12, 13, 14) |
-| ADR-016 | Gin Rummy rules and scoring model (empty-stock rule superseded by ADR-021) | applied and proposed, **CEO review** (OQ-08, 17, 18) |
+| ADR-016 | Gin Rummy rules and scoring model | applied and proposed, **CEO review** (OQ-08, 17, 18) |
 | ADR-017 | Coordinates and orientation | proposed (OQ-15) |
 | ADR-018 | Five-Card Stud tie and scope | applied (OQ-19) |
 | ADR-019 | Naming and code conventions | proposed (standards) |
 | ADR-020 | Solution layout exceptions | proposed |
-| ADR-021 | Gin Rummy three-pass stock (supersedes the ADR-016 empty-stock rule) | applied (OQ-17), pass counting **PO interpretation, CEO to confirm** |
 
 ## ADR-001 Volatility-based component set
 
@@ -136,7 +135,7 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
   - Deal: 10 cards each, one card turned from the stock starts the discard pile, so the stock holds 31. The dealer alternates each hand and the non-dealer plays first.
   - A turn is a draw followed by a discard. Knock and gin are made with the discard and require deadwood of 10 or fewer, or 0, after it.
   - Scores per hand: knock with knocker deadwood lower than opponent's: knocker scores the difference. Gin: knocker scores 25 plus the opponent's deadwood. Undercut (opponent deadwood strictly lower): opponent scores 25 plus the difference. Equal deadwood: nobody scores.
-  - The hand ends as a draw, scoring nothing, when the stock is exhausted after the 3rd pass and nobody knocked or ginned (superseding the earlier empty-stock rule, see ADR-021).
+  - The hand ends as a draw, scoring nothing, when the stock is empty after a turn's discard and nobody knocked or ginned.
   - The game ends when a cumulative score reaches 100; that player wins. Then no layoff or exposed melds exist.
 - **Consequences:** The CEO should confirm the gin and undercut totals (bonus plus difference). These are the standard readings of the decided bonuses but were not stated. GIN-AC-01's stock of 32 is read as 31 after the turn-up (ontology `gin-rummy/discard-pile`).
 
@@ -159,15 +158,3 @@ ADR list for the [system design](system-design.md). Each record has an ID, statu
 
 - **Decision:** Exceptions E-1 (`src/client/shared`) and E-2 (`src/util`), see [system design](system-design.md) section 5.4.
 - **Consequences:** The initializer skill and solution file must include these folders.
-
-## ADR-021 Gin Rummy three-pass stock
-
-- **Status:** applied. Supersedes the "empty stock ends the hand as a draw" rule of ADR-016 (CEO decision of 2026-12-07, OQ-17).
-- **Context:** The CEO decided that when the stock is exhausted the discard pile except its top card is turned over to form a new stock, allowing 3 total passes (loops) through the deck. The hand ends as a draw only when the stock would be exhausted after the 3rd pass.
-- **Decision (PO interpretation, CEO to confirm):**
-  - A pass is one full pass through the 52-card deck from the stock. The initial stock of 31 cards after the deal and the first discard is pass 1.
-  - At the end of the turn in which the stock empties (after the discard, with no knock or gin), the Engine turns over the discard pile except its top card, in reverse order and without shuffling, to form the stock, and increments the pass counter, up to pass 3.
-  - If the stock empties during pass 3 the hand ends as a draw and scores nothing.
-  - Because the turn-over is deterministic, no `Deck` is requested from Util.Randomness for it.
-  - The restriction against drawing the card a player just discarded is unchanged; the retained top discard remains the available discard draw.
-- **Consequences:** `GameState` carries a pass counter (1 to 3). `GameView` shows the pass number, stock count and discard count. A draw is a `GameResult`-style hand result with reason `StockExhaustedAfterThirdPass`. Tests need fixture decks that reach each pass (TA). An alternative reading (pass count based on cards drawn, shuffle on turn-over, or immediate turn-over when the last card is drawn) would change only Engine internals.
