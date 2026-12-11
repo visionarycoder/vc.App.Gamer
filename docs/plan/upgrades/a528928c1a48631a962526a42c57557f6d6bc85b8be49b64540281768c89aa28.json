@@ -1,0 +1,7 @@
+{
+  "suiteId": "5a153ec3-5a64-44d0-8f16-156374c45602",
+  "from": "a528928c1a48631a962526a42c57557f6d6bc85b8be49b64540281768c89aa28",
+  "to": "025bc86ddc264b97a75e440f565c4a5a566e6d44e0478b6a66ddb143abd17a80",
+  "decision": "ceo/gamer-rebuild-validate-framework-2026-12-11@1",
+  "previous": "{\n  \"schemaVersion\": 1,\n  \"repositories\": {\n    \"governance\": {\n      \"repository\": \"visionarycoder/vc.Governance\",\n      \"revision\": \"a829ee54302d03bb7495b6aafa99f0e5ea6ceddf\"\n    },\n    \"ifx\": {\n      \"repository\": \"visionarycoder/vc.Ifx\",\n      \"revision\": \"c1cc15ac9a8dcbceb1e86c11e217854c869c40e3\"\n    },\n    \"agentic\": {\n      \"repository\": \"visionarycoder/vc.Agentic\",\n      \"revision\": \"8e1c9e918f85c60f0e9653df823081eb439c4391\"\n    }\n  }\n}\n"
+}
