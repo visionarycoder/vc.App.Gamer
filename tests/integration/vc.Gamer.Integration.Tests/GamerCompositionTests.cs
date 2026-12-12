@@ -10,15 +10,15 @@ namespace vc.Gamer.Integration.Tests;
 public sealed class GamerCompositionTests
 {
     [Fact]
-    public async Task CatalogListsFiveGamesAvailableAndGinRummyPlanned()
+    public async Task CatalogListsAllSixGamesAvailable()
     {
         await using ServiceProvider provider = Build();
         await using AsyncServiceScope scope = provider.CreateAsyncScope();
 
         var entries = (await scope.ServiceProvider.GetRequiredService<ICatalogManager>().ListGamesAsync(default)).Value!;
 
-        Assert.Equal(["tic-tac-toe", "checkers", "solitaire", "five-card-stud", "chess"], entries.Where(e => e.Availability == GameAvailability.Available).Select(e => e.GameKey));
-        Assert.Equal("gin-rummy", entries.Single(e => e.Availability == GameAvailability.Planned).GameKey);
+        Assert.Equal(["tic-tac-toe", "checkers", "solitaire", "gin-rummy", "five-card-stud", "chess"], entries.Where(e => e.Availability == GameAvailability.Available).Select(e => e.GameKey));
+        Assert.DoesNotContain(entries, e => e.Availability == GameAvailability.Planned);
     }
 
     [Fact]

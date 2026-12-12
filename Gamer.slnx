@@ -9,6 +9,8 @@
     <Project Path="src/component/access/vc.Gamer.Access.GameState.Service/vc.Gamer.Access.GameState.Service.csproj" />
   </Folder>
   <Folder Name="/src/component/engine/">
+    <Project Path="src/component/engine/vc.Gamer.Engine.GinRummyRefereeing.Contract/vc.Gamer.Engine.GinRummyRefereeing.Contract.csproj" />
+    <Project Path="src/component/engine/vc.Gamer.Engine.GinRummyRefereeing.Service/vc.Gamer.Engine.GinRummyRefereeing.Service.csproj" />
     <Project Path="src/component/engine/vc.Gamer.Engine.FiveCardStudRefereeing.Contract/vc.Gamer.Engine.FiveCardStudRefereeing.Contract.csproj" />
     <Project Path="src/component/engine/vc.Gamer.Engine.FiveCardStudRefereeing.Service/vc.Gamer.Engine.FiveCardStudRefereeing.Service.csproj" />
     <Project Path="src/component/engine/vc.Gamer.Engine.SolitaireRefereeing.Contract/vc.Gamer.Engine.SolitaireRefereeing.Contract.csproj" />
@@ -21,6 +23,8 @@
     <Project Path="src/component/engine/vc.Gamer.Engine.TicTacToeRefereeing.Service/vc.Gamer.Engine.TicTacToeRefereeing.Service.csproj" />
   </Folder>
   <Folder Name="/src/component/manager/">
+    <Project Path="src/component/manager/vc.Gamer.Manager.GinRummySession.Contract/vc.Gamer.Manager.GinRummySession.Contract.csproj" />
+    <Project Path="src/component/manager/vc.Gamer.Manager.GinRummySession.Service/vc.Gamer.Manager.GinRummySession.Service.csproj" />
     <Project Path="src/component/manager/vc.Gamer.Manager.ChessSession.Contract/vc.Gamer.Manager.ChessSession.Contract.csproj" />
     <Project Path="src/component/manager/vc.Gamer.Manager.ChessSession.Service/vc.Gamer.Manager.ChessSession.Service.csproj" />
     <Project Path="src/component/manager/vc.Gamer.Manager.Catalog.Contract/vc.Gamer.Manager.Catalog.Contract.csproj" />
@@ -48,6 +52,8 @@
     <Project Path="tests/unit/client/vc.Gamer.Client.Blazor.Tests/vc.Gamer.Client.Blazor.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/unit/component/">
+    <Project Path="tests/unit/component/vc.Gamer.Engine.GinRummyRefereeing.Tests/vc.Gamer.Engine.GinRummyRefereeing.Tests.csproj" />
+    <Project Path="tests/unit/component/vc.Gamer.Manager.GinRummySession.Tests/vc.Gamer.Manager.GinRummySession.Tests.csproj" />
     <Project Path="tests/unit/component/vc.Gamer.Engine.FiveCardStudRefereeing.Tests/vc.Gamer.Engine.FiveCardStudRefereeing.Tests.csproj" />
     <Project Path="tests/unit/component/vc.Gamer.Manager.FiveCardStudSession.Tests/vc.Gamer.Manager.FiveCardStudSession.Tests.csproj" />
     <Project Path="tests/unit/component/vc.Gamer.Engine.ChessRefereeing.Tests/vc.Gamer.Engine.ChessRefereeing.Tests.csproj" />

@@ -1,0 +1,195 @@
+@page "/games/gin-rummy"
+@implements IAsyncDisposable
+@using vc.Gamer.Manager.GinRummySession.Contract
+@inject IGinRummySessionManager Sessions
+
+<PageTitle>Gin Rummy</PageTitle>
+<h1>Gin Rummy</h1>
+<p><a href="/">Back to all games</a></p>
+
+@if (view is null)
+{
+    <p>Two players, one device. Draw and discard to build melds, then knock with 10 deadwood points or fewer, or go gin. First to 100 wins.</p>
+    <button type="button" class="action" @onclick="StartAsync">Start game</button>
+}
+else
+{
+    <div class="gin" @onkeydown="OnKeyDown">
+        <p class="status" role="status">@view.Status @selectionText</p>
+        <p class="rejection" role="alert">@rejection</p>
+
+        <section aria-label="Table" class="table">
+            <button type="button" class="pile" @onclick="DrawStockAsync" disabled="@(!CanDraw)">Draw from the stock, @view.StockCount cards left</button>
+            <button type="button" class="pile @(RedClass(view.DiscardTop))" @onclick="DrawDiscardAsync" disabled="@(!CanDraw)">
+                @if (view.DiscardTop is null) { <text>Discard pile is empty</text> } else { <text>Take the discard: @view.DiscardTop.Label (@view.DiscardTop.Name)</text> }
+            </button>
+        </section>
+
+        @if (view.Phase == GinSessionPhase.InPlay && view.HandHidden)
+        {
+            <section aria-label="Hand-over" class="handover">
+                <h2>Hand-over</h2>
+                <p>Pass the device to @PlayerName(view.Active!.Value). Both hands are hidden until they confirm.</p>
+                <p>Player One holds @view.HandSizeOne cards and Player Two holds @view.HandSizeTwo cards.</p>
+                <button type="button" class="action" @ref="revealButton" @onclick="RevealAsync">Show @PlayerName(view.Active!.Value)'s hand</button>
+            </section>
+        }
+        else if (view.Phase == GinSessionPhase.InPlay && view.ActiveHand is { } hand)
+        {
+            <section aria-label="@($"{PlayerName(view.Active!.Value)}'s hand")" class="hand">
+                <h2>@PlayerName(view.Active!.Value)'s hand</h2>
+                <p>Deadwood: @hand.Deadwood points. @MeldText(hand)</p>
+                <div class="cards">
+                    @foreach (GinSessionHandCard entry in hand.Cards)
+                    {
+                        GinSessionCard card = entry.Card;
+                        bool isSelected = selected == card;
+                        <button type="button" class="card @RedClass(card) @(isSelected ? "selected" : null) @(entry.InMeld ? "melded" : null)"
+                                aria-pressed="@(isSelected ? "true" : "false")"
+                                aria-label="@($"{card.Name}, {(entry.InMeld ? "in a meld" : "deadwood")}")"
+                                @onclick="() => Choose(card)">@card.Label</button>
+                    }
+                </div>
+                @if (view.Stage == GinSessionStage.Discard)
+                {
+                    <div class="actions">
+                        <button type="button" class="action" disabled="@(selected is null)" @onclick="DiscardAsync">Discard @(selected?.Label)</button>
+                        <button type="button" class="action" disabled="@(selected is null)" @onclick="KnockAsync">Knock, discarding @(selected?.Label)</button>
+                        <button type="button" class="action" disabled="@(selected is null)" @onclick="GinAsync">Go gin, discarding @(selected?.Label)</button>
+                    </div>
+                }
+            </section>
+        }
+        else if (view.Result is { } result)
+        {
+            <section aria-label="Hand result" class="result">
+                <h2>@(view.Phase == GinSessionPhase.GameOver ? "Game over" : "Hand over")</h2>
+                @ResultHand("Player One", result.HandOne)
+                @ResultHand("Player Two", result.HandTwo)
+                <button type="button" class="action" @ref="nextButton" @onclick="NextAsync">@(view.Phase == GinSessionPhase.GameOver ? "Start a new game" : "Deal the next hand")</button>
+            </section>
+        }
+    </div>
+}
+
+@code {
+    private readonly CancellationTokenSource disposal = new();
+    private ElementReference revealButton;
+    private ElementReference nextButton;
+    private GinSessionView? view;
+    private GinSessionCard? selected;
+    private string? selectionText;
+    private string? rejection;
+    private bool focusPending;
+
+    private bool CanDraw => view is { Phase: GinSessionPhase.InPlay, HandHidden: false, Stage: GinSessionStage.Draw };
+
+    private static string PlayerName(GinSessionPlayer player) => player == GinSessionPlayer.One ? "Player One" : "Player Two";
+
+    private static string? RedClass(GinSessionCard? card) => card?.Suit is GinSessionSuit.Diamonds or GinSessionSuit.Hearts ? "red" : null;
+
+    private static string MeldText(GinSessionHand hand) => hand.Melds.Count == 0
+        ? "No melds yet."
+        : "Melds: " + string.Join("; ", hand.Melds.Select(meld => string.Join(' ', meld.Select(card => card.Label)))) + ".";
+
+    private static RenderFragment ResultHand(string owner, GinSessionHand hand) => builder =>
+    {
+        builder.OpenElement(0, "div");
+        builder.AddAttribute(1, "class", "result-hand");
+        builder.AddAttribute(2, "role", "group");
+        builder.AddAttribute(3, "aria-label", $"{owner}'s hand");
+        builder.AddContent(4, $"{owner}: " + string.Join(' ', hand.Cards.Select(entry => entry.Card.Label)) + $". Deadwood {hand.Deadwood}. {MeldText(hand)}");
+        builder.CloseElement();
+    };
+
+    private void Choose(GinSessionCard card)
+    {
+        rejection = null;
+        selected = selected == card ? null : card;
+        selectionText = selected is null ? null : $"{selected.Name} selected.";
+    }
+
+    private Task StartAsync() => RunAsync(() => Sessions.StartSessionAsync(disposal.Token));
+
+    private Task RevealAsync() => RunAsync(() => Sessions.RevealAsync(view!.SessionId, view.Active!.Value, disposal.Token));
+
+    private Task DrawStockAsync() => RunAsync(() => Sessions.DrawAsync(view!.SessionId, view.Active!.Value, GinSessionDrawSource.Stock, disposal.Token));
+
+    private Task DrawDiscardAsync() => RunAsync(() => Sessions.DrawAsync(view!.SessionId, view.Active!.Value, GinSessionDrawSource.Discard, disposal.Token));
+
+    private Task DiscardAsync() => RunAsync(() => Sessions.DiscardAsync(view!.SessionId, view.Active!.Value, selected!.Rank, selected.Suit, disposal.Token));
+
+    private Task KnockAsync() => RunAsync(() => Sessions.KnockAsync(view!.SessionId, view.Active!.Value, selected!.Rank, selected.Suit, disposal.Token));
+
+    private Task GinAsync() => RunAsync(() => Sessions.GinAsync(view!.SessionId, view.Active!.Value, selected!.Rank, selected.Suit, disposal.Token));
+
+    private Task NextAsync() => RunAsync(() => view!.Phase == GinSessionPhase.GameOver
+        ? Sessions.StartAgainAsync(view.SessionId, disposal.Token)
+        : Sessions.NextHandAsync(view.SessionId, disposal.Token));
+
+    private async Task RunAsync(Func<Task<ComponentResponse<GinSessionView>>> action)
+    {
+        ComponentResponse<GinSessionView> response = await action();
+        if (response.Success)
+        {
+            ClearSelection();
+        }
+
+        Show(response);
+        focusPending = response.Success && view is { } current && (current.HandHidden || current.Phase is GinSessionPhase.HandOver or GinSessionPhase.GameOver);
+    }
+
+    private void ClearSelection()
+    {
+        selected = null;
+        selectionText = null;
+    }
+
+    private void OnKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Escape")
+        {
+            ClearSelection();
+        }
+    }
+
+    private void Show(ComponentResponse<GinSessionView> response)
+    {
+        if (response.Value is not null)
+        {
+            view = response.Value;
+        }
+
+        rejection = response.Success
+            ? null
+            : string.Join(" ", response.ErrorsCollection.Select(error => error.Description).DefaultIfEmpty("The game could not be updated."));
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!focusPending || view is null)
+        {
+            return;
+        }
+
+        focusPending = false;
+        if (view.HandHidden)
+        {
+            await revealButton.FocusAsync();
+        }
+        else if (view.Result is not null)
+        {
+            await nextButton.FocusAsync();
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await disposal.CancelAsync();
+        disposal.Dispose();
+        if (view is not null)
+        {
+            await Sessions.LeaveSessionAsync(view.SessionId, CancellationToken.None);
+        }
+    }
+}
