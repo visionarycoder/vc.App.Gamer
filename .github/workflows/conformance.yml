@@ -1,0 +1,97 @@
+# GOV-01C: suite conformance — end-to-end re-validation of the delivery record and integrity artifacts.
+# The delivery journal (delivery.db) is protected runtime state kept outside the checkout, so this job
+# replays its repository-side projection: every scope.json/delivery.json pair in the suite is
+# re-validated at every gate stage from ready up to the current gate, and every change-set.lsi.json
+# is re-validated with --integrity. Conditional on artifact presence, same posture as
+# delivery-gate.yml; the adoption-structure baseline stays owned by framework.yml.
+name: Suite conformance
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  conformance:
+    name: Replay delivery record and re-validate conformance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: suite
+      - name: Resolve pinned Governance revision
+        id: gov
+        run: |
+          python3 -c "import json; d = json.load(open('suite/framework-lock.json'))['repositories']['governance']; print('repository=' + d['repository']); print('revision=' + d['revision'])" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ${{ steps.gov.outputs.repository }}
+          ref: ${{ steps.gov.outputs.revision }}
+          persist-credentials: false
+          path: governance
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@55ec9447dda3d1cf6bd587150f3262f30ee10815
+        with:
+          dotnet-version: 8.0.x
+      - name: Build protected GovernanceValidator
+        run: dotnet build governance/tools/governance-validator/GovernanceValidator.csproj --configuration Release
+      - name: Run suite conformance
+        run: |
+          python3 - <<'PY'
+          import subprocess, sys
+          from pathlib import Path
+
+          SUITE = Path("suite")
+          GOV = Path("governance")
+          VALIDATOR = GOV / "tools/governance-validator/bin/Release/net8.0/GovernanceValidator.dll"
+          GATE = "ready"  # Suite current gate per docs/plan/status.md; mirrors delivery-gate.yml — move both together when the suite advances.
+          STAGES = ("ready", "design", "planned", "integrated", "closed")
+          if GATE not in STAGES:
+              print("::error::conformance: unknown gate %r." % GATE)
+              sys.exit(2)
+          replay = STAGES[: STAGES.index(GATE) + 1]
+
+          def find(name):
+              return sorted(p for p in SUITE.rglob(name) if ".git" not in p.parts)
+
+          scopes = find("scope.json")
+          deliveries = find("delivery.json")
+          lsis = find("change-set.lsi.json")
+
+          if not scopes and not deliveries and not lsis:
+              print("::notice::conformance: no scope.json / delivery.json / change-set.lsi.json in the suite; conformance replay activates when the suite records its first delivery artifacts.")
+              sys.exit(0)
+
+          def run_validator(args):
+              result = subprocess.run(["dotnet", str(VALIDATOR)] + args, capture_output=True, text=True)
+              for line in result.stdout.splitlines():
+                  if line.strip():
+                      print(line)
+              for line in result.stderr.splitlines():
+                  if line.strip():
+                      print("::error::" + line)
+              return result.returncode
+
+          errors = []
+          pairs = 0
+          for directory in sorted({p.parent for p in scopes} | {p.parent for p in deliveries}):
+              scope, delivery = directory / "scope.json", directory / "delivery.json"
+              if scope.is_file() != delivery.is_file():
+                  errors.append("incomplete delivery record in %s: scope.json present=%s, delivery.json present=%s; the delivery record requires both." % (directory, scope.is_file(), delivery.is_file()))
+                  continue
+              pairs += 1
+              for stage in replay:
+                  rc = run_validator(["--delivery", stage, str(scope), str(delivery), str(SUITE)])
+                  if rc != 0:
+                      errors.append("delivery replay failed at gate %r for %s (exit %d)." % (stage, scope, rc))
+                      break
+                  print("conformance: gate %r replayed for %s." % (stage, scope))
+          for lsi in lsis:
+              rc = run_validator(["--integrity", str(lsi)])
+              if rc != 0:
+                  errors.append("integrity check failed for %s (exit %d)." % (lsi, rc))
+
+          if errors:
+              for error in errors:
+                  print("::error::conformance: " + error)
+              sys.exit(1)
+          print("::notice::suite conformance passed: %d delivery pair(s) replayed through gate %r, %d integrity manifest(s) validated." % (pairs, GATE, len(lsis)))
+          PY

@@ -3,7 +3,7 @@ title: Gamer work status
 address: suite/plan/status
 owner: agent/pm
 status: draft
-version: 0.6.1
+version: 0.6.2
 last_updated: 2026-12-11
 tags: [gamer, plan, status, work-board]
 ---
@@ -69,6 +69,31 @@ flowchart TD
 - **Gate:** enforced as `ready`, the suite's current gate; at `ready` the validator runs the structural check and returns before the later-stage holds.
 - **Conditional on artifacts:** the suite is pre-delivery (no `scope.json` / `delivery.json` / `change-set.lsi.json` yet), so the check records a notice and passes; enforcement activates automatically when the first delivery artifacts are recorded.
 - **Verified 2026-12-11 (Windows):** pre-delivery dry-run against this suite → exit 0; deliberately broken `scope.json` → exit 1 (fails the check); `framework.py validate` → `structure: valid` with the new workflow present.
+
+## Suite conformance CI (2026-12-11)
+
+> [!info] The suite now replays its delivery record end-to-end in CI
+> Under the CEO directive of 2026-12-11 (GOV-01 option C), the suite gained a conformance workflow that re-validates every delivery record and integrity artifact on every push and pull request — the strongest layer of the three-layer enforcement chain.
+
+```mermaid
+flowchart TD
+    A["push / pull_request"] --> B["Resolve pinned Governance revision from framework-lock.json"]
+    B --> C["Build protected GovernanceValidator"]
+    C --> D{"Delivery artifacts present?"}
+    D -- no --> E["Pre-delivery notice; exit 0"]
+    D -- yes --> F["Pair every scope.json with its sibling delivery.json"]
+    F --> G["Replay --delivery at every stage ready..GATE"]
+    G --> H["Re-validate every change-set.lsi.json with --integrity"]
+    H --> I{"All checks pass?"}
+    I -- yes --> J["Conformance passed; exit 0"]
+    I -- no --> K["Conformance failed; exit 1"]
+```
+
+- **Workflow:** `.github/workflows/conformance.yml`, standalone for the same byte-lock reason as the delivery gate.
+- **Journal boundary:** the delivery journal (`delivery.db`) is protected runtime state kept outside the checkout, so CI replays its repository-side projection: every `scope.json`/`delivery.json` pair is re-validated at every gate stage from `ready` through the current gate. Full journal replay remains inside the Agentic runtime.
+- **Coverage beyond the delivery gate:** all delivery pairs (not just the first), explicit per-stage replay evidence, and every integrity manifest; the adoption-structure baseline stays owned by `framework.yml`.
+- **Conditional on artifacts:** like the delivery gate, the job records a notice and passes until the suite records its first delivery artifacts.
+- **Verified 2026-12-11 (Windows):** six-cell dry-run against the shipped heredoc — no artifacts → exit 0; valid pair → replay passed; broken pair → exit 1; orphan scope → exit 1; broken LSI manifest → exit 1; pair + broken LSI → both stages ran, exit 1.
 
 ## Gate remains `ready`
 
