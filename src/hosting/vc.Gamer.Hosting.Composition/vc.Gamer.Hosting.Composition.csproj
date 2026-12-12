@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\..\component\access\vc.Gamer.Access.Catalog.Service\vc.Gamer.Access.Catalog.Service.csproj" />
+    <ProjectReference Include="..\..\component\access\vc.Gamer.Access.GameState.Service\vc.Gamer.Access.GameState.Service.csproj" />
+    <ProjectReference Include="..\..\component\engine\vc.Gamer.Engine.TicTacToeRefereeing.Service\vc.Gamer.Engine.TicTacToeRefereeing.Service.csproj" />
+    <ProjectReference Include="..\..\component\manager\vc.Gamer.Manager.Catalog.Service\vc.Gamer.Manager.Catalog.Service.csproj" />
+    <ProjectReference Include="..\..\component\manager\vc.Gamer.Manager.TicTacToeSession.Service\vc.Gamer.Manager.TicTacToeSession.Service.csproj" />
+  </ItemGroup>
+
+</Project>

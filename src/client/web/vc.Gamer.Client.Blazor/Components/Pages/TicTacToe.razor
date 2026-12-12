@@ -1,0 +1,120 @@
+@page "/games/tic-tac-toe"
+@implements IAsyncDisposable
+@inject ITicTacToeSessionManager Sessions
+
+<PageTitle>Tic-Tac-Toe</PageTitle>
+<h1>Tic-Tac-Toe</h1>
+<p><a href="/">Back to all games</a></p>
+
+@if (view is null)
+{
+    <p>Two players share this device. X moves first.</p>
+    <button type="button" class="action" @onclick="StartAsync">Start game</button>
+}
+else
+{
+    <p class="status" role="status">@view.Status</p>
+    <p class="rejection" role="alert">@rejection</p>
+
+    <table aria-label="Tic-Tac-Toe board">
+        @for (int row = 0; row < 3; row++)
+        {
+            <tr>
+                @for (int column = 0; column < 3; column++)
+                {
+                    int index = (row * 3) + column;
+                    SessionCell cell = view.Cells[index];
+                    bool winning = winningPositions.Contains(cell.Position.ToString());
+                    <td>
+                        <button type="button"
+                                class="cell @(winning ? "winning" : null)"
+                                aria-label="@(winning ? $"{cell.Name}, in winning line" : cell.Name)"
+                                @ref="cellButtons[index]"
+                                @onclick="() => PlaceAsync(cell)">@(cell.Mark?.ToString() ?? "\u00A0")</button>
+                    </td>
+                }
+            </tr>
+        }
+    </table>
+
+    @if (view.Outcome is not null)
+    {
+        <button type="button" class="action" @ref="playAgainButton" @onclick="StartAgainAsync">Play again</button>
+    }
+}
+
+@code {
+    private readonly CancellationTokenSource disposal = new();
+    private readonly ElementReference[] cellButtons = new ElementReference[9];
+    private ElementReference playAgainButton;
+    private SessionView? view;
+    private string? rejection;
+    private HashSet<string> winningPositions = [];
+    private bool focusPending;
+
+    private async Task StartAsync()
+    {
+        Show(await Sessions.StartSessionAsync(disposal.Token));
+        focusPending = true;
+    }
+
+    private async Task PlaceAsync(SessionCell cell)
+    {
+        if (view is null)
+        {
+            return;
+        }
+
+        // One local player selects for whichever mark is active; the rules reject anything else.
+        SessionMark mark = view.ActiveMark ?? SessionMark.X;
+        ComponentResponse<SessionView> response = await Sessions.PlaceMarkAsync(view.SessionId, mark, cell.Position, disposal.Token);
+        Show(response);
+        focusPending = response.Success && view?.Outcome is not null;
+    }
+
+    private async Task StartAgainAsync()
+    {
+        if (view is null)
+        {
+            return;
+        }
+
+        Show(await Sessions.StartAgainAsync(view.SessionId, disposal.Token));
+        focusPending = true;
+    }
+
+    private void Show(ComponentResponse<SessionView> response)
+    {
+        if (response.Value is not null)
+        {
+            view = response.Value;
+            winningPositions = [.. view.Outcome?.WinningLines.SelectMany(line => line).Select(position => position.ToString()) ?? []];
+        }
+
+        rejection = response.Success
+            ? null
+            : string.Join(" ", response.ErrorsCollection.Select(error => error.Description).DefaultIfEmpty("The game could not be updated."));
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!focusPending || view is null)
+        {
+            return;
+        }
+
+        focusPending = false;
+        await (view.Outcome is null ? cellButtons[0] : playAgainButton).FocusAsync();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await disposal.CancelAsync();
+        disposal.Dispose();
+        if (view is not null)
+        {
+            await Sessions.LeaveSessionAsync(view.SessionId, CancellationToken.None);
+        }
+    }
+}
+

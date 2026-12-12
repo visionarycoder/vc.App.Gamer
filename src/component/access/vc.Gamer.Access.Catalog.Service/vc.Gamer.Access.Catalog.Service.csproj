@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\vc.Gamer.Access.Catalog.Contract\vc.Gamer.Access.Catalog.Contract.csproj" />
+    <EmbeddedResource Include="catalog.json" LogicalName="catalog.json" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="vc.Ifx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\component\access\vc.Gamer.Access.Catalog.Contract\vc.Gamer.Access.Catalog.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\access\vc.Gamer.Access.Catalog.Service\vc.Gamer.Access.Catalog.Service.csproj" />
+  </ItemGroup>
+
+</Project>
+

@@ -1,0 +1,33 @@
+using Microsoft.Extensions.DependencyInjection;
+using vc.Gamer.Access.Catalog.Contract;
+using vc.Gamer.Access.Catalog.Service;
+using vc.Gamer.Access.GameState.Contract;
+using vc.Gamer.Access.GameState.Service;
+using vc.Gamer.Engine.TicTacToeRefereeing.Contract;
+using vc.Gamer.Engine.TicTacToeRefereeing.Service;
+using vc.Gamer.Manager.Catalog.Contract;
+using vc.Gamer.Manager.Catalog.Service;
+using vc.Gamer.Manager.TicTacToeSession.Contract;
+using vc.Gamer.Manager.TicTacToeSession.Service;
+
+namespace vc.Gamer.Hosting.Composition;
+
+/// <summary>The composition root: registers every shipped component behind its contract.</summary>
+public static class GamerModule
+{
+    /// <summary>
+    /// Stateful components are scoped so each Blazor circuit holds its own games and discards them on close;
+    /// stateless components are singletons.
+    /// </summary>
+    public static IServiceCollection AddGamer(this IServiceCollection services)
+    {
+        ArgumentNullException.ThrowIfNull(services);
+
+        services.AddSingleton<ICatalogAccess, CatalogAccess>();
+        services.AddSingleton<ICatalogManager, CatalogManager>();
+        services.AddSingleton<ITicTacToeRefereeingEngine, TicTacToeRefereeingEngine>();
+        services.AddScoped<IGameStateAccess, GameStateAccess>();
+        services.AddScoped<ITicTacToeSessionManager, TicTacToeSessionManager>();
+        return services;
+    }
+}

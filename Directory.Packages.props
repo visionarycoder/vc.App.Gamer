@@ -7,9 +7,13 @@
 
   <!-- One PackageVersion per package. Add entries as increments need them. -->
   <ItemGroup>
+    <PackageVersion Include="bunit" Version="2.15.2" />
+    <PackageVersion Include="vc.Ifx" Version="0.5.1" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
   </ItemGroup>
 
 </Project>
+
+
