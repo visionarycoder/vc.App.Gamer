@@ -35,7 +35,7 @@ ADR list for the [[system-design|system design]]. Each record has an ID, status,
 | ADR-020 | Solution layout exceptions | amended by ADR-027 (E-1 withdrawn) |
 | ADR-021 | Solitaire three-pass stock and stuck detection (supersedes ADR-014) | applied (OQ-16), pass counting **PO interpretation, CEO to confirm** |
 | ADR-022 | Each component owns its contracts and objects; no suite-local Ifx | proposed, applies the CEO ruling; **"no suite-local Ifx" part amended by ADR-030** |
-| ADR-023 | One Session Manager per game; catalog discovery without a god interface | **superseded by ADR-033 (pending CEO; fallback restores it)** |
+| ADR-023 | One Session Manager per game; catalog discovery without a god interface | **superseded by ADR-038 (CEO directive)** |
 | ADR-024 | Each Engine owns its contract and objects, including its snapshot | proposed; amended by ADR-033 (snapshot is text; contract implements the Ifx interface) |
 | ADR-025 | Card games own their card, deck and hand types | proposed; amended by ADR-035 |
 | ADR-026 | Deck injection through an Engine-owned deck order and a generic permutation | proposed; amended by ADR-032 and ADR-033 (the arrangement is a list of integers) |
@@ -50,6 +50,7 @@ ADR list for the [[system-design|system design]]. Each record has an ID, status,
 | ADR-035 | Abstract generic pile shape in the suite-local Ifx | proposed, **conditionally conforms (rename to a neutral type); CEO decision needed** |
 | ADR-036 | Engine parameters from catalog JSON, rule logic stays in code | catalog-JSON parameters conform; Ifx provider and null default **conflict with Governance a829ee5; CEO decision needed** |
 | ADR-037 | Governance a829ee5 conformance review and fallback designs | proposed, records the review |
+| ADR-038 | One GameSession Manager, engine families and capability folders | **directed by the CEO**; supersedes ADR-023; Governance conflict open |
 
 ## ADR-001 Volatility-based component set
 
@@ -209,7 +210,7 @@ ADR list for the [[system-design|system design]]. Each record has an ID, status,
 
 ## ADR-023 One Session Manager per game; catalog discovery without a god interface
 
-- **Status:** superseded by ADR-033 (pending CEO decision; if the CEO rejects ADR-033, this ADR is restored). Supersedes ADR-001; replaces the single `ISessionManager`. Retained for history.
+- **Status:** superseded by ADR-038 (CEO directive). Supersedes ADR-001; replaces the single `ISessionManager`. Retained for history.
 - **Context:** One Session Manager over all games needs one game contract (`IGameRules`, `GameAction`, `GameView`), which ADR-022 bans. Session workflow differs by game (Gin Rummy hand-over, Solitaire passes, Checkers chains) and changes per game (V-03).
 - **Decision:** `Manager.Catalog` plus `TicTacToeSession`, `CheckersSession`, `ChessSession`, `SolitaireSession`, `GinRummySession` and `FiveCardStudSession`. Each owns operations named for its game's ontology verbs, its own session view, outcome and rejection objects, and calls only its own Engine, `Access.GameState` and (card games) `Util.Randomness`. `Manager.Catalog` reads `Access.Catalog` and knows no Engine or game Manager. Clients choose a game screen from the catalog game key and call that game's Manager. Composition registers all Managers; the catalog-consistency check INT-S1 asserts that availability, registered Managers and client screens agree.
 - **Consequences:** Adding a game adds components and one catalog JSON entry; no existing contract changes. Clients carry a per-game screen each. Some workflow is similar across Managers and is deliberately duplicated.
@@ -329,3 +330,19 @@ ADR list for the [[system-design|system design]]. Each record has an ID, status,
 - **Boundary review (`decomposition#review-boundary-choices`):** a Manager forwarding to one Engine (applies only under F-1; each Manager must justify its volatility); the Catalog category (a display grouping, not a boundary); repeated card types (accepted duplication, ADR-025, or the neutral sequence of ADR-035).
 - **Consequences:** If the CEO adopts F-1, F-3 and the ADR-035 fallback, the suite-local Ifx is empty and not created, ADR-023 is restored, and ADR-033 and ADR-036 become rejected.
 
+
+## ADR-038 One GameSession Manager, engine families and capability folders
+
+- **Status:** accepted **by CEO directive** (the CEO authorized the change and the naming `GameSession`; not an SA proposal). Supersedes ADR-023. Narrows ADR-033, which stays unaccepted. **Open item:** the engine port below conflicts with Governance a829ee5 (see Governance conflict). No approval or evidence record exists for this change and the host remains unqualified.
+- **Context:** ADR-023 sliced components per game: six Session Managers and six Engines. The Managers repeat one workflow (start, act, view, start again, leave) and the Engines share concepts (grids, squares, pieces and turns; cards, decks, hands and piles).
+- **Decision:**
+  1. **One Manager capability `GameSession`** (`vc.Gamer.Manager.GameSession.Contract` and `.Service`) replaces the six per-game Session Managers. `GameSessionManager` looks the game up through `ICatalogAccess` (Access, because Manager to Manager calls are forbidden), requires it to be shipped, and picks the rule engine from the catalog entry's new `engine` family field plus the game key. Later calls pick the engine by the session record's game key. There is no per-game switch in the Manager or in a Client.
+  2. **Engine families.** `Engine.BoardGames` (Tic-Tac-Toe, Checkers, Chess) and `Engine.CardGames` (Solitaire, Gin Rummy, Five-Card Stud; shuffling through `Util.Randomness`). Each family is one capability with `.Contract` and `.Service`. Each game's rules stay in their own namespaces and classes (`...Service.<Game>`, `...Contract.<Game>`) and are tested separately. Engines do not call each other. Family base classes (`BoardGameEngine<TState>`, `CardGameEngine<TState>`) hold only the shared snapshot and randomness plumbing.
+  3. **Common engine port.** `IGameEngine` (game key, family, `Start(snapshot)`, `Apply(snapshot, action)`, `ViewOf(sessionId, snapshot)`; snapshots are text) is **owned by `Manager.GameSession.Contract`**, with the abstract `GameAction` and `GameSessionView`. Engines implement it through one adapter per game and the Manager consumes it. Reason: Clients may reference only Manager contracts, so the typed per-game actions and views must live in a Manager contract, and the engines produce them directly. Allowed calls hold: Clients call Managers; the Manager calls Engines and Access; Engine `.Service` projects reference only `Manager.GameSession.Contract` (a contract-only reference), their own capability and Util contracts. The architecture test enforces this.
+  4. **Typed client surface.** Per-game typed actions and views remain in the contract. Per-game facades (`manager.TicTacToe()` and so on) give the Clients their old method names over the one `IGameSessionManager`. Blazor pages and MAUI view models inject `IGameSessionManager`.
+  5. **Capability folders.** `src\component\<type>\<capability>\<project>\<project>.csproj`, for example `src\component\manager\catalog\vc.Gamer.Manager.Catalog.Service`. Project names are `vc.Gamer.<Type>.<Capability>.<Contract|Service>`.
+  6. **Adding a game** means rules in the family, an engine adapter, a catalog entry with its `engine` family, a client screen, and registering the adapter in `GamerModule`.
+- **Governance conflict (open, escalate upstream):** Governance a829ee5 states that an interface defining a Manager-to-Engine interaction remains a component contract owned by one component, and rejects a generic manager/engine interface. `IGameEngine` is such an interface (here owned by one Manager contract, not Ifx), and the Engine to Manager contract reference points upward. Escalate upstream for a ruling; upstream repositories were not edited. Fallback if rejected: move `IGameEngine`, `GameAction` and `GameSessionView` into an `Engine.Common.Contract` that no Manager owns, or restore per-game Managers (ADR-023) over the same family engines.
+- **Consequences:** One workflow implementation and one test suite for sessions. Engine selection is data. The Manager contract is larger (it carries every game's view and action types). Error names are the reason code strings; error codes are unchanged.
+- **Known limits:** Families share only the base-class plumbing so far; shared card, square and piece types are not yet merged across games (each game keeps its own, so the rules remain independent).
+- **Alternatives rejected:** keep six Managers (duplicated workflow); one Engine project per family without a port (Manager would need per-game switches); a generic game registry component.
