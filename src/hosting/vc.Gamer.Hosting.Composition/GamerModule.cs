@@ -3,10 +3,14 @@ using vc.Gamer.Access.Catalog.Contract;
 using vc.Gamer.Access.Catalog.Service;
 using vc.Gamer.Access.GameState.Contract;
 using vc.Gamer.Access.GameState.Service;
+using vc.Gamer.Engine.CheckersRefereeing.Contract;
+using vc.Gamer.Engine.CheckersRefereeing.Service;
 using vc.Gamer.Engine.TicTacToeRefereeing.Contract;
 using vc.Gamer.Engine.TicTacToeRefereeing.Service;
 using vc.Gamer.Manager.Catalog.Contract;
 using vc.Gamer.Manager.Catalog.Service;
+using vc.Gamer.Manager.CheckersSession.Contract;
+using vc.Gamer.Manager.CheckersSession.Service;
 using vc.Gamer.Manager.TicTacToeSession.Contract;
 using vc.Gamer.Manager.TicTacToeSession.Service;
 
@@ -26,8 +30,10 @@ public static class GamerModule
         services.AddSingleton<ICatalogAccess, CatalogAccess>();
         services.AddSingleton<ICatalogManager, CatalogManager>();
         services.AddSingleton<ITicTacToeRefereeingEngine, TicTacToeRefereeingEngine>();
+        services.AddSingleton<ICheckersRefereeingEngine, CheckersRefereeingEngine>();
         services.AddScoped<IGameStateAccess, GameStateAccess>();
         services.AddScoped<ITicTacToeSessionManager, TicTacToeSessionManager>();
+        services.AddScoped<ICheckersSessionManager, CheckersSessionManager>();
         return services;
     }
 }

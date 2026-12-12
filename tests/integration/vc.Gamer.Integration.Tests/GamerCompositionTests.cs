@@ -8,15 +8,15 @@ namespace vc.Gamer.Integration.Tests;
 public sealed class GamerCompositionTests
 {
     [Fact]
-    public async Task CatalogListsTicTacToeAvailableAndTheOtherFivePlanned()
+    public async Task CatalogListsTicTacToeAndCheckersAvailableAndTheOtherFourPlanned()
     {
         await using ServiceProvider provider = Build();
         await using AsyncServiceScope scope = provider.CreateAsyncScope();
 
         var entries = (await scope.ServiceProvider.GetRequiredService<ICatalogManager>().ListGamesAsync(default)).Value!;
 
-        Assert.Equal("tic-tac-toe", Assert.Single(entries, e => e.Availability == GameAvailability.Available).GameKey);
-        Assert.Equal(5, entries.Count(e => e.Availability == GameAvailability.Planned));
+        Assert.Equal(["tic-tac-toe", "checkers"], entries.Where(e => e.Availability == GameAvailability.Available).Select(e => e.GameKey));
+        Assert.Equal(4, entries.Count(e => e.Availability == GameAvailability.Planned));
     }
 
     [Fact]
