@@ -6,13 +6,13 @@ namespace vc.Gamer.Access.Catalog.Tests;
 public sealed class CatalogAccessTests
 {
     [Fact]
-    public async Task ShippedCatalogListsFourGamesShippedAndTheOthersPlanned()
+    public async Task ShippedCatalogListsFiveGamesShippedAndTheOthersPlanned()
     {
         var response = await new CatalogAccess().ListGamesAsync(default);
 
         Assert.True(response.Success);
         Assert.Equal(6, response.Value!.Count);
-        Assert.Equal(["tic-tac-toe", "checkers", "solitaire", "chess"], response.Value.Where(game => game.Shipped).Select(game => game.Key));
+        Assert.Equal(["tic-tac-toe", "checkers", "solitaire", "five-card-stud", "chess"], response.Value.Where(game => game.Shipped).Select(game => game.Key));
     }
 
     [Fact]

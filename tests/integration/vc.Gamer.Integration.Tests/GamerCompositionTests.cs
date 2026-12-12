@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using vc.Gamer.Hosting.Composition;
 using vc.Gamer.Manager.Catalog.Contract;
+using vc.Gamer.Manager.FiveCardStudSession.Contract;
 using vc.Gamer.Manager.SolitaireSession.Contract;
 using vc.Gamer.Manager.TicTacToeSession.Contract;
 
@@ -9,15 +10,15 @@ namespace vc.Gamer.Integration.Tests;
 public sealed class GamerCompositionTests
 {
     [Fact]
-    public async Task CatalogListsFourGamesAvailableAndTheOtherTwoPlanned()
+    public async Task CatalogListsFiveGamesAvailableAndGinRummyPlanned()
     {
         await using ServiceProvider provider = Build();
         await using AsyncServiceScope scope = provider.CreateAsyncScope();
 
         var entries = (await scope.ServiceProvider.GetRequiredService<ICatalogManager>().ListGamesAsync(default)).Value!;
 
-        Assert.Equal(["tic-tac-toe", "checkers", "solitaire", "chess"], entries.Where(e => e.Availability == GameAvailability.Available).Select(e => e.GameKey));
-        Assert.Equal(2, entries.Count(e => e.Availability == GameAvailability.Planned));
+        Assert.Equal(["tic-tac-toe", "checkers", "solitaire", "five-card-stud", "chess"], entries.Where(e => e.Availability == GameAvailability.Available).Select(e => e.GameKey));
+        Assert.Equal("gin-rummy", entries.Single(e => e.Availability == GameAvailability.Planned).GameKey);
     }
 
     [Fact]
@@ -37,6 +38,27 @@ public sealed class GamerCompositionTests
         Assert.False(rejected.Success);
         Assert.Single(rejected.Value!.Waste);
         Assert.False((await other.ServiceProvider.GetRequiredService<ISolitaireSessionManager>().GetViewAsync(started.SessionId, default)).Success);
+    }
+
+    [Fact]
+    public async Task FiveCardStudThroughTheComposedStackDealsShowsDownAndRedealsIsolatedPerScope()
+    {
+        await using ServiceProvider provider = Build();
+        await using AsyncServiceScope scope = provider.CreateAsyncScope();
+        await using AsyncServiceScope other = provider.CreateAsyncScope();
+        var sessions = scope.ServiceProvider.GetRequiredService<IFiveCardStudSessionManager>();
+
+        StudSessionView dealt = (await sessions.StartSessionAsync(default)).Value!;
+        var early = await sessions.StartAgainAsync(dealt.SessionId, default);
+        StudSessionView shown = (await sessions.ShowdownAsync(dealt.SessionId, default)).Value!;
+        StudSessionView again = (await sessions.StartAgainAsync(dealt.SessionId, default)).Value!;
+
+        Assert.Equal(10, dealt.PlayerOne.Cards.Concat(dealt.PlayerTwo.Cards).Select(c => c.Name).Distinct().Count());
+        Assert.False(early.Success);
+        Assert.NotNull(shown.Outcome);
+        Assert.NotNull(shown.PlayerOne.Rank);
+        Assert.False(again.ShowdownCalled);
+        Assert.False((await other.ServiceProvider.GetRequiredService<IFiveCardStudSessionManager>().GetViewAsync(dealt.SessionId, default)).Success);
     }
 
     [Fact]

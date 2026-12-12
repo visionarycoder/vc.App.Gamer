@@ -9,6 +9,8 @@
     <Project Path="src/component/access/vc.Gamer.Access.GameState.Service/vc.Gamer.Access.GameState.Service.csproj" />
   </Folder>
   <Folder Name="/src/component/engine/">
+    <Project Path="src/component/engine/vc.Gamer.Engine.FiveCardStudRefereeing.Contract/vc.Gamer.Engine.FiveCardStudRefereeing.Contract.csproj" />
+    <Project Path="src/component/engine/vc.Gamer.Engine.FiveCardStudRefereeing.Service/vc.Gamer.Engine.FiveCardStudRefereeing.Service.csproj" />
     <Project Path="src/component/engine/vc.Gamer.Engine.SolitaireRefereeing.Contract/vc.Gamer.Engine.SolitaireRefereeing.Contract.csproj" />
     <Project Path="src/component/engine/vc.Gamer.Engine.SolitaireRefereeing.Service/vc.Gamer.Engine.SolitaireRefereeing.Service.csproj" />
     <Project Path="src/component/engine/vc.Gamer.Engine.ChessRefereeing.Contract/vc.Gamer.Engine.ChessRefereeing.Contract.csproj" />
@@ -23,6 +25,8 @@
     <Project Path="src/component/manager/vc.Gamer.Manager.ChessSession.Service/vc.Gamer.Manager.ChessSession.Service.csproj" />
     <Project Path="src/component/manager/vc.Gamer.Manager.Catalog.Contract/vc.Gamer.Manager.Catalog.Contract.csproj" />
     <Project Path="src/component/manager/vc.Gamer.Manager.Catalog.Service/vc.Gamer.Manager.Catalog.Service.csproj" />
+    <Project Path="src/component/manager/vc.Gamer.Manager.FiveCardStudSession.Contract/vc.Gamer.Manager.FiveCardStudSession.Contract.csproj" />
+    <Project Path="src/component/manager/vc.Gamer.Manager.FiveCardStudSession.Service/vc.Gamer.Manager.FiveCardStudSession.Service.csproj" />
     <Project Path="src/component/manager/vc.Gamer.Manager.SolitaireSession.Contract/vc.Gamer.Manager.SolitaireSession.Contract.csproj" />
     <Project Path="src/component/manager/vc.Gamer.Manager.SolitaireSession.Service/vc.Gamer.Manager.SolitaireSession.Service.csproj" />
     <Project Path="src/component/manager/vc.Gamer.Manager.CheckersSession.Contract/vc.Gamer.Manager.CheckersSession.Contract.csproj" />
@@ -44,6 +48,8 @@
     <Project Path="tests/unit/client/vc.Gamer.Client.Blazor.Tests/vc.Gamer.Client.Blazor.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/unit/component/">
+    <Project Path="tests/unit/component/vc.Gamer.Engine.FiveCardStudRefereeing.Tests/vc.Gamer.Engine.FiveCardStudRefereeing.Tests.csproj" />
+    <Project Path="tests/unit/component/vc.Gamer.Manager.FiveCardStudSession.Tests/vc.Gamer.Manager.FiveCardStudSession.Tests.csproj" />
     <Project Path="tests/unit/component/vc.Gamer.Engine.ChessRefereeing.Tests/vc.Gamer.Engine.ChessRefereeing.Tests.csproj" />
     <Project Path="tests/unit/component/vc.Gamer.Manager.ChessSession.Tests/vc.Gamer.Manager.ChessSession.Tests.csproj" />
     <Project Path="tests/unit/component/vc.Gamer.Access.Catalog.Tests/vc.Gamer.Access.Catalog.Tests.csproj" />
