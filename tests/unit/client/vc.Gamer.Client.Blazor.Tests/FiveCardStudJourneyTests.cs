@@ -2,7 +2,7 @@ using Bunit;
 using Microsoft.Extensions.DependencyInjection;
 using vc.Gamer.Client.Blazor.Components.Pages;
 using vc.Gamer.Hosting.Composition;
-using vc.Gamer.Manager.FiveCardStudSession.Contract;
+using vc.Gamer.Manager.GameSession.Contract;
 using vc.Gamer.Util.Randomness.Contract;
 using vc.Gamer.Util.Randomness.Service;
 using vc.Ifx.Component;
@@ -77,7 +77,7 @@ public sealed class FiveCardStudJourneyTests : BunitContext
     {
         using var context = new BunitContext();
         context.JSInterop.Mode = JSRuntimeMode.Loose;
-        context.Services.AddSingleton<IFiveCardStudSessionManager>(new TieManager());
+        context.Services.AddSingleton<IGameSessionManager>(new TieManager());
         IRenderedComponent<FiveCardStud> page = context.Render<FiveCardStud>();
         page.Find("button.action").Click();
         page.Find("button.action").Click();
@@ -104,29 +104,28 @@ public sealed class FiveCardStudJourneyTests : BunitContext
         }
     }
 
-    private sealed class TieManager : IFiveCardStudSessionManager
+    private sealed class TieManager : IGameSessionManager
     {
         private bool shown;
 
-        public Task<ComponentResponse<StudSessionView>> StartSessionAsync(CancellationToken cancellationToken) => Task.FromResult(Result());
+        public Task<ComponentResponse<GameSessionView>> StartSessionAsync(string gameKey, CancellationToken cancellationToken) => Task.FromResult(Result());
 
-        public Task<ComponentResponse<StudSessionView>> ShowdownAsync(string sessionId, CancellationToken cancellationToken)
+        public Task<ComponentResponse<GameSessionView>> PerformAsync(string sessionId, GameAction action, CancellationToken cancellationToken)
         {
             shown = true;
             return Task.FromResult(Result());
         }
 
-        public Task<ComponentResponse<StudSessionView>> GetViewAsync(string sessionId, CancellationToken cancellationToken) => Task.FromResult(Result());
+        public Task<ComponentResponse<GameSessionView>> GetViewAsync(string sessionId, CancellationToken cancellationToken) => Task.FromResult(Result());
 
-        public Task<ComponentResponse<StudSessionView>> StartAgainAsync(string sessionId, CancellationToken cancellationToken) => Task.FromResult(Result());
-
+        public Task<ComponentResponse<GameSessionView>> StartAgainAsync(string sessionId, CancellationToken cancellationToken) => Task.FromResult(Result());
         public Task<ComponentResponse> LeaveSessionAsync(string sessionId, CancellationToken cancellationToken) => Task.FromResult(new ComponentResponse(true));
 
         private static StudSessionHand Hand(StudSessionRank? rank) => new(
             [.. new[] { StudSessionSuit.Clubs, StudSessionSuit.Diamonds, StudSessionSuit.Hearts, StudSessionSuit.Spades, StudSessionSuit.Clubs }.Select((suit, i) => new StudSessionCard(i + 2, suit, $"{i + 2}", $"Card {i + 2}"))],
             rank);
 
-        private ComponentResponse<StudSessionView> Result()
+        private ComponentResponse<GameSessionView> Result()
         {
             StudSessionRank? rank = shown ? new StudSessionRank(StudSessionHandCategory.HighCard, "High card, Six") : null;
             return new(true, new StudSessionView(

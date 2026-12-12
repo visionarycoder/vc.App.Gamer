@@ -1,11 +1,13 @@
-using vc.Gamer.Manager.GinRummySession.Contract;
+using vc.Gamer.Manager.GameSession.Contract;
 using vc.Ifx.Component;
 
 namespace vc.Gamer.Client.Maui.ViewModels;
 
 /// <summary>Gin Rummy for two players on one device: hand-over screen, the active hand, then the hand result.</summary>
-public sealed class GinRummyViewModel(IGinRummySessionManager sessions) : GameViewModelBase<GinSessionView>
+public sealed class GinRummyViewModel(IGameSessionManager manager) : GameViewModelBase<GinSessionView>
 {
+    private readonly GinRummySessions sessions = new(manager);
+
     public const string RevealKey = "reveal";
     public const string NextKey = "next";
 

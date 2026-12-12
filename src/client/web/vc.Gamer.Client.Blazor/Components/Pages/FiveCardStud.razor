@@ -1,7 +1,6 @@
 @page "/games/five-card-stud"
 @implements IAsyncDisposable
-@using vc.Gamer.Manager.FiveCardStudSession.Contract
-@inject IFiveCardStudSessionManager Sessions
+@inject IGameSessionManager GameSessions
 
 <PageTitle>Five-Card Stud</PageTitle>
 <h1>Five-Card Stud</h1>
@@ -39,6 +38,8 @@ else
 }
 
 @code {
+    private FiveCardStudSessions Sessions => GameSessions.FiveCardStud();
+
     private readonly CancellationTokenSource disposal = new();
     private ElementReference newDealButton;
     private StudSessionView? view;

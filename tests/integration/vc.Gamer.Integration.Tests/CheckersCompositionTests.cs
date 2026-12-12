@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using vc.Gamer.Hosting.Composition;
-using vc.Gamer.Manager.CheckersSession.Contract;
+using vc.Gamer.Manager.GameSession.Contract;
 
 namespace vc.Gamer.Integration.Tests;
 
@@ -11,7 +11,7 @@ public sealed class CheckersCompositionTests
     {
         await using ServiceProvider provider = new ServiceCollection().AddGamer().BuildServiceProvider(validateScopes: true);
         await using AsyncServiceScope scope = provider.CreateAsyncScope();
-        var sessions = scope.ServiceProvider.GetRequiredService<ICheckersSessionManager>();
+        var sessions = scope.ServiceProvider.GetRequiredService<IGameSessionManager>().Checkers();
         string id = (await sessions.StartSessionAsync(default)).Value!.SessionId;
 
         Assert.True((await Move(sessions, id, CheckersSessionSide.Red, "C3", "D4")).Success);
@@ -30,7 +30,7 @@ public sealed class CheckersCompositionTests
     {
         await using ServiceProvider provider = new ServiceCollection().AddGamer().BuildServiceProvider(validateScopes: true);
         await using AsyncServiceScope scope = provider.CreateAsyncScope();
-        var sessions = scope.ServiceProvider.GetRequiredService<ICheckersSessionManager>();
+        var sessions = scope.ServiceProvider.GetRequiredService<IGameSessionManager>().Checkers();
         CheckersSessionView view = (await sessions.StartSessionAsync(default)).Value!;
         string id = view.SessionId;
 
@@ -55,11 +55,11 @@ public sealed class CheckersCompositionTests
         await using AsyncServiceScope first = provider.CreateAsyncScope();
         await using AsyncServiceScope second = provider.CreateAsyncScope();
 
-        string id = (await first.ServiceProvider.GetRequiredService<ICheckersSessionManager>().StartSessionAsync(default)).Value!.SessionId;
+        string id = (await first.ServiceProvider.GetRequiredService<IGameSessionManager>().Checkers().StartSessionAsync(default)).Value!.SessionId;
 
-        Assert.False((await second.ServiceProvider.GetRequiredService<ICheckersSessionManager>().GetViewAsync(id, default)).Success);
+        Assert.False((await second.ServiceProvider.GetRequiredService<IGameSessionManager>().Checkers().GetViewAsync(id, default)).Success);
     }
 
-    private static Task<vc.Ifx.Component.ComponentResponse<CheckersSessionView>> Move(ICheckersSessionManager sessions, string id, CheckersSessionSide side, string from, string to) =>
+    private static Task<vc.Ifx.Component.ComponentResponse<CheckersSessionView>> Move(CheckersSessions sessions, string id, CheckersSessionSide side, string from, string to) =>
         sessions.MoveAsync(id, side, new CheckersSessionPosition(from[0], from[1] - '0'), new CheckersSessionPosition(to[0], to[1] - '0'), default);
 }

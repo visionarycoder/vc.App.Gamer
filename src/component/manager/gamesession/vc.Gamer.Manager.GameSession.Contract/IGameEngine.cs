@@ -1,0 +1,26 @@
+using vc.Ifx.Component;
+
+namespace vc.Gamer.Manager.GameSession.Contract;
+
+/// <summary>
+/// The port the GameSession manager uses to reach a game's rule engine.
+/// Engines implement it; the manager chooses one by the catalog's engine family and game key.
+/// Game state travels as an opaque snapshot text.
+/// </summary>
+public interface IGameEngine
+{
+    /// <summary>The catalog game key this engine plays.</summary>
+    string GameKey { get; }
+
+    /// <summary>The catalog engine family this engine belongs to.</summary>
+    string Family { get; }
+
+    /// <summary>Starts a game; the snapshot of a finished or running game is passed to start again, or null for the first game.</summary>
+    ComponentResponse<string> Start(string? snapshot);
+
+    /// <summary>Applies an action to the game held in the snapshot and returns the new snapshot.</summary>
+    ComponentResponse<string> Apply(string snapshot, GameAction action);
+
+    /// <summary>Describes the game held in the snapshot as a typed session view.</summary>
+    ComponentResponse<GameSessionView> ViewOf(string sessionId, string snapshot);
+}

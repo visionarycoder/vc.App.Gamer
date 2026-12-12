@@ -1,6 +1,6 @@
 @page "/games/tic-tac-toe"
 @implements IAsyncDisposable
-@inject ITicTacToeSessionManager Sessions
+@inject IGameSessionManager GameSessions
 
 <PageTitle>Tic-Tac-Toe</PageTitle>
 <h1>Tic-Tac-Toe</h1>
@@ -23,7 +23,7 @@ else
                 @for (int column = 0; column < 3; column++)
                 {
                     int index = (row * 3) + column;
-                    SessionCell cell = view.Cells[index];
+                    TicTacToeSessionCell cell = view.Cells[index];
                     bool winning = winningPositions.Contains(cell.Position.ToString());
                     <td>
                         <button type="button"
@@ -44,10 +44,12 @@ else
 }
 
 @code {
+    private TicTacToeSessions Sessions => GameSessions.TicTacToe();
+
     private readonly CancellationTokenSource disposal = new();
     private readonly ElementReference[] cellButtons = new ElementReference[9];
     private ElementReference playAgainButton;
-    private SessionView? view;
+    private TicTacToeSessionView? view;
     private string? rejection;
     private HashSet<string> winningPositions = [];
     private bool focusPending;
@@ -58,7 +60,7 @@ else
         focusPending = true;
     }
 
-    private async Task PlaceAsync(SessionCell cell)
+    private async Task PlaceAsync(TicTacToeSessionCell cell)
     {
         if (view is null)
         {
@@ -66,8 +68,8 @@ else
         }
 
         // One local player selects for whichever mark is active; the rules reject anything else.
-        SessionMark mark = view.ActiveMark ?? SessionMark.X;
-        ComponentResponse<SessionView> response = await Sessions.PlaceMarkAsync(view.SessionId, mark, cell.Position, disposal.Token);
+        TicTacToeSessionMark mark = view.ActiveMark ?? TicTacToeSessionMark.X;
+        ComponentResponse<TicTacToeSessionView> response = await Sessions.PlaceMarkAsync(view.SessionId, mark, cell.Position, disposal.Token);
         Show(response);
         focusPending = response.Success && view?.Outcome is not null;
     }
@@ -83,7 +85,7 @@ else
         focusPending = true;
     }
 
-    private void Show(ComponentResponse<SessionView> response)
+    private void Show(ComponentResponse<TicTacToeSessionView> response)
     {
         if (response.Value is not null)
         {

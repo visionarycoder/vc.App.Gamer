@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
 using vc.Gamer.Client.Blazor.Components.Pages;
 using vc.Gamer.Hosting.Composition;
-using vc.Gamer.Manager.SolitaireSession.Contract;
+using vc.Gamer.Manager.GameSession.Contract;
 using vc.Gamer.Util.Randomness.Contract;
 using vc.Gamer.Util.Randomness.Service;
 using vc.Ifx.Component;
@@ -107,7 +107,7 @@ public sealed class SolitaireJourneyTests : BunitContext
         {
             using var context = new BunitContext();
             context.JSInterop.Mode = JSRuntimeMode.Loose;
-            context.Services.AddSingleton<ISolitaireSessionManager>(new StubManager(outcome, status));
+            context.Services.AddSingleton<IGameSessionManager>(new StubManager(outcome, status));
             IRenderedComponent<Solitaire> page = context.Render<Solitaire>();
             page.Find("button.action").Click();
 
@@ -115,7 +115,7 @@ public sealed class SolitaireJourneyTests : BunitContext
             Assert.Equal("New deal", page.Find("button.action").TextContent);
             Assert.True(page.Find("button.sol-stock").HasAttribute("disabled"));
             page.Find("button.action").Click();
-            Assert.Equal(2, ((StubManager)context.Services.GetRequiredService<ISolitaireSessionManager>()).Deals);
+            Assert.Equal(2, ((StubManager)context.Services.GetRequiredService<IGameSessionManager>()).Deals);
         }
     }
 
@@ -137,31 +137,28 @@ public sealed class SolitaireJourneyTests : BunitContext
         }
     }
 
-    private sealed class StubManager(SolitaireSessionOutcome outcome, string status) : ISolitaireSessionManager
+    private sealed class StubManager(SolitaireSessionOutcome outcome, string status) : IGameSessionManager
     {
         public int Deals { get; private set; }
 
-        public Task<ComponentResponse<SolitaireSessionView>> StartSessionAsync(CancellationToken cancellationToken)
+        public Task<ComponentResponse<GameSessionView>> StartSessionAsync(string gameKey, CancellationToken cancellationToken)
         {
             Deals++;
             return Task.FromResult(Result());
         }
 
-        public Task<ComponentResponse<SolitaireSessionView>> DrawAsync(string sessionId, CancellationToken cancellationToken) => Task.FromResult(Result());
+        public Task<ComponentResponse<GameSessionView>> PerformAsync(string sessionId, GameAction action, CancellationToken cancellationToken) => Task.FromResult(Result());
 
-        public Task<ComponentResponse<SolitaireSessionView>> MoveCardsAsync(string sessionId, SolitaireSessionPile source, SolitaireSessionPile destination, int count, CancellationToken cancellationToken) => Task.FromResult(Result());
+        public Task<ComponentResponse<GameSessionView>> GetViewAsync(string sessionId, CancellationToken cancellationToken) => Task.FromResult(Result());
 
-        public Task<ComponentResponse<SolitaireSessionView>> GetViewAsync(string sessionId, CancellationToken cancellationToken) => Task.FromResult(Result());
-
-        public Task<ComponentResponse<SolitaireSessionView>> StartAgainAsync(string sessionId, CancellationToken cancellationToken)
+        public Task<ComponentResponse<GameSessionView>> StartAgainAsync(string sessionId, CancellationToken cancellationToken)
         {
             Deals++;
             return Task.FromResult(Result());
         }
-
         public Task<ComponentResponse> LeaveSessionAsync(string sessionId, CancellationToken cancellationToken) => Task.FromResult(new ComponentResponse(true));
 
-        private ComponentResponse<SolitaireSessionView> Result() => new(true, new SolitaireSessionView(
+        private ComponentResponse<GameSessionView> Result() => new(true, new SolitaireSessionView(
             "s", 3, 3, 0, [], [.. Enumerable.Range(0, 7).Select(_ => (IReadOnlyList<SolitaireSessionCard>)[])], [.. Enumerable.Range(0, 4).Select(_ => (IReadOnlyList<SolitaireSessionCard>)[])], outcome, status));
     }
 }

@@ -1,10 +1,12 @@
-using vc.Gamer.Manager.CheckersSession.Contract;
+using vc.Gamer.Manager.GameSession.Contract;
 
 namespace vc.Gamer.Client.Maui.ViewModels;
 
 /// <summary>Checkers: select a piece, then its destination; the Manager's rules judge every move.</summary>
-public sealed class CheckersViewModel(ICheckersSessionManager sessions) : GameViewModelBase<CheckersSessionView>
+public sealed class CheckersViewModel(IGameSessionManager manager) : GameViewModelBase<CheckersSessionView>
 {
+    private readonly CheckersSessions sessions = new(manager);
+
     public const string PlayAgainKey = "play-again";
 
     private CheckersSessionPosition? selected;

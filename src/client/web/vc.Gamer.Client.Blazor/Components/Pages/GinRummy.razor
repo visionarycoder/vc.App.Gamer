@@ -1,7 +1,6 @@
 @page "/games/gin-rummy"
 @implements IAsyncDisposable
-@using vc.Gamer.Manager.GinRummySession.Contract
-@inject IGinRummySessionManager Sessions
+@inject IGameSessionManager GameSessions
 
 <PageTitle>Gin Rummy</PageTitle>
 <h1>Gin Rummy</h1>
@@ -73,6 +72,8 @@ else
 }
 
 @code {
+    private GinRummySessions Sessions => GameSessions.GinRummy();
+
     private readonly CancellationTokenSource disposal = new();
     private ElementReference revealButton;
     private ElementReference nextButton;

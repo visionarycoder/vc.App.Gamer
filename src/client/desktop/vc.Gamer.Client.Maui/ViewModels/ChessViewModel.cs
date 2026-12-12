@@ -1,13 +1,15 @@
-using vc.Gamer.Manager.ChessSession.Contract;
+using vc.Gamer.Manager.GameSession.Contract;
 
 namespace vc.Gamer.Client.Maui.ViewModels;
 
 /// <summary>Chess: select a piece, then its destination; the Manager's rules judge every move.</summary>
-public sealed class ChessViewModel(IChessSessionManager sessions) : GameViewModelBase<SessionView>
+public sealed class ChessViewModel(IGameSessionManager manager) : GameViewModelBase<ChessSessionView>
 {
+    private readonly ChessSessions sessions = new(manager);
+
     public const string PlayAgainKey = "play-again";
 
-    private SessionSquare? selected;
+    private ChessSessionSquare? selected;
 
     public override string StatusLine => View?.Status ?? string.Empty;
 
@@ -31,8 +33,8 @@ public sealed class ChessViewModel(IChessSessionManager sessions) : GameViewMode
             return;
         }
 
-        SessionCell cell = View.Cells.Single(candidate => candidate.Square.ToString() == key);
-        SessionCell? from = selected is null ? null : View.Cells.Single(c => c.Square == selected);
+        ChessSessionCell cell = View.Cells.Single(candidate => candidate.Square.ToString() == key);
+        ChessSessionCell? from = selected is null ? null : View.Cells.Single(c => c.Square == selected);
         if (from is null)
         {
             if (cell.Piece is null)
@@ -65,7 +67,7 @@ public sealed class ChessViewModel(IChessSessionManager sessions) : GameViewMode
         selected = null;
 
         // One local player selects for whichever side is active; the rules reject anything else.
-        SessionSide side = View.ActiveSide ?? SessionSide.White;
+        ChessSessionSide side = View.ActiveSide ?? ChessSessionSide.White;
         var response = await sessions.MovePieceAsync(View.SessionId, side, from.Square, cell.Square, Token);
         Show(response, response.Success && response.Value?.Outcome is not null ? PlayAgainKey : null);
     }
@@ -78,10 +80,10 @@ public sealed class ChessViewModel(IChessSessionManager sessions) : GameViewMode
         }
     }
 
-    protected override async Task LeaveAsync(SessionView view) =>
+    protected override async Task LeaveAsync(ChessSessionView view) =>
         await sessions.LeaveSessionAsync(view.SessionId, CancellationToken.None);
 
-    private PresentedControl Present(SessionCell cell)
+    private PresentedControl Present(ChessSessionCell cell)
     {
         bool isSelected = cell.Square == selected;
         bool inCheck = cell.Square == View!.CheckedKing;
@@ -95,13 +97,13 @@ public sealed class ChessViewModel(IChessSessionManager sessions) : GameViewMode
             IsDark: ((cell.Square.File - 'A') + cell.Square.Rank) % 2 == 1);
     }
 
-    private static string GlyphOf(SessionPieceKind kind) => kind switch
+    private static string GlyphOf(ChessSessionPieceKind kind) => kind switch
     {
-        SessionPieceKind.King => "\u265A",
-        SessionPieceKind.Queen => "\u265B",
-        SessionPieceKind.Rook => "\u265C",
-        SessionPieceKind.Bishop => "\u265D",
-        SessionPieceKind.Knight => "\u265E",
+        ChessSessionPieceKind.King => "\u265A",
+        ChessSessionPieceKind.Queen => "\u265B",
+        ChessSessionPieceKind.Rook => "\u265C",
+        ChessSessionPieceKind.Bishop => "\u265D",
+        ChessSessionPieceKind.Knight => "\u265E",
         _ => "\u265F",
     };
 }

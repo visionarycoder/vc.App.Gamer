@@ -6,12 +6,7 @@ using vc.Gamer.Client.Blazor.Components.Pages;
 using vc.Gamer.Client.Maui.ViewModels;
 using vc.Gamer.Hosting.Composition;
 using vc.Gamer.Manager.Catalog.Contract;
-using vc.Gamer.Manager.CheckersSession.Contract;
-using vc.Gamer.Manager.ChessSession.Contract;
-using vc.Gamer.Manager.FiveCardStudSession.Contract;
-using vc.Gamer.Manager.GinRummySession.Contract;
-using vc.Gamer.Manager.SolitaireSession.Contract;
-using vc.Gamer.Manager.TicTacToeSession.Contract;
+using vc.Gamer.Manager.GameSession.Contract;
 using vc.Gamer.Util.Randomness.Contract;
 using vc.Gamer.Util.Randomness.Service;
 
@@ -35,7 +30,9 @@ public sealed class MauiParityTests : BunitContext
 
     private static List<string?> Names<T>(IRenderedComponent<T> page, string selector) where T : IComponent => [.. page.FindAll(selector).Select(e => e.GetAttribute("aria-label"))];
 
-    private T Manager<T>() where T : notnull => Services.CreateScope().ServiceProvider.GetRequiredService<T>();
+    private IGameSessionManager Manager() => Get<IGameSessionManager>();
+
+    private T Get<T>() where T : notnull => Services.CreateScope().ServiceProvider.GetRequiredService<T>();
 
     [Theory]
     [InlineData(new[] { 0, 3, 1, 4, 2 })]
@@ -45,7 +42,7 @@ public sealed class MauiParityTests : BunitContext
     {
         IRenderedComponent<TicTacToe> page = Render<TicTacToe>();
         page.Find("button.action").Click();
-        TicTacToeViewModel model = new(Manager<ITicTacToeSessionManager>());
+        TicTacToeViewModel model = new(Manager());
         await model.StartAsync();
 
         foreach (int move in moves)
@@ -65,7 +62,7 @@ public sealed class MauiParityTests : BunitContext
     {
         IRenderedComponent<Checkers> page = Render<Checkers>();
         page.Find("button.action").Click();
-        CheckersViewModel model = new(Manager<ICheckersSessionManager>());
+        CheckersViewModel model = new(Manager());
         await model.StartAsync();
 
         foreach (string square in new[] { "C3", "D4", "F6", "E5", "A3", "B4" })
@@ -86,7 +83,7 @@ public sealed class MauiParityTests : BunitContext
     {
         IRenderedComponent<ChessGame> page = Render<ChessGame>();
         page.Find("button.action").Click();
-        ChessViewModel model = new(Manager<IChessSessionManager>());
+        ChessViewModel model = new(Manager());
         await model.StartAsync();
 
         foreach (string square in new[] { "E2", "E4", "E7", "E6", "A1", "A5" })
@@ -107,7 +104,7 @@ public sealed class MauiParityTests : BunitContext
     {
         IRenderedComponent<Solitaire> page = Render<Solitaire>();
         page.Find("button.action").Click();
-        SolitaireViewModel model = new(Manager<ISolitaireSessionManager>());
+        SolitaireViewModel model = new(Manager());
         await model.StartAsync();
 
         page.Find("button.sol-stock").Click();
@@ -127,7 +124,7 @@ public sealed class MauiParityTests : BunitContext
     {
         IRenderedComponent<GinRummy> page = Render<GinRummy>();
         page.Find("button.action").Click();
-        GinRummyViewModel model = new(Manager<IGinRummySessionManager>());
+        GinRummyViewModel model = new(Manager());
         await model.StartAsync();
 
         Assert.Equal(GinRummyViewModel.GinScreen.HandOver, model.Screen);
@@ -152,7 +149,7 @@ public sealed class MauiParityTests : BunitContext
     {
         IRenderedComponent<FiveCardStud> page = Render<FiveCardStud>();
         page.Find("button.action").Click();
-        FiveCardStudViewModel model = new(Manager<IFiveCardStudSessionManager>());
+        FiveCardStudViewModel model = new(Manager());
         await model.StartAsync();
 
         Assert.Equal(Status(page), model.StatusLine);
@@ -173,7 +170,7 @@ public sealed class MauiParityTests : BunitContext
     public async Task Catalog_ListsEveryAvailableGameWithAScreen()
     {
         string[] keys = ["tic-tac-toe", "checkers", "solitaire", "gin-rummy", "five-card-stud", "chess"];
-        CatalogViewModel model = new(Manager<ICatalogManager>(), keys);
+        CatalogViewModel model = new(Get<ICatalogManager>(), keys);
 
         await model.LoadAsync(CancellationToken.None);
 

@@ -16,6 +16,14 @@ public sealed class CatalogAccessTests
     }
 
     [Fact]
+    public async Task EveryShippedGameNamesItsEngineFamily()
+    {
+        var response = await new CatalogAccess().ListGamesAsync(default);
+
+        Assert.All(response.Value!.Where(game => game.Shipped), game => Assert.Contains(game.Engine, new[] { "board-games", "card-games" }));
+    }
+
+    [Fact]
     public async Task MalformedDocumentIsAFaultNotAnException()
     {
         var response = await new CatalogAccess("{ not json").ListGamesAsync(default);
