@@ -43,9 +43,12 @@
     <Project Path="src/component/util/vc.Gamer.Util.Randomness.Service/vc.Gamer.Util.Randomness.Service.csproj" />
   </Folder>
   <Folder Name="/src/hosting/">
+    <Project Path="src/hosting/vc.Gamer.Hosting.AppHost/vc.Gamer.Hosting.AppHost.csproj" />
     <Project Path="src/hosting/vc.Gamer.Hosting.Composition/vc.Gamer.Hosting.Composition.csproj" />
+    <Project Path="src/hosting/vc.Gamer.Hosting.ServiceDefaults/vc.Gamer.Hosting.ServiceDefaults.csproj" />
   </Folder>
   <Folder Name="/tests/integration/">
+    <Project Path="tests/integration/vc.Gamer.Hosting.AppHost.Tests/vc.Gamer.Hosting.AppHost.Tests.csproj" />
     <Project Path="tests/integration/vc.Gamer.Integration.Tests/vc.Gamer.Integration.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/unit/client/">
