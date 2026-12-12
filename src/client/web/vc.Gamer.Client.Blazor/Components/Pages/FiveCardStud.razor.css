@@ -1,0 +1,9 @@
+.stud-hands { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.stud-hand { padding: 0.5rem 1rem; border: 2px solid #333; min-width: 22rem; }
+.stud-hand.winner { border-width: 6px; border-style: double; }
+.stud-hand.tied { border-style: dashed; }
+.stud-cards { display: flex; gap: 0.5rem; list-style: none; padding: 0; margin: 0.5rem 0; }
+.stud-card { min-width: 3.5rem; padding: 1rem 0.25rem; border: 2px solid #333; background: #fff; color: #000; text-align: center; font-size: 1.5rem; font-weight: bold; }
+.stud-card.red { color: #a00000; }
+.stud-rank { font-weight: bold; }
+.stud-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

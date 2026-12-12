@@ -3,6 +3,8 @@ using vc.Gamer.Access.Catalog.Contract;
 using vc.Gamer.Access.Catalog.Service;
 using vc.Gamer.Access.GameState.Contract;
 using vc.Gamer.Access.GameState.Service;
+using vc.Gamer.Engine.FiveCardStudRefereeing.Contract;
+using vc.Gamer.Engine.FiveCardStudRefereeing.Service;
 using vc.Gamer.Engine.SolitaireRefereeing.Contract;
 using vc.Gamer.Engine.SolitaireRefereeing.Service;
 using vc.Gamer.Engine.GinRummyRefereeing.Contract;
@@ -15,6 +17,8 @@ using vc.Gamer.Engine.TicTacToeRefereeing.Contract;
 using vc.Gamer.Engine.TicTacToeRefereeing.Service;
 using vc.Gamer.Manager.Catalog.Contract;
 using vc.Gamer.Manager.Catalog.Service;
+using vc.Gamer.Manager.FiveCardStudSession.Contract;
+using vc.Gamer.Manager.FiveCardStudSession.Service;
 using vc.Gamer.Manager.SolitaireSession.Contract;
 using vc.Gamer.Manager.SolitaireSession.Service;
 using vc.Gamer.Manager.GinRummySession.Contract;
@@ -55,6 +59,8 @@ public static class GamerModule
         services.AddScoped<ICheckersSessionManager, CheckersSessionManager>();
         services.AddSingleton<IGinRummyRefereeingEngine, GinRummyRefereeingEngine>();
         services.AddScoped<IGinRummySessionManager, GinRummySessionManager>();
+        services.AddSingleton<IFiveCardStudRefereeingEngine, FiveCardStudRefereeingEngine>();
+        services.AddScoped<IFiveCardStudSessionManager, FiveCardStudSessionManager>();
         return services;
     }
 }

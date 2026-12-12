@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\component\manager\vc.Gamer.Manager.Catalog.Contract\vc.Gamer.Manager.Catalog.Contract.csproj" />
+    <ProjectReference Include="..\..\..\component\manager\vc.Gamer.Manager.FiveCardStudSession.Contract\vc.Gamer.Manager.FiveCardStudSession.Contract.csproj" />
     <ProjectReference Include="..\..\..\component\manager\vc.Gamer.Manager.SolitaireSession.Contract\vc.Gamer.Manager.SolitaireSession.Contract.csproj" />
     <ProjectReference Include="..\..\..\component\manager\vc.Gamer.Manager.GinRummySession.Contract\vc.Gamer.Manager.GinRummySession.Contract.csproj" />
     <ProjectReference Include="..\..\..\component\manager\vc.Gamer.Manager.ChessSession.Contract\vc.Gamer.Manager.ChessSession.Contract.csproj" />
