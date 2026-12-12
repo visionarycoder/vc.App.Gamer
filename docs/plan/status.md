@@ -3,7 +3,7 @@ title: Gamer work status
 address: suite/plan/status
 owner: agent/pm
 status: draft
-version: 0.6.2
+version: 0.6.3
 last_updated: 2026-12-11
 tags: [gamer, plan, status, work-board]
 ---
@@ -94,6 +94,33 @@ flowchart TD
 - **Coverage beyond the delivery gate:** all delivery pairs (not just the first), explicit per-stage replay evidence, and every integrity manifest; the adoption-structure baseline stays owned by `framework.yml`.
 - **Conditional on artifacts:** like the delivery gate, the job records a notice and passes until the suite records its first delivery artifacts.
 - **Verified 2026-12-11 (Windows):** six-cell dry-run against the shipped heredoc — no artifacts → exit 0; valid pair → replay passed; broken pair → exit 1; orphan scope → exit 1; broken LSI manifest → exit 1; pair + broken LSI → both stages ran, exit 1.
+
+## Design conformance CI (2026-12-11)
+
+> [!info] The suite now verifies implemented code against the approved design baseline
+> Under the CEO directive of 2026-12-11 (GOV-02 option A), the suite gained a design-conformance workflow that runs the DesignConformance check (`Ifx.Roslyn.Reporting --design`) over the suite's resolved sources and references — closing the gap where "code conforms to approved design" was never enforced at build time.
+
+```mermaid
+flowchart TD
+    A["push / pull_request"] --> B{"src/ implementation projects present?"}
+    B -- no --> C["Activation notice; exit 0"]
+    B -- yes --> D["Resolve pinned Ifx revision from framework-lock.json"]
+    D --> E["Checkout vc.Ifx at locked revision"]
+    E --> F["Build Ifx.Roslyn.Reporting reporting host"]
+    F --> G{"Design baseline lock provisioned?"}
+    G -- no --> H["Fail closed; non-zero exit"]
+    G -- yes --> I["Test-DesignBaseline.py --evaluate --reporter"]
+    I --> J["DesignConformance --design per project"]
+    J --> K{"All projects conform?"}
+    K -- yes --> L["Conformance passed; exit 0"]
+    K -- no --> H
+```
+
+- **Workflow:** `.github/workflows/design-conformance.yml`, standalone for the same byte-lock reason as the delivery gate and conformance jobs.
+- **Checker source:** the reporting host is built from the vc.Ifx revision pinned in `framework-lock.json` (`repositories.ifx.revision`); the sanctioned evaluated harness (`Test-DesignBaseline.py --evaluate --reporter`) reconstructs and runs `--design` per project. No vendoring; the check tracks the adopted baseline.
+- **Activation:** the suite is pre-delivery (no `src/` yet), so the job records a clear notice and passes; it activates automatically once `src/` implementation projects exist — not permanently disabled.
+- **Fail closed:** once `src/` projects exist, the check requires the protected design-baseline lock and fails if it is missing or if any project references a contract outside the approved baseline — implemented code cannot land unverified.
+- **Verified 2026-12-11 (Windows):** reporting host builds 0 warnings / 0 errors from the pinned checkout; `DesignConformanceTests` 13/13 green via `Invoke-FrameworkTests.ps1 -WarningsAsErrors`; deliberate cross-component violation → `--design` exit 1 ("Forbidden component reference"), approved contract → exit 0; guard dry-run — no `src/` → exit 0, `src/` without lock → exit 1; workflow YAML parses.
 
 ## Gate remains `ready`
 
