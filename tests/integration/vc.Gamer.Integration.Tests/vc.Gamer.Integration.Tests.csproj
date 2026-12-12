@@ -15,6 +15,7 @@
     <ProjectReference Include="..\..\..\src\hosting\vc.Gamer.Hosting.Composition\vc.Gamer.Hosting.Composition.csproj" />
     <ProjectReference Include="..\..\..\src\component\manager\vc.Gamer.Manager.Catalog.Contract\vc.Gamer.Manager.Catalog.Contract.csproj" />
     <ProjectReference Include="..\..\..\src\component\manager\vc.Gamer.Manager.ChessSession.Contract\vc.Gamer.Manager.ChessSession.Contract.csproj" />
+    <ProjectReference Include="..\..\..\src\component\manager\vc.Gamer.Manager.CheckersSession.Contract\vc.Gamer.Manager.CheckersSession.Contract.csproj" />
     <ProjectReference Include="..\..\..\src\component\manager\vc.Gamer.Manager.TicTacToeSession.Contract\vc.Gamer.Manager.TicTacToeSession.Contract.csproj" />
   </ItemGroup>
 

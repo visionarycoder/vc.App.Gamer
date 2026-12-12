@@ -6,6 +6,8 @@
     <ProjectReference Include="..\..\component\access\vc.Gamer.Access.GameState.Service\vc.Gamer.Access.GameState.Service.csproj" />
     <ProjectReference Include="..\..\component\engine\vc.Gamer.Engine.ChessRefereeing.Service\vc.Gamer.Engine.ChessRefereeing.Service.csproj" />
     <ProjectReference Include="..\..\component\engine\vc.Gamer.Engine.TicTacToeRefereeing.Service\vc.Gamer.Engine.TicTacToeRefereeing.Service.csproj" />
+    <ProjectReference Include="..\..\component\engine\vc.Gamer.Engine.CheckersRefereeing.Service\vc.Gamer.Engine.CheckersRefereeing.Service.csproj" />
+    <ProjectReference Include="..\..\component\manager\vc.Gamer.Manager.CheckersSession.Service\vc.Gamer.Manager.CheckersSession.Service.csproj" />
     <ProjectReference Include="..\..\component\manager\vc.Gamer.Manager.Catalog.Service\vc.Gamer.Manager.Catalog.Service.csproj" />
     <ProjectReference Include="..\..\component\manager\vc.Gamer.Manager.ChessSession.Service\vc.Gamer.Manager.ChessSession.Service.csproj" />
     <ProjectReference Include="..\..\component\manager\vc.Gamer.Manager.TicTacToeSession.Service\vc.Gamer.Manager.TicTacToeSession.Service.csproj" />
