@@ -1,0 +1,37 @@
+using vc.Gamer.Access.Catalog.Contract;
+using vc.Gamer.Access.Catalog.Service;
+
+namespace vc.Gamer.Access.Catalog.Tests;
+
+public sealed class CatalogAccessTests
+{
+    [Fact]
+    public async Task ShippedCatalogListsTicTacToeShippedAndTheOthersPlanned()
+    {
+        var response = await new CatalogAccess().ListGamesAsync(default);
+
+        Assert.True(response.Success);
+        Assert.Equal(6, response.Value!.Count);
+        Assert.Equal(["tic-tac-toe"], response.Value.Where(game => game.Shipped).Select(game => game.Key));
+    }
+
+    [Fact]
+    public async Task MalformedDocumentIsAFaultNotAnException()
+    {
+        var response = await new CatalogAccess("{ not json").ListGamesAsync(default);
+
+        Assert.False(response.Success);
+        Assert.Equal(CatalogReasonCodes.Malformed, Assert.Single(response.FaultsCollection).Code.Value);
+    }
+
+    [Fact]
+    public async Task DuplicateKeysAreAFault()
+    {
+        const string Document = """{"games":[{"key":"a","name":"A","category":"Board","sequence":1,"shipped":true},{"key":"a","name":"B","category":"Board","sequence":2,"shipped":false}]}""";
+
+        var response = await new CatalogAccess(Document).ListGamesAsync(default);
+
+        Assert.False(response.Success);
+    }
+}
+

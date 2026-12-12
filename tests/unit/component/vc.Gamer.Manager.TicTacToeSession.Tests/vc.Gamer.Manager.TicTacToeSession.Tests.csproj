@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="vc.Ifx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.TicTacToeSession.Contract\vc.Gamer.Manager.TicTacToeSession.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.TicTacToeSession.Service\vc.Gamer.Manager.TicTacToeSession.Service.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\vc.Gamer.Engine.TicTacToeRefereeing.Contract\vc.Gamer.Engine.TicTacToeRefereeing.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\access\vc.Gamer.Access.GameState.Contract\vc.Gamer.Access.GameState.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\vc.Gamer.Engine.TicTacToeRefereeing.Service\vc.Gamer.Engine.TicTacToeRefereeing.Service.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\access\vc.Gamer.Access.GameState.Service\vc.Gamer.Access.GameState.Service.csproj" />
+  </ItemGroup>
+
+</Project>
+
+
