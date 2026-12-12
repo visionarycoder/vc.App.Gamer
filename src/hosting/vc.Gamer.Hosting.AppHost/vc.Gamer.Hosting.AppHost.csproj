@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UserSecretsId>vc-gamer-hosting-apphost</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Build-order and graph reference only; the AppHost runs the client as a separate process. -->
+    <ProjectReference Include="..\..\client\web\vc.Gamer.Client.Blazor\vc.Gamer.Client.Blazor.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>
