@@ -16,12 +16,12 @@ public sealed class TicTacToeJourneyTests : BunitContext
     }
 
     [Fact]
-    public void HomeListsTicTacToeAndCheckersAsPlayableAndTheRestAsNotYetAvailable()
+    public void HomeListsFourGamesAsPlayableAndTheRestAsNotYetAvailable()
     {
         IRenderedComponent<Home> home = Render<Home>();
 
-        Assert.Equal(["/games/tic-tac-toe", "/games/checkers", "/games/chess"], home.FindAll("a").Select(a => a.GetAttribute("href")));
-        Assert.Equal(3, home.FindAll("span").Count(span => span.TextContent.Contains("(not yet available)")));
+        Assert.Equal(["/games/tic-tac-toe", "/games/checkers", "/games/solitaire", "/games/chess"], home.FindAll("a").Select(a => a.GetAttribute("href")));
+        Assert.Equal(2, home.FindAll("span").Count(span => span.TextContent.Contains("(not yet available)")));
     }
 
     [Fact]

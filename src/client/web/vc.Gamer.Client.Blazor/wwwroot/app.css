@@ -7,6 +7,17 @@ table { border-collapse: separate; border-spacing: 0.5rem; }
 .status { font-size: 1.25rem; font-weight: bold; }
 .rejection { min-height: 1.5rem; font-weight: bold; }
 :focus-visible { outline: 4px solid #0b57d0; outline-offset: 2px; }
+.solitaire .sol-top { display: flex; gap: 2rem; flex-wrap: wrap; }
+.solitaire .sol-group { display: flex; gap: 0.5rem; align-items: flex-start; }
+.solitaire .sol-tableau { display: flex; gap: 0.5rem; margin-top: 1rem; }
+.solitaire .sol-pile { display: flex; flex-direction: column; min-width: 4.5rem; min-height: 5rem; }
+.solitaire .sol-card { min-width: 4.5rem; min-height: 2.25rem; border: 2px solid #333; background: #fff; color: #000; text-align: left; }
+.solitaire .sol-card.red { color: #a00000; }
+.solitaire .sol-card.selected { border-width: 5px; border-style: double; }
+.solitaire .sol-down { background: #bbb; display: block; }
+.solitaire .sol-stock { min-height: 5rem; }
+.solitaire .sol-target { margin-top: 0.25rem; border: 2px dashed #333; background: #fff; color: #000; }
+.solitaire .sol-empty { border: 2px dashed #666; min-height: 2.25rem; padding: 0.25rem; display: block; }
 .chess-board { border-spacing: 0; }
 .chess-board th { padding: 0.25rem 0.5rem; }
 .chess-board .square { width: 4rem; height: 4rem; font-size: 2.5rem; border: 1px solid #333; padding: 0; color: #000; }

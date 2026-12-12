@@ -1,0 +1,237 @@
+@page "/games/solitaire"
+@implements IAsyncDisposable
+@using vc.Gamer.Manager.SolitaireSession.Contract
+@inject ISolitaireSessionManager Sessions
+
+<PageTitle>Solitaire</PageTitle>
+<h1>Solitaire</h1>
+<p><a href="/">Back to all games</a></p>
+
+@if (view is null)
+{
+    <p>Klondike, one card at a time, three passes through the stock.</p>
+    <button type="button" class="action" @onclick="StartAsync">Deal</button>
+}
+else
+{
+    <div class="solitaire" @onkeydown="OnKeyDown">
+        <p class="status" role="status">@view.Status @selectionText</p>
+        <p class="rejection" role="alert">@rejection</p>
+
+        <div class="sol-top">
+            <section aria-label="Stock and waste" class="sol-group">
+                <button type="button" class="sol-card sol-stock" @onclick="DrawAsync" disabled="@(view.Outcome is not null)">@DrawLabel</button>
+                <div class="sol-pile" aria-label="Waste">
+                    @PileCards(SolitaireSessionPile.Waste, view.Waste, "Waste", topOnly: true)
+                </div>
+            </section>
+            <section aria-label="Foundations" class="sol-group">
+                @for (int f = 0; f < view.Foundations.Count; f++)
+                {
+                    int index = f;
+                    <div class="sol-pile" aria-label="@($"Foundation {index + 1}")">
+                        @PileCards(SolitaireSessionPile.Foundation(index), view.Foundations[index], $"Foundation {index + 1}", topOnly: true)
+                    </div>
+                }
+            </section>
+        </div>
+
+        <section aria-label="Tableau" class="sol-tableau">
+            @for (int t = 0; t < view.Tableau.Count; t++)
+            {
+                int index = t;
+                <div class="sol-pile" aria-label="@($"Tableau pile {index + 1}")">
+                    @PileCards(SolitaireSessionPile.Tableau(index), view.Tableau[index], $"Tableau pile {index + 1}", topOnly: false)
+                </div>
+            }
+        </section>
+
+        @if (selection is not null)
+        {
+            <button type="button" class="action" @onclick="ClearSelection">Cancel selection</button>
+        }
+
+        @if (view.Outcome is not null)
+        {
+            <button type="button" class="action" @ref="newDealButton" @onclick="StartAgainAsync">New deal</button>
+        }
+    </div>
+}
+
+@code {
+    private readonly CancellationTokenSource disposal = new();
+    private ElementReference newDealButton;
+    private SolitaireSessionView? view;
+    private SolitaireSessionPile? selection;
+    private int selectionCount;
+    private string? selectionText;
+    private string? rejection;
+    private bool focusPending;
+
+    private string DrawLabel => view!.StockCount > 0
+        ? $"Draw a card, {view.StockCount} in stock"
+        : view.Waste.Count > 0 ? $"Turn waste over, starting pass {Math.Min(view.Pass + 1, view.PassLimit)} of {view.PassLimit}" : "Stock is empty";
+
+    private RenderFragment PileCards(SolitaireSessionPile pile, IReadOnlyList<SolitaireSessionCard> cards, string pileName, bool topOnly) => builder =>
+    {
+        bool isSelected(int position) => selection == pile && position >= cards.Count - selectionCount;
+        if (cards.Count == 0)
+        {
+            builder.AddMarkupContent(2, $"<span class=\"sol-empty\">{pileName}, empty</span>");
+        }
+
+        for (int i = 0; i < cards.Count; i++)
+        {
+            if (topOnly && i < cards.Count - 1)
+            {
+                continue;
+            }
+
+            SolitaireSessionCard card = cards[i];
+            int position = i;
+            if (!card.FaceUp)
+            {
+                builder.AddMarkupContent(3, "<span class=\"sol-card sol-down\" aria-label=\"Face-down card\">&#9618;</span>");
+                continue;
+            }
+
+            builder.AddContent(0, CardButton(pile, card, pileName, cards.Count - position, isSelected(position)));
+        }
+
+        if (selection is not null && selection != pile)
+        {
+            builder.AddContent(1, TargetButton(pile, pileName));
+        }
+    };
+
+    private RenderFragment CardButton(SolitaireSessionPile pile, SolitaireSessionCard card, string pileName, int runLength, bool selected) => builder =>
+    {
+        builder.OpenElement(0, "button");
+        builder.AddAttribute(1, "type", "button");
+        builder.AddAttribute(2, "class", "sol-card" + (selected ? " selected" : null) + (card.Suit is SolitaireSessionSuit.Diamonds or SolitaireSessionSuit.Hearts ? " red" : null));
+        builder.AddAttribute(3, "aria-label", $"{card.Name}, {pileName}" + (selected ? ", selected" : null));
+        builder.AddAttribute(4, "aria-pressed", selected ? "true" : "false");
+        builder.AddAttribute(5, "onclick", EventCallback.Factory.Create(this, () => ChooseAsync(pile, runLength)));
+        builder.AddContent(6, card.Label);
+        builder.CloseElement();
+    };
+
+    private RenderFragment TargetButton(SolitaireSessionPile pile, string pileName) => builder =>
+    {
+        builder.OpenElement(0, "button");
+        builder.AddAttribute(1, "type", "button");
+        builder.AddAttribute(2, "class", "sol-target");
+        builder.AddAttribute(3, "onclick", EventCallback.Factory.Create(this, () => MoveToAsync(pile)));
+        builder.AddContent(4, $"Move here: {pileName}");
+        builder.CloseElement();
+    };
+
+    private async Task ChooseAsync(SolitaireSessionPile pile, int runLength)
+    {
+        rejection = null;
+        if (selection is null)
+        {
+            selection = pile;
+            selectionCount = pile.Kind == SolitaireSessionPileKind.Tableau ? runLength : 1;
+            selectionText = "Card selected. Choose a pile to move it to, or press Escape to cancel.";
+            return;
+        }
+
+        if (selection == pile)
+        {
+            ClearSelection();
+            return;
+        }
+
+        await MoveToAsync(pile);
+    }
+
+    private async Task MoveToAsync(SolitaireSessionPile destination)
+    {
+        if (view is null || selection is null)
+        {
+            return;
+        }
+
+        ComponentResponse<SolitaireSessionView> response = await Sessions.MoveCardsAsync(view.SessionId, selection, destination, selectionCount, disposal.Token);
+        Show(response);
+        ClearSelection();
+        focusPending = response.Success && view?.Outcome is not null;
+    }
+
+    private async Task DrawAsync()
+    {
+        if (view is null)
+        {
+            return;
+        }
+
+        ClearSelection();
+        Show(await Sessions.DrawAsync(view.SessionId, disposal.Token));
+        focusPending = view?.Outcome is not null;
+    }
+
+    private async Task StartAsync()
+    {
+        Show(await Sessions.StartSessionAsync(disposal.Token));
+    }
+
+    private async Task StartAgainAsync()
+    {
+        if (view is null)
+        {
+            return;
+        }
+
+        ClearSelection();
+        Show(await Sessions.StartAgainAsync(view.SessionId, disposal.Token));
+    }
+
+    private void ClearSelection()
+    {
+        selection = null;
+        selectionCount = 0;
+        selectionText = null;
+    }
+
+    private void OnKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Escape")
+        {
+            ClearSelection();
+        }
+    }
+
+    private void Show(ComponentResponse<SolitaireSessionView> response)
+    {
+        if (response.Value is not null)
+        {
+            view = response.Value;
+        }
+
+        rejection = response.Success
+            ? null
+            : string.Join(" ", response.ErrorsCollection.Select(error => error.Description).DefaultIfEmpty("The game could not be updated."));
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!focusPending || view?.Outcome is null)
+        {
+            return;
+        }
+
+        focusPending = false;
+        await newDealButton.FocusAsync();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await disposal.CancelAsync();
+        disposal.Dispose();
+        if (view is not null)
+        {
+            await Sessions.LeaveSessionAsync(view.SessionId, CancellationToken.None);
+        }
+    }
+}

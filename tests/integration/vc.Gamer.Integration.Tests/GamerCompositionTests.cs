@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using vc.Gamer.Hosting.Composition;
 using vc.Gamer.Manager.Catalog.Contract;
+using vc.Gamer.Manager.SolitaireSession.Contract;
 using vc.Gamer.Manager.TicTacToeSession.Contract;
 
 namespace vc.Gamer.Integration.Tests;
@@ -8,15 +9,34 @@ namespace vc.Gamer.Integration.Tests;
 public sealed class GamerCompositionTests
 {
     [Fact]
-    public async Task CatalogListsTicTacToeCheckersAndChessAvailableAndTheOtherThreePlanned()
+    public async Task CatalogListsFourGamesAvailableAndTheOtherTwoPlanned()
     {
         await using ServiceProvider provider = Build();
         await using AsyncServiceScope scope = provider.CreateAsyncScope();
 
         var entries = (await scope.ServiceProvider.GetRequiredService<ICatalogManager>().ListGamesAsync(default)).Value!;
 
-        Assert.Equal(["tic-tac-toe", "checkers", "chess"], entries.Where(e => e.Availability == GameAvailability.Available).Select(e => e.GameKey));
-        Assert.Equal(3, entries.Count(e => e.Availability == GameAvailability.Planned));
+        Assert.Equal(["tic-tac-toe", "checkers", "solitaire", "chess"], entries.Where(e => e.Availability == GameAvailability.Available).Select(e => e.GameKey));
+        Assert.Equal(2, entries.Count(e => e.Availability == GameAvailability.Planned));
+    }
+
+    [Fact]
+    public async Task SolitaireSessionThroughTheComposedStackDrawsRejectsAndIsIsolatedPerScope()
+    {
+        await using ServiceProvider provider = Build();
+        await using AsyncServiceScope scope = provider.CreateAsyncScope();
+        await using AsyncServiceScope other = provider.CreateAsyncScope();
+        var sessions = scope.ServiceProvider.GetRequiredService<ISolitaireSessionManager>();
+
+        SolitaireSessionView started = (await sessions.StartSessionAsync(default)).Value!;
+        SolitaireSessionView drawn = (await sessions.DrawAsync(started.SessionId, default)).Value!;
+        var rejected = await sessions.MoveCardsAsync(started.SessionId, SolitaireSessionPile.Waste, SolitaireSessionPile.Foundation(0), 2, default);
+
+        Assert.Equal(28, started.Tableau.Sum(p => p.Count));
+        Assert.Equal(23, drawn.StockCount);
+        Assert.False(rejected.Success);
+        Assert.Single(rejected.Value!.Waste);
+        Assert.False((await other.ServiceProvider.GetRequiredService<ISolitaireSessionManager>().GetViewAsync(started.SessionId, default)).Success);
     }
 
     [Fact]
