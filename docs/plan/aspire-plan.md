@@ -50,11 +50,11 @@ Packages are under central package management in `Directory.Packages.props`.
 - SDK 11.0.100; installed workloads `android`, `ios`, `maccatalyst`, `maui-windows` and `wasm-tools`, all at the rc.2 manifest (11.0.100-rc.2). `dotnet workload list` shows no `macos` workload.
 - A scratch `dotnet new maui` project restricted to `net11.0-windows10.0.19041.0` **built with 0 warnings and 0 errors**. A Windows-first MAUI client (system-design ADR for MAUI, Windows target first) can therefore be built here.
 - The template's default multi-target build fails (NETSDK1147, workload `macos` missing). Only the Windows target must be used until Android, iOS and macOS are in scope; those are deferred by the design.
-- Remaining blockers for MAUI are not tooling: no MAUI project exists, and its parity harness (INT-08) and launch documentation are not built. The rc.2 workloads against the stable SDK work for Windows today; update with `dotnet workload update` when the stable manifests are available, and re-check.
+- The Windows MAUI client now exists on `feature/maui` (see [[maui-plan|MAUI plan]]). The rc.2 workloads against the stable SDK work for Windows today; update with `dotnet workload update` when the stable manifests are available, and re-check.
 
 ## Open items
 
 - Playing a game through the AppHost in a real browser is not automated (no browser tool in the suite yet).
-- Launch documentation for the MAUI target.
+- MAUI launch documentation is in the README; see [[maui-plan|MAUI plan]].
 - Gate evidence and approvals for the planned and implementation gates are pending.
 - Update the Tic-Tac-Toe slice plan open item when this branch merges.

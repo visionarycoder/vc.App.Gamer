@@ -114,9 +114,12 @@ public sealed class GamerCompositionTests
             }
         }
 
-        foreach (string reference in References(Directory.EnumerateFiles(Path.Combine(root, "src", "client"), "*.csproj", SearchOption.AllDirectories).Single()))
+        foreach (string client in Directory.EnumerateFiles(Path.Combine(root, "src", "client"), "*.csproj", SearchOption.AllDirectories))
         {
-            Assert.True(reference.EndsWith(".Contract", StringComparison.Ordinal) || reference.StartsWith("vc.Gamer.Hosting.", StringComparison.Ordinal), reference);
+            foreach (string reference in References(client))
+            {
+                Assert.True(reference.EndsWith(".Contract", StringComparison.Ordinal) || reference.StartsWith("vc.Gamer.Hosting.", StringComparison.Ordinal), reference);
+            }
         }
     }
 

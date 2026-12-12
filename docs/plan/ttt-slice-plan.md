@@ -49,7 +49,7 @@ Tests: five component unit projects, one bUnit client project, one integration p
 ## Open items
 
 - Aspire AppHost and ServiceDefaults (GAM-TR-003 / AC-15) are built on `feature/aspire`; see [[aspire-plan|Aspire plan]].
-- MAUI client is not built: no project exists yet. The rc.2 Windows workload builds a Windows-only MAUI project on SDK 11.0.100 (see [[aspire-plan|Aspire plan]]).
+- A Windows-only MAUI client is built on `feature/maui` (see [[maui-plan|MAUI plan]]); Android, iOS and macOS are not.
 - Checkers, Solitaire, Gin Rummy, Five-Card Stud and Chess are listed as planned only.
 - Persistent GameState storage, rules text and per-game parameters are deferred.
 - Gate evidence and approvals for the planned/implementation gates are pending.
