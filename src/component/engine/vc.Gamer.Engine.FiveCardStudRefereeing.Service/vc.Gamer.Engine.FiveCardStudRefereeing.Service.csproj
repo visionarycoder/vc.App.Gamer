@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\vc.Gamer.Engine.FiveCardStudRefereeing.Contract\vc.Gamer.Engine.FiveCardStudRefereeing.Contract.csproj" />
+  </ItemGroup>
+
+</Project>

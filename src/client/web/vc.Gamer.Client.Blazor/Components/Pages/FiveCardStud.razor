@@ -1,0 +1,142 @@
+@page "/games/five-card-stud"
+@implements IAsyncDisposable
+@using vc.Gamer.Manager.FiveCardStudSession.Contract
+@inject IFiveCardStudSessionManager Sessions
+
+<PageTitle>Five-Card Stud</PageTitle>
+<h1>Five-Card Stud</h1>
+<p><a href="/">Back to all games</a></p>
+
+@if (view is null)
+{
+    <p>Two players share this device. Each player gets five face-up cards; the best poker hand wins the pot.</p>
+    <button type="button" class="action" @onclick="StartAsync">Deal</button>
+}
+else
+{
+    <p class="status" role="status">@view.Status</p>
+    <p class="rejection" role="alert">@rejection</p>
+
+    <div class="stud-hands">
+        <section aria-labelledby="stud-one" class="stud-hand @WinnerClass(StudSessionOutcomeKind.PlayerOneWins)">
+            <h2 id="stud-one">Player One@(Heading(StudSessionOutcomeKind.PlayerOneWins))</h2>
+            @HandCards(view.PlayerOne, "Player One")
+        </section>
+        <section aria-labelledby="stud-two" class="stud-hand @WinnerClass(StudSessionOutcomeKind.PlayerTwoWins)">
+            <h2 id="stud-two">Player Two@(Heading(StudSessionOutcomeKind.PlayerTwoWins))</h2>
+            @HandCards(view.PlayerTwo, "Player Two")
+        </section>
+    </div>
+
+    @if (!view.ShowdownCalled)
+    {
+        <button type="button" class="action" @onclick="ShowdownAsync">Showdown</button>
+    }
+    else
+    {
+        <button type="button" class="action" @ref="newDealButton" @onclick="StartAgainAsync">New deal</button>
+    }
+}
+
+@code {
+    private readonly CancellationTokenSource disposal = new();
+    private ElementReference newDealButton;
+    private StudSessionView? view;
+    private string? rejection;
+    private bool focusPending;
+
+    private string? WinnerClass(StudSessionOutcomeKind winner) =>
+        view?.Outcome is { } outcome ? (outcome.Kind == winner ? "winner" : outcome.Kind == StudSessionOutcomeKind.Tie ? "tied" : null) : null;
+
+    private string? Heading(StudSessionOutcomeKind winner) =>
+        view?.Outcome is { } outcome ? (outcome.Kind == winner ? " (winner)" : outcome.Kind == StudSessionOutcomeKind.Tie ? " (tie, split pot)" : null) : null;
+
+    private static RenderFragment HandCards(StudSessionHand hand, string player) => builder =>
+    {
+        builder.OpenElement(0, "ul");
+        builder.AddAttribute(1, "class", "stud-cards");
+        builder.AddAttribute(2, "aria-label", $"{player} cards");
+        foreach (StudSessionCard card in hand.Cards)
+        {
+            builder.OpenElement(3, "li");
+            builder.AddAttribute(4, "class", "stud-card" + (card.Suit is StudSessionSuit.Diamonds or StudSessionSuit.Hearts ? " red" : null));
+            builder.OpenElement(5, "span");
+            builder.AddAttribute(6, "aria-hidden", "true");
+            builder.AddContent(7, card.Label);
+            builder.CloseElement();
+            builder.OpenElement(8, "span");
+            builder.AddAttribute(9, "class", "stud-sr");
+            builder.AddContent(10, card.Name);
+            builder.CloseElement();
+            builder.CloseElement();
+        }
+
+        builder.CloseElement();
+        if (hand.Rank is not null)
+        {
+            builder.OpenElement(11, "p");
+            builder.AddAttribute(12, "class", "stud-rank");
+            builder.AddContent(13, hand.Rank.Description);
+            builder.CloseElement();
+        }
+    };
+
+    private async Task StartAsync()
+    {
+        Show(await Sessions.StartSessionAsync(disposal.Token));
+    }
+
+    private async Task ShowdownAsync()
+    {
+        if (view is null)
+        {
+            return;
+        }
+
+        Show(await Sessions.ShowdownAsync(view.SessionId, disposal.Token));
+        focusPending = view?.ShowdownCalled == true;
+    }
+
+    private async Task StartAgainAsync()
+    {
+        if (view is null)
+        {
+            return;
+        }
+
+        Show(await Sessions.StartAgainAsync(view.SessionId, disposal.Token));
+    }
+
+    private void Show(ComponentResponse<StudSessionView> response)
+    {
+        if (response.Value is not null)
+        {
+            view = response.Value;
+        }
+
+        rejection = response.Success
+            ? null
+            : string.Join(" ", response.ErrorsCollection.Select(error => error.Description).DefaultIfEmpty("The hand could not be updated."));
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!focusPending || view?.ShowdownCalled != true)
+        {
+            return;
+        }
+
+        focusPending = false;
+        await newDealButton.FocusAsync();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await disposal.CancelAsync();
+        disposal.Dispose();
+        if (view is not null)
+        {
+            await Sessions.LeaveSessionAsync(view.SessionId, CancellationToken.None);
+        }
+    }
+}

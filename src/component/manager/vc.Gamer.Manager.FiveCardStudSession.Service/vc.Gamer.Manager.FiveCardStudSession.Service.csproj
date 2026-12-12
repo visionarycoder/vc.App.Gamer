@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\vc.Gamer.Manager.FiveCardStudSession.Contract\vc.Gamer.Manager.FiveCardStudSession.Contract.csproj" />
+    <ProjectReference Include="..\..\engine\vc.Gamer.Engine.FiveCardStudRefereeing.Contract\vc.Gamer.Engine.FiveCardStudRefereeing.Contract.csproj" />
+    <ProjectReference Include="..\..\access\vc.Gamer.Access.GameState.Contract\vc.Gamer.Access.GameState.Contract.csproj" />
+    <ProjectReference Include="..\..\util\vc.Gamer.Util.Randomness.Contract\vc.Gamer.Util.Randomness.Contract.csproj" />
+  </ItemGroup>
+
+</Project>
