@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\vc.Gamer.Engine.SolitaireRefereeing.Contract\vc.Gamer.Engine.SolitaireRefereeing.Contract.csproj" />
+  </ItemGroup>
+
+</Project>

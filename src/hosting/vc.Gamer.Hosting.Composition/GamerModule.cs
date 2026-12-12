@@ -3,12 +3,18 @@ using vc.Gamer.Access.Catalog.Contract;
 using vc.Gamer.Access.Catalog.Service;
 using vc.Gamer.Access.GameState.Contract;
 using vc.Gamer.Access.GameState.Service;
+using vc.Gamer.Engine.SolitaireRefereeing.Contract;
+using vc.Gamer.Engine.SolitaireRefereeing.Service;
 using vc.Gamer.Engine.TicTacToeRefereeing.Contract;
 using vc.Gamer.Engine.TicTacToeRefereeing.Service;
 using vc.Gamer.Manager.Catalog.Contract;
 using vc.Gamer.Manager.Catalog.Service;
+using vc.Gamer.Manager.SolitaireSession.Contract;
+using vc.Gamer.Manager.SolitaireSession.Service;
 using vc.Gamer.Manager.TicTacToeSession.Contract;
 using vc.Gamer.Manager.TicTacToeSession.Service;
+using vc.Gamer.Util.Randomness.Contract;
+using vc.Gamer.Util.Randomness.Service;
 
 namespace vc.Gamer.Hosting.Composition;
 
@@ -26,8 +32,11 @@ public static class GamerModule
         services.AddSingleton<ICatalogAccess, CatalogAccess>();
         services.AddSingleton<ICatalogManager, CatalogManager>();
         services.AddSingleton<ITicTacToeRefereeingEngine, TicTacToeRefereeingEngine>();
+        services.AddSingleton<ISolitaireRefereeingEngine, SolitaireRefereeingEngine>();
+        services.AddSingleton<IRandomnessUtil, RandomnessUtil>();
         services.AddScoped<IGameStateAccess, GameStateAccess>();
         services.AddScoped<ITicTacToeSessionManager, TicTacToeSessionManager>();
+        services.AddScoped<ISolitaireSessionManager, SolitaireSessionManager>();
         return services;
     }
 }

@@ -7,3 +7,14 @@ table { border-collapse: separate; border-spacing: 0.5rem; }
 .status { font-size: 1.25rem; font-weight: bold; }
 .rejection { min-height: 1.5rem; font-weight: bold; }
 :focus-visible { outline: 4px solid #0b57d0; outline-offset: 2px; }
+.sol-top { display: flex; gap: 2rem; flex-wrap: wrap; }
+.sol-group { display: flex; gap: 0.5rem; align-items: flex-start; }
+.sol-tableau { display: flex; gap: 0.5rem; margin-top: 1rem; }
+.sol-pile { display: flex; flex-direction: column; min-width: 4.5rem; min-height: 5rem; }
+.sol-card { min-width: 4.5rem; min-height: 2.25rem; border: 2px solid #333; background: #fff; color: #000; text-align: left; }
+.sol-card.red { color: #a00000; }
+.sol-card.selected { border-width: 5px; border-style: double; }
+.sol-down { background: #bbb; display: block; }
+.sol-stock { min-height: 5rem; }
+.sol-target { margin-top: 0.25rem; border: 2px dashed #333; background: #fff; color: #000; }
+.sol-empty { border: 2px dashed #666; min-height: 2.25rem; padding: 0.25rem; display: block; }
