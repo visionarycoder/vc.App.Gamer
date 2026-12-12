@@ -1,0 +1,52 @@
+@page "/"
+@inject ICatalogManager Catalog
+
+<PageTitle>Gamer</PageTitle>
+<h1>Gamer</h1>
+
+@if (failed)
+{
+    <p role="alert">The list of games could not be loaded.</p>
+}
+else if (entries is null)
+{
+    <p>Loading games…</p>
+}
+else
+{
+    @foreach (IGrouping<GameCategory, CatalogEntry> group in entries.GroupBy(entry => entry.Category))
+    {
+        <section aria-labelledby="category-@group.Key">
+            <h2 id="category-@group.Key">@group.Key games</h2>
+            <ul>
+                @foreach (CatalogEntry entry in group)
+                {
+                    <li>
+                        @if (entry.Availability == GameAvailability.Available && Screens.TryGetValue(entry.GameKey, out string? route))
+                        {
+                            <a href="@route">@entry.Name</a>
+                        }
+                        else
+                        {
+                            <span>@entry.Name (not yet available)</span>
+                        }
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+}
+
+@code {
+    private static readonly Dictionary<string, string> Screens = new() { ["tic-tac-toe"] = "/games/tic-tac-toe" };
+
+    private IReadOnlyList<CatalogEntry>? entries;
+    private bool failed;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var response = await Catalog.ListGamesAsync(CancellationToken.None);
+        entries = response.Value;
+        failed = !response.Success;
+    }
+}

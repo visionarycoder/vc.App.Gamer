@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\component\manager\vc.Gamer.Manager.Catalog.Contract\vc.Gamer.Manager.Catalog.Contract.csproj" />
+    <ProjectReference Include="..\..\..\component\manager\vc.Gamer.Manager.TicTacToeSession.Contract\vc.Gamer.Manager.TicTacToeSession.Contract.csproj" />
+    <ProjectReference Include="..\..\..\hosting\vc.Gamer.Hosting.Composition\vc.Gamer.Hosting.Composition.csproj" />
+  </ItemGroup>
+
+</Project>
