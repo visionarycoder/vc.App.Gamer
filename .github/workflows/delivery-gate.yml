@@ -1,0 +1,85 @@
+# GOV-01A: delivery-gate enforcement at the suite CI layer.
+# The suite's framework.yml is framework-generated and byte-locked (framework.py validate
+# requires it identical to vc.Framework templates/framework.yml), so this enforcement lives
+# in its own workflow rather than as a job inside framework.yml. It sources the protected
+# GovernanceValidator from the Governance revision pinned in framework-lock.json and runs
+# --delivery against the suite gate and --integrity over any change-set.lsi.json present.
+name: Delivery gate enforcement
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  delivery-gate:
+    name: Enforce delivery gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: suite
+      - name: Resolve pinned Governance revision
+        id: gov
+        run: |
+          python3 -c "import json; d = json.load(open('suite/framework-lock.json'))['repositories']['governance']; print('repository=' + d['repository']); print('revision=' + d['revision'])" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ${{ steps.gov.outputs.repository }}
+          ref: ${{ steps.gov.outputs.revision }}
+          persist-credentials: false
+          path: governance
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@55ec9447dda3d1cf6bd587150f3262f30ee10815
+        with:
+          dotnet-version: 8.0.x
+      - name: Build protected GovernanceValidator
+        run: dotnet build governance/tools/governance-validator/GovernanceValidator.csproj --configuration Release
+      - name: Enforce delivery gate
+        run: |
+          python3 - <<'PY'
+          import subprocess, sys
+          from pathlib import Path
+
+          SUITE = Path("suite")
+          GOV = Path("governance")
+          VALIDATOR = GOV / "tools/governance-validator/bin/Release/net8.0/GovernanceValidator.dll"
+          GATE = "ready"  # Suite current gate per docs/plan/status.md; update when the suite advances.
+
+          def find(name):
+              return sorted(p for p in SUITE.rglob(name) if ".git" not in p.parts)
+
+          scopes = find("scope.json")
+          deliveries = find("delivery.json")
+          lsis = find("change-set.lsi.json")
+
+          if not scopes and not deliveries and not lsis:
+              print("::notice::pre-delivery: no scope.json / delivery.json / change-set.lsi.json in the suite; delivery-gate enforcement activates when the suite records its first delivery artifacts.")
+              sys.exit(0)
+
+          if bool(scopes) != bool(deliveries):
+              print("::error::incomplete delivery record: scope.json present=%s, delivery.json present=%s; the delivery gate requires both." % (bool(scopes), bool(deliveries)))
+              sys.exit(1)
+
+          def run_validator(args):
+              result = subprocess.run(["dotnet", str(VALIDATOR)] + args, capture_output=True, text=True)
+              for line in result.stdout.splitlines():
+                  if line.strip():
+                      print(line)
+              for line in result.stderr.splitlines():
+                  if line.strip():
+                      print("::error::" + line)
+              return result.returncode
+
+          rc = 0
+          if scopes and deliveries:
+              rc = run_validator(["--delivery", GATE, str(scopes[0]), str(deliveries[0]), str(SUITE)])
+          if rc == 0:
+              for lsi in lsis:
+                  rc = run_validator(["--integrity", str(lsi)])
+                  if rc != 0:
+                      break
+
+          if rc != 0:
+              print("::error::delivery-gate enforcement failed (exit %d)." % rc)
+              sys.exit(rc)
+          print("::notice::delivery-gate enforcement passed (gate: %s)." % GATE)
+          PY

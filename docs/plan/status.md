@@ -3,7 +3,7 @@ title: Gamer work status
 address: suite/plan/status
 owner: agent/pm
 status: draft
-version: 0.6.0
+version: 0.6.1
 last_updated: 2026-12-11
 tags: [gamer, plan, status, work-board]
 ---
@@ -44,6 +44,31 @@ The CEO authorized the launch and restart in session.
 	- `framework.py smoke` → **passed**: GovernanceValidator (net8.0) built with 0 warnings/0 errors; Ifx (net10.0) built with 0 warnings/0 errors; Agentic Delivery fixture resolved 39 Governance references; 54 qualification cases discovered; runtime smoke passed with 54 synthetic case records.
 - **Requalification:** the upgrade receipt requires requalification; the CEO waived the qualification step for this repository on 2026-12-07, so it is recorded as waived, not performed.
 - **Caveat:** the design documents remain written against Governance `a829ee5`. Governance `9b17787` (#42–#44) changes rules that ADR-033, ADR-035 and ADR-036 were framed against; those CEO decisions must be re-resolved against the current text before the section 9 approvals are recorded.
+
+## Delivery-gate CI enforcement (2026-12-11)
+
+> [!info] Suite CI now re-checks the delivery gate
+> Under the CEO directive of 2026-12-11 (GOV-01 option A), the suite gained a standalone CI workflow that re-checks project-delivery integrity on every push and pull request, closing the gap where the Agentic runtime's enforcement was never re-verified at the CI layer.
+
+```mermaid
+flowchart TD
+    A["push / pull_request"] --> B["Resolve pinned Governance revision from framework-lock.json"]
+    B --> C["Checkout vc.Governance at locked revision"]
+    C --> D["Build protected GovernanceValidator"]
+    D --> E{"Delivery artifacts present?"}
+    E -- no --> F["Pre-delivery notice; exit 0"]
+    E -- yes --> G["Run GovernanceValidator --delivery ready"]
+    G --> H["Run GovernanceValidator --integrity"]
+    H --> I{"All checks pass?"}
+    I -- yes --> J["Enforcement passed; exit 0"]
+    I -- no --> K["Enforcement failed; non-zero exit"]
+```
+
+- **Workflow:** `.github/workflows/delivery-gate.yml`, a standalone suite workflow. The framework-generated `framework.yml` is byte-locked by `framework.py validate` (it must match the vc.Framework template exactly), so the enforcement ships beside it rather than inside it.
+- **Validator source:** checked out at the revision pinned in `framework-lock.json` (`repositories.governance.revision`); no vendoring, and the gate tracks the adopted baseline.
+- **Gate:** enforced as `ready`, the suite's current gate; at `ready` the validator runs the structural check and returns before the later-stage holds.
+- **Conditional on artifacts:** the suite is pre-delivery (no `scope.json` / `delivery.json` / `change-set.lsi.json` yet), so the check records a notice and passes; enforcement activates automatically when the first delivery artifacts are recorded.
+- **Verified 2026-12-11 (Windows):** pre-delivery dry-run against this suite → exit 0; deliberately broken `scope.json` → exit 1 (fails the check); `framework.py validate` → `structure: valid` with the new workflow present.
 
 ## Gate remains `ready`
 
