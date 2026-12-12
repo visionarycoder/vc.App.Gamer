@@ -1,0 +1,104 @@
+# GOV-02A: wire DesignConformance into the suite CI layer.
+# The suite's framework.yml is framework-generated and byte-locked (framework.py validate
+# requires it identical to vc.Framework templates/framework.yml), so this enforcement lives
+# in its own workflow rather than as a job inside framework.yml — same posture as
+# delivery-gate.yml (GOV-01A) and conformance.yml (GOV-01C). It sources the DesignConformance
+# reporting host (Ifx.Roslyn.Reporting) from the Ifx revision pinned in framework-lock.json and
+# runs the sanctioned evaluated design-baseline check (Test-DesignBaseline.py --evaluate
+# --reporter), which reconstructs and executes `Ifx.Roslyn.Reporting --design` against each
+# suite project's resolved sources, references and symbols.
+#
+# Activation: this is a clear no-op while the suite has no src/ implementation projects and
+# activates automatically once they exist. While no code exists there is nothing to verify
+# against the approved design baseline; the moment src/ projects appear the check engages and
+# fails closed if the protected design-baseline lock has not been provisioned, because
+# implemented code must be verified against the approved design (the gap GOV-02 closes).
+name: Design conformance
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  design-conformance:
+    name: Verify implemented code against the approved design baseline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: suite
+      - name: Detect design-conformance activation
+        id: detect
+        run: |
+          if find suite/src -name '*.csproj' -print -quit 2>/dev/null | grep -q .; then
+            echo "activated=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "activated=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Design-conformance activation notice
+        if: steps.detect.outputs.activated != 'true'
+        run: |
+          echo "::notice::design conformance: the suite has no src/ implementation projects yet; the DesignConformance check activates automatically once src/ projects exist. Until then there is no implemented code to verify against the approved design baseline."
+      - name: Resolve pinned Ifx revision
+        if: steps.detect.outputs.activated == 'true'
+        id: ifx
+        run: |
+          python3 -c "import json; d = json.load(open('suite/framework-lock.json'))['repositories']['ifx']; print('repository=' + d['repository']); print('revision=' + d['revision'])" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.detect.outputs.activated == 'true'
+        with:
+          repository: ${{ steps.ifx.outputs.repository }}
+          ref: ${{ steps.ifx.outputs.revision }}
+          persist-credentials: false
+          path: ifx
+      - name: Setup .NET from the pinned Ifx SDK selection
+        if: steps.detect.outputs.activated == 'true'
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0 — .NET 10 build matching vc.Ifx CI; the suite's v3.4.2 setup-dotnet pin predates .NET 10
+        with:
+          global-json-file: ifx/global.json
+      - name: Prepare the Ifx local package source
+        if: steps.detect.outputs.activated == 'true'
+        run: mkdir -p ifx/.nupkgs
+      - name: Build the DesignConformance reporting host
+        if: steps.detect.outputs.activated == 'true'
+        run: dotnet build ifx/src/Ifx.Roslyn.Reporting/Ifx.Roslyn.Reporting.csproj --configuration Release
+      - name: Run evaluated design conformance
+        if: steps.detect.outputs.activated == 'true'
+        run: |
+          python3 - <<'PY'
+          import subprocess, sys
+          from pathlib import Path
+
+          SUITE = Path("suite")
+          IFX = Path("ifx")
+          CHECKER = IFX / "scripts/Test-DesignBaseline.py"
+          REPORTER = IFX / "src/Ifx.Roslyn.Reporting/bin/Release/net10.0/Ifx.Roslyn.Reporting.dll"
+          LOCK = SUITE / "docs/design/design-baseline.lock.json"
+          EVIDENCE = Path("design-conformance-evidence.json")
+
+          projects = sorted(p for p in SUITE.rglob("*.csproj")
+                            if "src" in p.parts and ".git" not in p.parts)
+          if not projects:
+              print("::notice::design conformance: no src/ projects found; nothing to verify.")
+              sys.exit(0)
+          if not LOCK.is_file():
+              print("::error::design conformance: the suite has %d src/ project(s) but the protected design baseline lock is missing at %s. Implemented code must be verified against an approved design baseline; provision the reviewed lock (see vc.Ifx docs/onboarding/design-baseline.md) before implementation lands." % (len(projects), LOCK.as_posix()))
+              sys.exit(1)
+          if not REPORTER.is_file():
+              print("::error::design conformance: reporting host not built at %s." % REPORTER.as_posix())
+              sys.exit(1)
+
+          result = subprocess.run(
+              ["python3", str(CHECKER), "--root", str(SUITE), "--lock", str(LOCK),
+               "--evaluate", "--reporter", str(REPORTER), "--report", str(EVIDENCE)],
+              capture_output=True, text=True)
+          for line in result.stdout.splitlines():
+              if line.strip():
+                  print(line)
+          for line in result.stderr.splitlines():
+              if line.strip():
+                  print("::error::" + line)
+          if result.returncode != 0:
+              print("::error::design conformance: DesignConformance check failed (exit %d)." % result.returncode)
+              sys.exit(result.returncode)
+          print("::notice::design conformance passed: %d src/ project(s) verified against the approved design baseline." % len(projects))
+          PY
