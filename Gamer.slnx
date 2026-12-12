@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/src/client/desktop/">
+    <Project Path="src/client/desktop/vc.Gamer.Client.Maui/vc.Gamer.Client.Maui.csproj" />
+  </Folder>
   <Folder Name="/src/client/web/">
     <Project Path="src/client/web/vc.Gamer.Client.Blazor/vc.Gamer.Client.Blazor.csproj" />
   </Folder>
@@ -53,6 +56,7 @@
   </Folder>
   <Folder Name="/tests/unit/client/">
     <Project Path="tests/unit/client/vc.Gamer.Client.Blazor.Tests/vc.Gamer.Client.Blazor.Tests.csproj" />
+    <Project Path="tests/unit/client/vc.Gamer.Client.Maui.Tests/vc.Gamer.Client.Maui.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/unit/component/">
     <Project Path="tests/unit/component/vc.Gamer.Engine.GinRummyRefereeing.Tests/vc.Gamer.Engine.GinRummyRefereeing.Tests.csproj" />

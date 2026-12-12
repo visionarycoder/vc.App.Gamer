@@ -47,7 +47,7 @@ Reuses Access GameState (game key `chess`, engine snapshot `fen|repetition keys`
 - Fifty-move (100 half-moves) and threefold repetition are automatic draws.
 - Coordinate labels A-H / 1-8 shown on the board.
 - Move entry is select-then-select; the screen submits for the active side.
-- Only the Blazor client is built (no MAUI).
+- Blazor and a Windows MAUI client are built (the latter on `feature/maui`, see [[maui-plan|MAUI plan]]).
 
 ## Open items
 

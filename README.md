@@ -1,6 +1,6 @@
 # Gamer
 
-Gamer is a suite of card and board games with a Blazor web client (built) and a MAUI client (not yet built). Design and requirements are under [docs](docs/design/README.md).
+Gamer is a suite of card and board games with a Blazor web client (built) and a Windows MAUI client (built; Android, iOS and macOS are follow-up). Design and requirements are under [docs](docs/design/README.md).
 
 ## Start the local environment (GAM-TR-003, SHELL-AC-08)
 
@@ -37,7 +37,15 @@ dotnet test tests\integration\vc.Gamer.Hosting.AppHost.Tests -c Release
 
 ## MAUI client
 
-The MAUI client is not built yet. It composes Managers and Engines in-process through `vc.Gamer.Hosting.Composition`, so it needs no endpoint or AppHost. The documented launch path will be added with the client. See [the Aspire plan](docs/plan/aspire-plan.md) for the build assessment.
+The MAUI client (`src/client/desktop/vc.Gamer.Client.Maui`) targets `net11.0-windows10.0.19041.0` only (the `macos` workload is not installed; Android, iOS and macOS are follow-up). It composes Managers and Engines in-process through `vc.Gamer.Hosting.Composition`, so it needs no endpoint or AppHost. Windows is required.
+
+```powershell
+dotnet run --project src\client\desktop\vc.Gamer.Client.Maui -f net11.0-windows10.0.19041.0
+# or run the built executable
+src\client\desktop\vc.Gamer.Client.Maui\bin\Release\net11.0-windows10.0.19041.0\win-x64\vc.Gamer.Client.Maui.exe
+```
+
+See [the MAUI plan](docs/plan/maui-plan.md).
 
 ## Build and test
 

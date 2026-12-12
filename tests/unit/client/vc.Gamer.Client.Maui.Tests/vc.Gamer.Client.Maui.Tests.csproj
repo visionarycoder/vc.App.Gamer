@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The MAUI client builds for Windows only, so its presentation logic (view models, no MAUI types) is compiled into this portable test project. -->
+  <ItemGroup>
+    <Compile Include="..\..\..\..\src\client\desktop\vc.Gamer.Client.Maui\ViewModels\**\*.cs" Link="ViewModels\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="vc.Ifx" />
+    <PackageReference Include="bunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\client\web\vc.Gamer.Client.Blazor\vc.Gamer.Client.Blazor.csproj" />
+    <ProjectReference Include="..\..\..\..\src\hosting\vc.Gamer.Hosting.Composition\vc.Gamer.Hosting.Composition.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.Catalog.Contract\vc.Gamer.Manager.Catalog.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.FiveCardStudSession.Contract\vc.Gamer.Manager.FiveCardStudSession.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.GinRummySession.Contract\vc.Gamer.Manager.GinRummySession.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.SolitaireSession.Contract\vc.Gamer.Manager.SolitaireSession.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.ChessSession.Contract\vc.Gamer.Manager.ChessSession.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.CheckersSession.Contract\vc.Gamer.Manager.CheckersSession.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.TicTacToeSession.Contract\vc.Gamer.Manager.TicTacToeSession.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\util\vc.Gamer.Util.Randomness.Contract\vc.Gamer.Util.Randomness.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\util\vc.Gamer.Util.Randomness.Service\vc.Gamer.Util.Randomness.Service.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -45,7 +45,7 @@ Util.Randomness API: `CreatePermutation(count)` and `CreateSeededPermutation(cou
 | SOL-AC-04 Ace then suit | Engine foundation test; bUnit select-then-foundation |
 | SOL-AC-05 King-only empty pile | Engine KingOnly tests |
 | SOL-AC-06 win and stuck | Engine win/stuck/draw-to-stuck tests; Manager win and stuck with new deal; bUnit outcome and New deal |
-| SOL-AC-07 identical on MAUI and Blazor | **Partial.** MAUI is not built. Determinism is shown: same arrangement and actions give identical views, rejections and Blazor markup |
+| SOL-AC-07 identical on MAUI and Blazor | **Partial.** Blazor page and MAUI view model agree for the same deal and actions (`feature/maui`, [[maui-plan|MAUI plan]]); no window-level automation. Determinism is shown: same arrangement and actions give identical views, rejections and Blazor markup |
 
 Accessibility: every face-up card and target is a native button with an aria-label and pressed state; status in `role=status`, rejections in `role=alert`; Escape and a Cancel button clear a selection; focus moves to New deal on a win or stuck result; suits are glyphs plus text names, not colour alone.
 
@@ -63,5 +63,5 @@ Accessibility: every face-up card and target is a native button with an aria-lab
 ## Open items
 
 - CEO confirmation of ambiguity 2 and the Util folder layout.
-- MAUI client and the SOL-AC-07 cross-client check.
+- SOL-AC-07 window-level (UI automation) check of the MAUI client; the view-model parity check is done.
 - Design approvals remain pending as noted above.

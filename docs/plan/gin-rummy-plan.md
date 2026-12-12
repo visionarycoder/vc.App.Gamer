@@ -45,7 +45,7 @@ The scoped CSS bundle (`vc.Gamer.Client.Blazor.styles.css`) is linked from `App.
 | GIN-AC-04 melds and deadwood | Engine analysis: sets, runs, Ace low only, no wrap, best arrangement, invalid hands |
 | GIN-AC-05 knock and gin | Engine knock at 10 accepted and at 11 rejected, gin, knock-at-zero as gin, undercut, tie, no layoff; Manager rejected knock leaves game unchanged; bUnit rejection alert and knock result |
 | GIN-AC-06 scoring and game end | Engine target reached, winner, next hand dealer alternation and scores carried, draw hand; Manager draw hand and next hand; bUnit result and next hand |
-| GIN-AC-07 identical on MAUI and Blazor | **Partial.** MAUI is not built. Determinism is shown: the same arrangement gives identical snapshots, views and markup |
+| GIN-AC-07 identical on MAUI and Blazor | **Partial.** Blazor page and MAUI view model agree for the same arrangement and actions (`feature/maui`, [[maui-plan|MAUI plan]]); no window-level automation. Determinism is shown: the same arrangement gives identical snapshots, views and markup |
 
 Accessibility: cards are native buttons with an aria-label (name and meld or deadwood state) and `aria-pressed`; status in `role=status`, rejections in `role=alert`; Escape clears a selection; focus moves to the reveal or next-hand button; suits are glyphs plus names, not colour alone. Hidden hands are never rendered, not just visually hidden.
 
@@ -63,5 +63,5 @@ Accessibility: cards are native buttons with an aria-label (name and meld or dea
 ## Open items
 
 - CEO confirmation of ambiguities 1, 3 and 5.
-- MAUI client and the GIN-AC-07 cross-client check.
+- GIN-AC-07 window-level (UI automation) check of the MAUI client; the view-model parity check is done.
 - Design approvals remain pending as noted above.

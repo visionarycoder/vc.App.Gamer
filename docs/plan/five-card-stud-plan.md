@@ -44,7 +44,7 @@ Branch `feature/five-card-stud` (worktree `E:\dev\wt\gamer-stud`), built on main
 | FCS-AC-02 ranking | Engine hand-category, kicker and wheel tests |
 | FCS-AC-03 winner | Engine compare tests; Manager showdown; bUnit `ShowdownAnnouncesTheWinner…` |
 | FCS-AC-04 tie | Engine equal-hands test; bUnit `TieIsAnnounced…` |
-| FCS-AC-05 determinism / parity | Engine and Manager determinism tests; bUnit identical-markup test. MAUI is not built, so cross-client parity is not demonstrated |
+| FCS-AC-05 determinism / parity | Engine and Manager determinism tests; bUnit identical-markup test. cross-client parity is shown between the Blazor page and the MAUI view model by the MAUI plan tests (`feature/maui`); window-level automation is not done |
 
 Existing catalog, Home and composition tests were updated for five shipped games.
 

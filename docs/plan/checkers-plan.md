@@ -42,7 +42,7 @@ Engine rules: American checkers; men move and capture forward, kings one square 
 
 ## Deviations and open items
 
-- CHK-AC-08 (MAUI/Blazor parity) is verified only at the Manager-view level and across two Blazor clients; no MAUI client exists. Aspire and MAUI remain unbuilt.
+- CHK-AC-08 (MAUI/Blazor parity) is verified at the Manager-view level, across two Blazor clients and between the Blazor page and the MAUI view model (see [[maui-plan|MAUI plan]], on `feature/maui`). Native UI automation of the MAUI window is not done.
 - Manager contract types are prefixed `CheckersSession*` to avoid clashes with the Tic-Tac-Toe types in the client.
 - The Engine has no game-start players list, mirroring Tic-Tac-Toe.
 - The NuGet feed in `nuget.config` is machine-specific (see the TTT plan).
