@@ -1,9 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using vc.Gamer.Client.Maui.ViewModels;
 using vc.Gamer.Hosting.Composition;
-using vc.Gamer.Manager.CheckersSession.Contract;
-using vc.Gamer.Manager.SolitaireSession.Contract;
-using vc.Gamer.Manager.TicTacToeSession.Contract;
+using vc.Gamer.Manager.GameSession.Contract;
 using vc.Gamer.Util.Randomness.Contract;
 using vc.Gamer.Util.Randomness.Service;
 
@@ -23,7 +21,7 @@ public sealed class MauiViewModelTests
     public async Task TicTacToe_WinOffersPlayAgainAndMovesFocusToIt()
     {
         using ServiceProvider provider = Provider();
-        TicTacToeViewModel model = new(provider.CreateScope().ServiceProvider.GetRequiredService<ITicTacToeSessionManager>());
+        TicTacToeViewModel model = new(provider.CreateScope().ServiceProvider.GetRequiredService<IGameSessionManager>());
         await model.StartAsync();
 
         foreach (int move in new[] { 0, 3, 1, 4, 2 })
@@ -45,7 +43,7 @@ public sealed class MauiViewModelTests
     public async Task Checkers_SelectionShowsDestinationsAndSelectingAgainCancels()
     {
         using ServiceProvider provider = Provider();
-        CheckersViewModel model = new(provider.CreateScope().ServiceProvider.GetRequiredService<ICheckersSessionManager>());
+        CheckersViewModel model = new(provider.CreateScope().ServiceProvider.GetRequiredService<IGameSessionManager>());
         await model.StartAsync();
         PresentedControl[] squares() => [.. model.Rows.SelectMany(r => r).OfType<PresentedControl>()];
 
@@ -63,7 +61,7 @@ public sealed class MauiViewModelTests
     public async Task Solitaire_RejectedMoveShowsTheManagersReasonAndCancelClearsSelection()
     {
         using ServiceProvider provider = Provider();
-        SolitaireViewModel model = new(provider.CreateScope().ServiceProvider.GetRequiredService<ISolitaireSessionManager>());
+        SolitaireViewModel model = new(provider.CreateScope().ServiceProvider.GetRequiredService<IGameSessionManager>());
         await model.StartAsync();
 
         string first = model.TableauPiles[0].Items.First(i => i.Key is not null).Key!;

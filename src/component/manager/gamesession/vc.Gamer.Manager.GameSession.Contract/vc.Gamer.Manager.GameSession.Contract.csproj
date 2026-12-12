@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="vc.Ifx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="vc.Ifx.Component" />
+  </ItemGroup>
+
+</Project>

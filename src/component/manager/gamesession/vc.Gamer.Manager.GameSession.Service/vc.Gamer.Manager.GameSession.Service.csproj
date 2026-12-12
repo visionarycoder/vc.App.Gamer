@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\vc.Gamer.Manager.GameSession.Contract\vc.Gamer.Manager.GameSession.Contract.csproj" />
+    <ProjectReference Include="..\..\..\access\catalog\vc.Gamer.Access.Catalog.Contract\vc.Gamer.Access.Catalog.Contract.csproj" />
+    <ProjectReference Include="..\..\..\access\gamestate\vc.Gamer.Access.GameState.Contract\vc.Gamer.Access.GameState.Contract.csproj" />
+  </ItemGroup>
+
+</Project>

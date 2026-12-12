@@ -53,3 +53,19 @@ See [the MAUI plan](docs/plan/maui-plan.md).
 dotnet build Gamer.slnx -c Release
 dotnet test Gamer.slnx -c Release
 ```
+
+## Solution layout
+
+Components sit in capability folders: `src\component\<type>\<capability>\<project>` (types: access, engine, manager, util), each capability with a `.Contract` and a `.Service` project.
+
+```text
+src\component\access\catalog        Access.Catalog
+src\component\access\gamestate      Access.GameState
+src\component\engine\boardgames     Engine.BoardGames (Tic-Tac-Toe, Checkers, Chess)
+src\component\engine\cardgames      Engine.CardGames (Solitaire, Gin Rummy, Five-Card Stud)
+src\component\manager\catalog       Manager.Catalog
+src\component\manager\gamesession   Manager.GameSession (one Manager for every game)
+src\component\util\randomness       Util.Randomness
+```
+
+`Manager.GameSession` finds a game in the catalog and picks its rule engine from the catalog's `engine` family. Adding a game means adding its rules to a family, a catalog entry and an engine registration in `GamerModule`. See [ADR-038](docs/design/decisions.md) and [the refactor plan](docs/plan/gamesession-refactor-plan.md).

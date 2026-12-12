@@ -1,0 +1,10 @@
+{
+  "games": [
+    { "key": "tic-tac-toe", "name": "Tic-Tac-Toe", "category": "Board", "sequence": 1, "shipped": true, "engine": "board-games" },
+    { "key": "checkers", "name": "Checkers", "category": "Board", "sequence": 2, "shipped": true, "engine": "board-games" },
+    { "key": "solitaire", "name": "Solitaire", "category": "Card", "sequence": 3, "shipped": true, "engine": "card-games" },
+    { "key": "gin-rummy", "name": "Gin Rummy", "category": "Card", "sequence": 4, "shipped": true, "engine": "card-games" },
+    { "key": "five-card-stud", "name": "Five-Card Stud", "category": "Card", "sequence": 5, "shipped": true, "engine": "card-games" },
+    { "key": "chess", "name": "Chess", "category": "Strategy", "sequence": 6, "shipped": true, "engine": "board-games" }
+  ]
+}

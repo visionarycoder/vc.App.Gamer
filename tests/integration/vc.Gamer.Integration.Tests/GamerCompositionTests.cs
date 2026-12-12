@@ -1,9 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using vc.Gamer.Hosting.Composition;
 using vc.Gamer.Manager.Catalog.Contract;
-using vc.Gamer.Manager.FiveCardStudSession.Contract;
-using vc.Gamer.Manager.SolitaireSession.Contract;
-using vc.Gamer.Manager.TicTacToeSession.Contract;
+using vc.Gamer.Manager.GameSession.Contract;
 
 namespace vc.Gamer.Integration.Tests;
 
@@ -27,7 +25,7 @@ public sealed class GamerCompositionTests
         await using ServiceProvider provider = Build();
         await using AsyncServiceScope scope = provider.CreateAsyncScope();
         await using AsyncServiceScope other = provider.CreateAsyncScope();
-        var sessions = scope.ServiceProvider.GetRequiredService<ISolitaireSessionManager>();
+        var sessions = scope.ServiceProvider.GetRequiredService<IGameSessionManager>().Solitaire();
 
         SolitaireSessionView started = (await sessions.StartSessionAsync(default)).Value!;
         SolitaireSessionView drawn = (await sessions.DrawAsync(started.SessionId, default)).Value!;
@@ -37,7 +35,7 @@ public sealed class GamerCompositionTests
         Assert.Equal(23, drawn.StockCount);
         Assert.False(rejected.Success);
         Assert.Single(rejected.Value!.Waste);
-        Assert.False((await other.ServiceProvider.GetRequiredService<ISolitaireSessionManager>().GetViewAsync(started.SessionId, default)).Success);
+        Assert.False((await other.ServiceProvider.GetRequiredService<IGameSessionManager>().Solitaire().GetViewAsync(started.SessionId, default)).Success);
     }
 
     [Fact]
@@ -46,7 +44,7 @@ public sealed class GamerCompositionTests
         await using ServiceProvider provider = Build();
         await using AsyncServiceScope scope = provider.CreateAsyncScope();
         await using AsyncServiceScope other = provider.CreateAsyncScope();
-        var sessions = scope.ServiceProvider.GetRequiredService<IFiveCardStudSessionManager>();
+        var sessions = scope.ServiceProvider.GetRequiredService<IGameSessionManager>().FiveCardStud();
 
         StudSessionView dealt = (await sessions.StartSessionAsync(default)).Value!;
         var early = await sessions.StartAgainAsync(dealt.SessionId, default);
@@ -58,7 +56,7 @@ public sealed class GamerCompositionTests
         Assert.NotNull(shown.Outcome);
         Assert.NotNull(shown.PlayerOne.Rank);
         Assert.False(again.ShowdownCalled);
-        Assert.False((await other.ServiceProvider.GetRequiredService<IFiveCardStudSessionManager>().GetViewAsync(dealt.SessionId, default)).Success);
+        Assert.False((await other.ServiceProvider.GetRequiredService<IGameSessionManager>().FiveCardStud().GetViewAsync(dealt.SessionId, default)).Success);
     }
 
     [Fact]
@@ -66,16 +64,16 @@ public sealed class GamerCompositionTests
     {
         await using ServiceProvider provider = Build();
         await using AsyncServiceScope scope = provider.CreateAsyncScope();
-        var sessions = scope.ServiceProvider.GetRequiredService<ITicTacToeSessionManager>();
+        var sessions = scope.ServiceProvider.GetRequiredService<IGameSessionManager>().TicTacToe();
 
         string id = (await sessions.StartSessionAsync(default)).Value!.SessionId;
-        SessionView last = null!;
-        foreach ((SessionMark mark, string cell) in new[] { (SessionMark.X, "A1"), (SessionMark.O, "A2"), (SessionMark.X, "B1"), (SessionMark.O, "B2"), (SessionMark.X, "C1") })
+        TicTacToeSessionView last = null!;
+        foreach ((TicTacToeSessionMark mark, string cell) in new[] { (TicTacToeSessionMark.X, "A1"), (TicTacToeSessionMark.O, "A2"), (TicTacToeSessionMark.X, "B1"), (TicTacToeSessionMark.O, "B2"), (TicTacToeSessionMark.X, "C1") })
         {
-            last = (await sessions.PlaceMarkAsync(id, mark, new SessionPosition(cell[0], cell[1] - '0'), default)).Value!;
+            last = (await sessions.PlaceMarkAsync(id, mark, new TicTacToeSessionPosition(cell[0], cell[1] - '0'), default)).Value!;
         }
 
-        Assert.Equal(SessionOutcomeKind.Win, last.Outcome!.Kind);
+        Assert.Equal(TicTacToeSessionOutcomeKind.Win, last.Outcome!.Kind);
         Assert.True((await sessions.StartAgainAsync(id, default)).Success);
     }
 
@@ -86,9 +84,9 @@ public sealed class GamerCompositionTests
         await using AsyncServiceScope first = provider.CreateAsyncScope();
         await using AsyncServiceScope second = provider.CreateAsyncScope();
 
-        string id = (await first.ServiceProvider.GetRequiredService<ITicTacToeSessionManager>().StartSessionAsync(default)).Value!.SessionId;
+        string id = (await first.ServiceProvider.GetRequiredService<IGameSessionManager>().TicTacToe().StartSessionAsync(default)).Value!.SessionId;
 
-        Assert.False((await second.ServiceProvider.GetRequiredService<ITicTacToeSessionManager>().GetViewAsync(id, default)).Success);
+        Assert.False((await second.ServiceProvider.GetRequiredService<IGameSessionManager>().TicTacToe().GetViewAsync(id, default)).Success);
     }
 
     [Fact]
@@ -119,6 +117,49 @@ public sealed class GamerCompositionTests
             foreach (string reference in References(client))
             {
                 Assert.True(reference.EndsWith(".Contract", StringComparison.Ordinal) || reference.StartsWith("vc.Gamer.Hosting.", StringComparison.Ordinal), reference);
+            }
+        }
+    }
+
+    [Fact]
+    public void ComponentsSitInCapabilityFoldersAndFollowTheCallRules()
+    {
+        string root = AppContext.BaseDirectory;
+        while (!File.Exists(Path.Combine(root, "Gamer.slnx")))
+        {
+            root = Path.GetDirectoryName(root)!;
+        }
+
+        string components = Path.Combine(root, "src", "component");
+        foreach (string project in Directory.EnumerateFiles(components, "*.csproj", SearchOption.AllDirectories))
+        {
+            string name = Path.GetFileNameWithoutExtension(project);
+            string[] parts = name.Split('.');
+            string[] folders = Path.GetRelativePath(components, project).Split(Path.DirectorySeparatorChar);
+
+            Assert.Equal(5, parts.Length);
+            Assert.Contains(parts[4], new[] { "Contract", "Service" });
+            Assert.Equal([parts[2].ToLowerInvariant(), parts[3].ToLowerInvariant(), name, name + ".csproj"], folders);
+
+            string type = parts[2];
+            string capability = $"{parts[2]}.{parts[3]}";
+            foreach (string reference in References(project).Where(r => r.StartsWith("vc.Gamer.", StringComparison.Ordinal)))
+            {
+                string other = string.Join('.', reference.Split('.').Skip(2).Take(2));
+                if (other == capability)
+                {
+                    continue;
+                }
+
+                string allowed = type switch
+                {
+                    "Access" or "Util" => string.Empty,
+                    "Manager" => "Access|Engine|Util",
+                    _ => "Util|Manager.GameSession",
+                };
+                Assert.True(
+                    allowed.Split('|').Any(a => a.Length > 0 && (other == a || other.StartsWith(a + ".", StringComparison.Ordinal))),
+                    $"{name} must not reference {reference}");
             }
         }
     }

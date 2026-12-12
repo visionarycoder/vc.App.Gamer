@@ -1,10 +1,12 @@
-using vc.Gamer.Manager.FiveCardStudSession.Contract;
+using vc.Gamer.Manager.GameSession.Contract;
 
 namespace vc.Gamer.Client.Maui.ViewModels;
 
 /// <summary>Five-Card Stud for two players on one device: both hands face up, then the showdown.</summary>
-public sealed class FiveCardStudViewModel(IFiveCardStudSessionManager sessions) : GameViewModelBase<StudSessionView>
+public sealed class FiveCardStudViewModel(IGameSessionManager manager) : GameViewModelBase<StudSessionView>
 {
+    private readonly FiveCardStudSessions sessions = new(manager);
+
     public const string NewDealKey = "new-deal";
 
     public override string StatusLine => View?.Status ?? string.Empty;

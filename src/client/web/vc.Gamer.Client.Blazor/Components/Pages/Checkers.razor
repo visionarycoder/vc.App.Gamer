@@ -1,7 +1,6 @@
 @page "/games/checkers"
-@using vc.Gamer.Manager.CheckersSession.Contract
 @implements IAsyncDisposable
-@inject ICheckersSessionManager Sessions
+@inject IGameSessionManager GameSessions
 
 <PageTitle>Checkers</PageTitle>
 <h1>Checkers</h1>
@@ -56,6 +55,8 @@ else
 }
 
 @code {
+    private CheckersSessions Sessions => GameSessions.Checkers();
+
     private readonly CancellationTokenSource disposal = new();
     private readonly Dictionary<string, ElementReference> squareButtons = [];
     private ElementReference playAgainButton;

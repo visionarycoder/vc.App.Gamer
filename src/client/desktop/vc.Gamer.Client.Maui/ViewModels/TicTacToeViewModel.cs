@@ -1,10 +1,12 @@
-using vc.Gamer.Manager.TicTacToeSession.Contract;
+using vc.Gamer.Manager.GameSession.Contract;
 
 namespace vc.Gamer.Client.Maui.ViewModels;
 
 /// <summary>Tic-Tac-Toe: nine cells, the mover in the status, a play-again action once there is an outcome.</summary>
-public sealed class TicTacToeViewModel(ITicTacToeSessionManager sessions) : GameViewModelBase<SessionView>
+public sealed class TicTacToeViewModel(IGameSessionManager manager) : GameViewModelBase<TicTacToeSessionView>
 {
+    private readonly TicTacToeSessions sessions = new(manager);
+
     public const string PlayAgainKey = "play-again";
 
     public override string StatusLine => View?.Status ?? string.Empty;
@@ -25,10 +27,10 @@ public sealed class TicTacToeViewModel(ITicTacToeSessionManager sessions) : Game
             return;
         }
 
-        SessionCell cell = View.Cells.Single(candidate => candidate.Position.ToString() == key);
+        TicTacToeSessionCell cell = View.Cells.Single(candidate => candidate.Position.ToString() == key);
 
         // One local player selects for whichever mark is active; the rules reject anything else.
-        SessionMark mark = View.ActiveMark ?? SessionMark.X;
+        TicTacToeSessionMark mark = View.ActiveMark ?? TicTacToeSessionMark.X;
         var response = await sessions.PlaceMarkAsync(View.SessionId, mark, cell.Position, Token);
         Show(response, response.Success && response.Value?.Outcome is not null ? PlayAgainKey : null);
     }
@@ -41,10 +43,10 @@ public sealed class TicTacToeViewModel(ITicTacToeSessionManager sessions) : Game
         }
     }
 
-    protected override async Task LeaveAsync(SessionView view) =>
+    protected override async Task LeaveAsync(TicTacToeSessionView view) =>
         await sessions.LeaveSessionAsync(view.SessionId, CancellationToken.None);
 
-    private PresentedControl Present(SessionCell cell)
+    private PresentedControl Present(TicTacToeSessionCell cell)
     {
         bool winning = View!.Outcome?.WinningLines.SelectMany(line => line).Any(position => position == cell.Position) == true;
         return new PresentedControl(

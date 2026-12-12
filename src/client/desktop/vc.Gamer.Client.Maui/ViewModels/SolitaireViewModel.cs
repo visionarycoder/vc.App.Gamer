@@ -1,10 +1,12 @@
-using vc.Gamer.Manager.SolitaireSession.Contract;
+using vc.Gamer.Manager.GameSession.Contract;
 
 namespace vc.Gamer.Client.Maui.ViewModels;
 
 /// <summary>Solitaire (Klondike): select a card or run, then the pile to move it to, or draw from the stock.</summary>
-public sealed class SolitaireViewModel(ISolitaireSessionManager sessions) : GameViewModelBase<SolitaireSessionView>
+public sealed class SolitaireViewModel(IGameSessionManager manager) : GameViewModelBase<SolitaireSessionView>
 {
+    private readonly SolitaireSessions sessions = new(manager);
+
     public const string NewDealKey = "new-deal";
 
     private SolitaireSessionPile? selection;

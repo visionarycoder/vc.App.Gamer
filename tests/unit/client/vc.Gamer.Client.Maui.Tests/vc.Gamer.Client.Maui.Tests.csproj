@@ -20,15 +20,10 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\src\client\web\vc.Gamer.Client.Blazor\vc.Gamer.Client.Blazor.csproj" />
     <ProjectReference Include="..\..\..\..\src\hosting\vc.Gamer.Hosting.Composition\vc.Gamer.Hosting.Composition.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.Catalog.Contract\vc.Gamer.Manager.Catalog.Contract.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.FiveCardStudSession.Contract\vc.Gamer.Manager.FiveCardStudSession.Contract.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.GinRummySession.Contract\vc.Gamer.Manager.GinRummySession.Contract.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.SolitaireSession.Contract\vc.Gamer.Manager.SolitaireSession.Contract.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.ChessSession.Contract\vc.Gamer.Manager.ChessSession.Contract.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.CheckersSession.Contract\vc.Gamer.Manager.CheckersSession.Contract.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.TicTacToeSession.Contract\vc.Gamer.Manager.TicTacToeSession.Contract.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\util\vc.Gamer.Util.Randomness.Contract\vc.Gamer.Util.Randomness.Contract.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\util\vc.Gamer.Util.Randomness.Service\vc.Gamer.Util.Randomness.Service.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\manager\catalog\vc.Gamer.Manager.Catalog.Contract\vc.Gamer.Manager.Catalog.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\manager\gamesession\vc.Gamer.Manager.GameSession.Contract\vc.Gamer.Manager.GameSession.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\util\randomness\vc.Gamer.Util.Randomness.Contract\vc.Gamer.Util.Randomness.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\util\randomness\vc.Gamer.Util.Randomness.Service\vc.Gamer.Util.Randomness.Service.csproj" />
   </ItemGroup>
 
 </Project>

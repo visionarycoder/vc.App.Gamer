@@ -1,7 +1,6 @@
 @page "/games/chess"
-@using Chess = vc.Gamer.Manager.ChessSession.Contract
 @implements IAsyncDisposable
-@inject Chess.IChessSessionManager Sessions
+@inject IGameSessionManager GameSessions
 
 <PageTitle>Chess</PageTitle>
 <h1>Chess</h1>
@@ -36,7 +35,7 @@ else
                     @for (int column = 0; column < 8; column++)
                     {
                         int index = (row * 8) + column;
-                        Chess.SessionCell cell = view.Cells[index];
+                        ChessSessionCell cell = view.Cells[index];
                         bool dark = ((cell.Square.File - 'A') + cell.Square.Rank) % 2 == 1;
                         bool isSelected = cell.Square == selected;
                         bool inCheck = cell.Square == view.CheckedKing;
@@ -70,11 +69,13 @@ else
 }
 
 @code {
+    private ChessSessions Sessions => GameSessions.Chess();
+
     private readonly CancellationTokenSource disposal = new();
     private readonly ElementReference[] squareButtons = new ElementReference[64];
     private ElementReference playAgainButton;
-    private Chess.SessionView? view;
-    private Chess.SessionSquare? selected;
+    private ChessSessionView? view;
+    private ChessSessionSquare? selected;
     private string? rejection;
     private bool focusPending;
 
@@ -88,7 +89,7 @@ else
         focusPending = true;
     }
 
-    private async Task ClickAsync(Chess.SessionCell cell)
+    private async Task ClickAsync(ChessSessionCell cell)
     {
         if (view is null)
         {
@@ -96,7 +97,7 @@ else
         }
 
         rejection = null;
-        Chess.SessionCell? from = selected is null ? null : view.Cells.Single(c => c.Square == selected);
+        ChessSessionCell? from = selected is null ? null : view.Cells.Single(c => c.Square == selected);
         if (from is null)
         {
             if (cell.Piece is null)
@@ -125,8 +126,8 @@ else
 
         selected = null;
         // One local player selects for whichever side is active; the rules reject anything else.
-        Chess.SessionSide side = view.ActiveSide ?? Chess.SessionSide.White;
-        ComponentResponse<Chess.SessionView> response = await Sessions.MovePieceAsync(view.SessionId, side, from.Square, cell.Square, disposal.Token);
+        ChessSessionSide side = view.ActiveSide ?? ChessSessionSide.White;
+        ComponentResponse<ChessSessionView> response = await Sessions.MovePieceAsync(view.SessionId, side, from.Square, cell.Square, disposal.Token);
         Show(response);
         focusPending = response.Success && view?.Outcome is not null;
     }
@@ -142,7 +143,7 @@ else
         focusPending = true;
     }
 
-    private void Show(ComponentResponse<Chess.SessionView> response)
+    private void Show(ComponentResponse<ChessSessionView> response)
     {
         if (response.Value is not null)
         {
@@ -154,16 +155,16 @@ else
             : string.Join(" ", response.ErrorsCollection.Select(error => error.Description).DefaultIfEmpty("The game could not be updated."));
     }
 
-    private static string LabelOf(Chess.SessionCell cell, bool isSelected, bool inCheck) =>
+    private static string LabelOf(ChessSessionCell cell, bool isSelected, bool inCheck) =>
         $"{cell.Name}{(inCheck ? ", king in check" : null)}{(isSelected ? ", selected" : null)}";
 
-    private static string GlyphOf(Chess.SessionPieceKind kind) => kind switch
+    private static string GlyphOf(ChessSessionPieceKind kind) => kind switch
     {
-        Chess.SessionPieceKind.King => "\u265A",
-        Chess.SessionPieceKind.Queen => "\u265B",
-        Chess.SessionPieceKind.Rook => "\u265C",
-        Chess.SessionPieceKind.Bishop => "\u265D",
-        Chess.SessionPieceKind.Knight => "\u265E",
+        ChessSessionPieceKind.King => "\u265A",
+        ChessSessionPieceKind.Queen => "\u265B",
+        ChessSessionPieceKind.Rook => "\u265C",
+        ChessSessionPieceKind.Bishop => "\u265D",
+        ChessSessionPieceKind.Knight => "\u265E",
         _ => "\u265F",
     };
 

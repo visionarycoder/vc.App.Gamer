@@ -12,8 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\src\component\access\vc.Gamer.Access.GameState.Contract\vc.Gamer.Access.GameState.Contract.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\access\vc.Gamer.Access.GameState.Service\vc.Gamer.Access.GameState.Service.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\access\gamestate\vc.Gamer.Access.GameState.Contract\vc.Gamer.Access.GameState.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\access\gamestate\vc.Gamer.Access.GameState.Service\vc.Gamer.Access.GameState.Service.csproj" />
   </ItemGroup>
 
 </Project>

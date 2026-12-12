@@ -12,6 +12,8 @@ tags: [gamer, design, system-design, vbd]
 
 SA System Design for the seven-game Gamer suite, following the pinned Governance method (`method/system-design`: requirements-analysis, volatility-analysis, decomposition, structure, composition, design-validation) and the implementation standards `architecture-and-vbd-boundaries`, `contracts-and-public-surface`, `solution-and-project-organization` and `util-components`. Draft. The CEO waived independent SA approval and acts as Scribe and auditor for this repository ([[status|status]]); no Scribe receipt exists.
 
+**Revision 0.5.0 (CEO-directed refactor, ADR-038) supersedes the per-game decomposition of ADR-023 and the generic-Manager baseline of ADR-033 where they differ.** The Manager capability is one GameSession Manager for every game; the six Engines are grouped into the families Engine.BoardGames and Engine.CardGames; the common engine port IGameEngine is owned by Manager.GameSession.Contract; and every component sits in a capability folder (src/component/<type>/<capability>/<project>). Sections below that name Manager.Session, per-game Managers or the old paths are historical; ADR-038 and [[../plan/gamesession-refactor-plan|the refactor plan]] are authoritative. The Governance a829ee5 conflict for the engine port is an open item to escalate upstream; no approval or evidence record exists and the host remains unqualified.
+
 **Revision 0.2.0 applies the CEO ruling of 2026-12-07:** each component owns its own contracts and its own objects. God-objects and global or shared contracts are banned. Revision 0.1.0 had a suite-local Ifx (`Ifx.Games`, `Ifx.Cards`, `Ifx.Grids`, `Ifx.Responses`) and a common `IGameRules` contract; both are removed (ADR-022 to ADR-029 supersede ADR-001, 003 to 008, 017, 019, 020 as marked in [[decisions|decisions]]).
 
 **Revision 0.4.0 (2026-12-08) rechecks this design against the re-pinned Governance a829ee5 (Ifx c1cc15a, Agentic 8e1c9e9):** IFX scope and component ownership (`architecture-and-vbd-boundaries#ifx-scope`, `contracts-and-public-surface#rules`), the boundary type inventory (`structure#boundary-type-inventory`), design evidence and boundary review (`design-validation`, `decomposition#review-boundary-choices`), conflicting-directive disposition (`requirements-analysis`), and Markdown metadata and Mermaid diagrams (`system-design#diagramming`, `documentation-standards`). It adds the input disposition (2.1), the Governance conflicts (5.0.3), the boundary type inventory (5.7) and Mermaid diagrams (5.8). **No CEO ruling was changed.** Where Governance wording conflicts with a ruling (ADR-033 generic engine interface, ADR-036 provider interface and null default) the ADR is marked `conflicts with Governance` with a conforming fallback, and the design is not approvable until the CEO decides (5.0.3).
@@ -267,19 +269,21 @@ Default .NET suite layout applies with `vc.Gamer.slnx` at the root and solution 
 docs/docs.csproj
 src/client/desktop/vc.Gamer.Client.Maui
 src/client/web/vc.Gamer.Client.Blazor
-src/component/manager/vc.Gamer.Manager.Catalog.{Contract,Service}
-src/component/manager/vc.Gamer.Manager.Session.{Contract,Service}        generic, closed per game by composition
-src/component/engine/vc.Gamer.Engine.<Game>Refereeing.{Contract,Service}  six games
-src/component/access/vc.Gamer.Access.{Catalog,GameState}.{Contract,Service}   (Catalog embeds its JSON document)
+src/component/access/catalog/vc.Gamer.Access.Catalog.{Contract,Service}   (embeds its JSON document)
+src/component/access/gamestate/vc.Gamer.Access.GameState.{Contract,Service}
+src/component/engine/boardgames/vc.Gamer.Engine.BoardGames.{Contract,Service}   Tic-Tac-Toe, Checkers, Chess (ADR-038)
+src/component/engine/cardgames/vc.Gamer.Engine.CardGames.{Contract,Service}     Solitaire, Gin Rummy, Five-Card Stud
+src/component/manager/catalog/vc.Gamer.Manager.Catalog.{Contract,Service}
+src/component/manager/gamesession/vc.Gamer.Manager.GameSession.{Contract,Service}   one Manager for every game (ADR-038)
+src/component/util/randomness/vc.Gamer.Util.Randomness.{Contract,Service}
 src/hosting/vc.Gamer.Hosting.{Composition,AppHost,ServiceDefaults}
 src/ifx/vc.Gamer.Ifx.Engines                                        suite-local Ifx, declarations and null defaults
 src/ifx/vc.Gamer.Ifx.Piles                                          only if ADR-035 is accepted
-src/util/vc.Gamer.Util.Randomness                                   (exception E-2)
 tests/unit/{client,component,ifx,hosting}
 tests/integration
 ```
 
-There is no shared client folder. `src/ifx` is the default layout's suite-local Ifx location; it holds only the two layers' suite-local part (section 5.0). The single layout exception is **E-2** (`src/util`, because the default layout has no Util location), recorded in ADR-020. Each unit test project mirrors one component and references only that component's `.Contract` and `.Service`. The universal `vc.Ifx` is a NuGet package, not a project in the solution.
+There is no shared client folder. `src/ifx` is the default layout's suite-local Ifx location; it holds only the two layers' suite-local part (section 5.0). The single layout exception is **E-2** (Util sits under `src/component/util`, because the default layout has no Util location), recorded in ADR-020. Each unit test project mirrors one component and references only that component's `.Contract` and `.Service`. The universal `vc.Ifx` is a NuGet package, not a project in the solution.
 
 ### 5.6 Language and code constraints
 

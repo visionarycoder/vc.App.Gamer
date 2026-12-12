@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="vc.Ifx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\component\manager\gamesession\vc.Gamer.Manager.GameSession.Contract\vc.Gamer.Manager.GameSession.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\manager\gamesession\vc.Gamer.Manager.GameSession.Service\vc.Gamer.Manager.GameSession.Service.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\access\gamestate\vc.Gamer.Access.GameState.Contract\vc.Gamer.Access.GameState.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\access\gamestate\vc.Gamer.Access.GameState.Service\vc.Gamer.Access.GameState.Service.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\access\catalog\vc.Gamer.Access.Catalog.Contract\vc.Gamer.Access.Catalog.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\access\catalog\vc.Gamer.Access.Catalog.Service\vc.Gamer.Access.Catalog.Service.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\util\randomness\vc.Gamer.Util.Randomness.Contract\vc.Gamer.Util.Randomness.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\util\randomness\vc.Gamer.Util.Randomness.Service\vc.Gamer.Util.Randomness.Service.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\boardgames\vc.Gamer.Engine.BoardGames.Contract\vc.Gamer.Engine.BoardGames.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\boardgames\vc.Gamer.Engine.BoardGames.Service\vc.Gamer.Engine.BoardGames.Service.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\cardgames\vc.Gamer.Engine.CardGames.Contract\vc.Gamer.Engine.CardGames.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\cardgames\vc.Gamer.Engine.CardGames.Service\vc.Gamer.Engine.CardGames.Service.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="vc.Ifx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\component\engine\boardgames\vc.Gamer.Engine.BoardGames.Contract\vc.Gamer.Engine.BoardGames.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\boardgames\vc.Gamer.Engine.BoardGames.Service\vc.Gamer.Engine.BoardGames.Service.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\manager\gamesession\vc.Gamer.Manager.GameSession.Contract\vc.Gamer.Manager.GameSession.Contract.csproj" />
+  </ItemGroup>
+
+</Project>

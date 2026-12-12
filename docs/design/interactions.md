@@ -106,7 +106,7 @@ Common pattern for every game verb:
 
 ## Session lifecycle activity diagrams
 
-Mermaid activity diagrams for the common gameplay loop. Step names match the INT sections above.
+Mermaid activity diagrams for the common play loop. Step names match the INT sections above.
 
 ### Start a session (INT-02)
 
