@@ -12,7 +12,7 @@ public sealed class CatalogAccessTests
 
         Assert.True(response.Success);
         Assert.Equal(6, response.Value!.Count);
-        Assert.Equal(["tic-tac-toe"], response.Value.Where(game => game.Shipped).Select(game => game.Key));
+        Assert.Equal(["tic-tac-toe", "chess"], response.Value.Where(game => game.Shipped).Select(game => game.Key));
     }
 
     [Fact]

@@ -20,8 +20,8 @@ public sealed class TicTacToeJourneyTests : BunitContext
     {
         IRenderedComponent<Home> home = Render<Home>();
 
-        Assert.Equal("/games/tic-tac-toe", home.Find("a").GetAttribute("href"));
-        Assert.Equal(5, home.FindAll("span").Count(span => span.TextContent.Contains("(not yet available)")));
+        Assert.Equal(["/games/tic-tac-toe", "/games/chess"], home.FindAll("a").Select(a => a.GetAttribute("href")));
+        Assert.Equal(4,  home.FindAll("span").Count(span => span.TextContent.Contains("(not yet available)")));
     }
 
     [Fact]

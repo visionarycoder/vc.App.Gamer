@@ -7,3 +7,12 @@ table { border-collapse: separate; border-spacing: 0.5rem; }
 .status { font-size: 1.25rem; font-weight: bold; }
 .rejection { min-height: 1.5rem; font-weight: bold; }
 :focus-visible { outline: 4px solid #0b57d0; outline-offset: 2px; }
+.chess-board { border-spacing: 0; }
+.chess-board th { padding: 0.25rem 0.5rem; }
+.square { width: 4rem; height: 4rem; font-size: 2.5rem; border: 1px solid #333; padding: 0; color: #000; }
+.square.light { background: #f0d9b5; }
+.square.dark { background: #b58863; }
+.square .piece-white { color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 2px #000; }
+.square .piece-black { color: #000; }
+.square.selected { border: 4px dashed #0b57d0; }
+.square.in-check { border: 4px double #b00020; }

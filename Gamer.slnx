@@ -9,10 +9,14 @@
     <Project Path="src/component/access/vc.Gamer.Access.GameState.Service/vc.Gamer.Access.GameState.Service.csproj" />
   </Folder>
   <Folder Name="/src/component/engine/">
+    <Project Path="src/component/engine/vc.Gamer.Engine.ChessRefereeing.Contract/vc.Gamer.Engine.ChessRefereeing.Contract.csproj" />
+    <Project Path="src/component/engine/vc.Gamer.Engine.ChessRefereeing.Service/vc.Gamer.Engine.ChessRefereeing.Service.csproj" />
     <Project Path="src/component/engine/vc.Gamer.Engine.TicTacToeRefereeing.Contract/vc.Gamer.Engine.TicTacToeRefereeing.Contract.csproj" />
     <Project Path="src/component/engine/vc.Gamer.Engine.TicTacToeRefereeing.Service/vc.Gamer.Engine.TicTacToeRefereeing.Service.csproj" />
   </Folder>
   <Folder Name="/src/component/manager/">
+    <Project Path="src/component/manager/vc.Gamer.Manager.ChessSession.Contract/vc.Gamer.Manager.ChessSession.Contract.csproj" />
+    <Project Path="src/component/manager/vc.Gamer.Manager.ChessSession.Service/vc.Gamer.Manager.ChessSession.Service.csproj" />
     <Project Path="src/component/manager/vc.Gamer.Manager.Catalog.Contract/vc.Gamer.Manager.Catalog.Contract.csproj" />
     <Project Path="src/component/manager/vc.Gamer.Manager.Catalog.Service/vc.Gamer.Manager.Catalog.Service.csproj" />
     <Project Path="src/component/manager/vc.Gamer.Manager.TicTacToeSession.Contract/vc.Gamer.Manager.TicTacToeSession.Contract.csproj" />
@@ -28,6 +32,8 @@
     <Project Path="tests/unit/client/vc.Gamer.Client.Blazor.Tests/vc.Gamer.Client.Blazor.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/unit/component/">
+    <Project Path="tests/unit/component/vc.Gamer.Engine.ChessRefereeing.Tests/vc.Gamer.Engine.ChessRefereeing.Tests.csproj" />
+    <Project Path="tests/unit/component/vc.Gamer.Manager.ChessSession.Tests/vc.Gamer.Manager.ChessSession.Tests.csproj" />
     <Project Path="tests/unit/component/vc.Gamer.Access.Catalog.Tests/vc.Gamer.Access.Catalog.Tests.csproj" />
     <Project Path="tests/unit/component/vc.Gamer.Access.GameState.Tests/vc.Gamer.Access.GameState.Tests.csproj" />
     <Project Path="tests/unit/component/vc.Gamer.Engine.TicTacToeRefereeing.Tests/vc.Gamer.Engine.TicTacToeRefereeing.Tests.csproj" />
