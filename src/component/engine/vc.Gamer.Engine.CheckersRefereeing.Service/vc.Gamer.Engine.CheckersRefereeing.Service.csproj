@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\vc.Gamer.Engine.CheckersRefereeing.Contract\vc.Gamer.Engine.CheckersRefereeing.Contract.csproj" />
+  </ItemGroup>
+
+</Project>
