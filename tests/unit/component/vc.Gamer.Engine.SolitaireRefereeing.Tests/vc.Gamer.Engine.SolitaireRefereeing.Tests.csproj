@@ -12,8 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\src\component\engine\vc.Gamer.Engine.SolitaireRefereeing.Contract\vc.Gamer.Engine.SolitaireRefereeing.Contract.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\engine\vc.Gamer.Engine.SolitaireRefereeing.Service\vc.Gamer.Engine.SolitaireRefereeing.Service.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\solitairerefereeing\vc.Gamer.Engine.SolitaireRefereeing.Contract\vc.Gamer.Engine.SolitaireRefereeing.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\solitairerefereeing\vc.Gamer.Engine.SolitaireRefereeing.Service\vc.Gamer.Engine.SolitaireRefereeing.Service.csproj" />
   </ItemGroup>
 
 </Project>

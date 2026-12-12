@@ -12,9 +12,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.Catalog.Contract\vc.Gamer.Manager.Catalog.Contract.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\manager\vc.Gamer.Manager.Catalog.Service\vc.Gamer.Manager.Catalog.Service.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\access\vc.Gamer.Access.Catalog.Contract\vc.Gamer.Access.Catalog.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\manager\catalog\vc.Gamer.Manager.Catalog.Contract\vc.Gamer.Manager.Catalog.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\manager\catalog\vc.Gamer.Manager.Catalog.Service\vc.Gamer.Manager.Catalog.Service.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\access\catalog\vc.Gamer.Access.Catalog.Contract\vc.Gamer.Access.Catalog.Contract.csproj" />
   </ItemGroup>
 
 </Project>

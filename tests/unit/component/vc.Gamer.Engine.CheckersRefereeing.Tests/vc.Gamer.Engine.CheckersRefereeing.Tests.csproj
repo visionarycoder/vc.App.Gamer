@@ -12,8 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\src\component\engine\vc.Gamer.Engine.CheckersRefereeing.Contract\vc.Gamer.Engine.CheckersRefereeing.Contract.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\engine\vc.Gamer.Engine.CheckersRefereeing.Service\vc.Gamer.Engine.CheckersRefereeing.Service.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\checkersrefereeing\vc.Gamer.Engine.CheckersRefereeing.Contract\vc.Gamer.Engine.CheckersRefereeing.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\checkersrefereeing\vc.Gamer.Engine.CheckersRefereeing.Service\vc.Gamer.Engine.CheckersRefereeing.Service.csproj" />
   </ItemGroup>
 
 </Project>

@@ -2,22 +2,22 @@
 
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <ProjectReference Include="..\..\component\access\vc.Gamer.Access.Catalog.Service\vc.Gamer.Access.Catalog.Service.csproj" />
-    <ProjectReference Include="..\..\component\access\vc.Gamer.Access.GameState.Service\vc.Gamer.Access.GameState.Service.csproj" />
-    <ProjectReference Include="..\..\component\engine\vc.Gamer.Engine.GinRummyRefereeing.Service\vc.Gamer.Engine.GinRummyRefereeing.Service.csproj" />
-    <ProjectReference Include="..\..\component\manager\vc.Gamer.Manager.GinRummySession.Service\vc.Gamer.Manager.GinRummySession.Service.csproj" />
-    <ProjectReference Include="..\..\component\engine\vc.Gamer.Engine.ChessRefereeing.Service\vc.Gamer.Engine.ChessRefereeing.Service.csproj" />
-    <ProjectReference Include="..\..\component\engine\vc.Gamer.Engine.TicTacToeRefereeing.Service\vc.Gamer.Engine.TicTacToeRefereeing.Service.csproj" />
-    <ProjectReference Include="..\..\component\engine\vc.Gamer.Engine.FiveCardStudRefereeing.Service\vc.Gamer.Engine.FiveCardStudRefereeing.Service.csproj" />
-    <ProjectReference Include="..\..\component\manager\vc.Gamer.Manager.FiveCardStudSession.Service\vc.Gamer.Manager.FiveCardStudSession.Service.csproj" />
-    <ProjectReference Include="..\..\component\engine\vc.Gamer.Engine.SolitaireRefereeing.Service\vc.Gamer.Engine.SolitaireRefereeing.Service.csproj" />
-    <ProjectReference Include="..\..\component\manager\vc.Gamer.Manager.SolitaireSession.Service\vc.Gamer.Manager.SolitaireSession.Service.csproj" />
-    <ProjectReference Include="..\..\component\util\vc.Gamer.Util.Randomness.Service\vc.Gamer.Util.Randomness.Service.csproj" />
-    <ProjectReference Include="..\..\component\engine\vc.Gamer.Engine.CheckersRefereeing.Service\vc.Gamer.Engine.CheckersRefereeing.Service.csproj" />
-    <ProjectReference Include="..\..\component\manager\vc.Gamer.Manager.CheckersSession.Service\vc.Gamer.Manager.CheckersSession.Service.csproj" />
-    <ProjectReference Include="..\..\component\manager\vc.Gamer.Manager.Catalog.Service\vc.Gamer.Manager.Catalog.Service.csproj" />
-    <ProjectReference Include="..\..\component\manager\vc.Gamer.Manager.ChessSession.Service\vc.Gamer.Manager.ChessSession.Service.csproj" />
-    <ProjectReference Include="..\..\component\manager\vc.Gamer.Manager.TicTacToeSession.Service\vc.Gamer.Manager.TicTacToeSession.Service.csproj" />
+    <ProjectReference Include="..\..\component\access\catalog\vc.Gamer.Access.Catalog.Service\vc.Gamer.Access.Catalog.Service.csproj" />
+    <ProjectReference Include="..\..\component\access\gamestate\vc.Gamer.Access.GameState.Service\vc.Gamer.Access.GameState.Service.csproj" />
+    <ProjectReference Include="..\..\component\engine\ginrummyrefereeing\vc.Gamer.Engine.GinRummyRefereeing.Service\vc.Gamer.Engine.GinRummyRefereeing.Service.csproj" />
+    <ProjectReference Include="..\..\component\manager\ginrummysession\vc.Gamer.Manager.GinRummySession.Service\vc.Gamer.Manager.GinRummySession.Service.csproj" />
+    <ProjectReference Include="..\..\component\engine\chessrefereeing\vc.Gamer.Engine.ChessRefereeing.Service\vc.Gamer.Engine.ChessRefereeing.Service.csproj" />
+    <ProjectReference Include="..\..\component\engine\tictactoerefereeing\vc.Gamer.Engine.TicTacToeRefereeing.Service\vc.Gamer.Engine.TicTacToeRefereeing.Service.csproj" />
+    <ProjectReference Include="..\..\component\engine\fivecardstudrefereeing\vc.Gamer.Engine.FiveCardStudRefereeing.Service\vc.Gamer.Engine.FiveCardStudRefereeing.Service.csproj" />
+    <ProjectReference Include="..\..\component\manager\fivecardstudsession\vc.Gamer.Manager.FiveCardStudSession.Service\vc.Gamer.Manager.FiveCardStudSession.Service.csproj" />
+    <ProjectReference Include="..\..\component\engine\solitairerefereeing\vc.Gamer.Engine.SolitaireRefereeing.Service\vc.Gamer.Engine.SolitaireRefereeing.Service.csproj" />
+    <ProjectReference Include="..\..\component\manager\solitairesession\vc.Gamer.Manager.SolitaireSession.Service\vc.Gamer.Manager.SolitaireSession.Service.csproj" />
+    <ProjectReference Include="..\..\component\util\randomness\vc.Gamer.Util.Randomness.Service\vc.Gamer.Util.Randomness.Service.csproj" />
+    <ProjectReference Include="..\..\component\engine\checkersrefereeing\vc.Gamer.Engine.CheckersRefereeing.Service\vc.Gamer.Engine.CheckersRefereeing.Service.csproj" />
+    <ProjectReference Include="..\..\component\manager\checkerssession\vc.Gamer.Manager.CheckersSession.Service\vc.Gamer.Manager.CheckersSession.Service.csproj" />
+    <ProjectReference Include="..\..\component\manager\catalog\vc.Gamer.Manager.Catalog.Service\vc.Gamer.Manager.Catalog.Service.csproj" />
+    <ProjectReference Include="..\..\component\manager\chesssession\vc.Gamer.Manager.ChessSession.Service\vc.Gamer.Manager.ChessSession.Service.csproj" />
+    <ProjectReference Include="..\..\component\manager\tictactoesession\vc.Gamer.Manager.TicTacToeSession.Service\vc.Gamer.Manager.TicTacToeSession.Service.csproj" />
   </ItemGroup>
 
 </Project>

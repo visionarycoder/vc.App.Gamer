@@ -12,8 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\src\component\engine\vc.Gamer.Engine.GinRummyRefereeing.Contract\vc.Gamer.Engine.GinRummyRefereeing.Contract.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\engine\vc.Gamer.Engine.GinRummyRefereeing.Service\vc.Gamer.Engine.GinRummyRefereeing.Service.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\ginrummyrefereeing\vc.Gamer.Engine.GinRummyRefereeing.Contract\vc.Gamer.Engine.GinRummyRefereeing.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\ginrummyrefereeing\vc.Gamer.Engine.GinRummyRefereeing.Service\vc.Gamer.Engine.GinRummyRefereeing.Service.csproj" />
   </ItemGroup>
 
 </Project>

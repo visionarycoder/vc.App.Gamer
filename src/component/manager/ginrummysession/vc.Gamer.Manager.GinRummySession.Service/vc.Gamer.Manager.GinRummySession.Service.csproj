@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\vc.Gamer.Manager.GinRummySession.Contract\vc.Gamer.Manager.GinRummySession.Contract.csproj" />
+    <ProjectReference Include="..\..\..\engine\ginrummyrefereeing\vc.Gamer.Engine.GinRummyRefereeing.Contract\vc.Gamer.Engine.GinRummyRefereeing.Contract.csproj" />
+    <ProjectReference Include="..\..\..\access\gamestate\vc.Gamer.Access.GameState.Contract\vc.Gamer.Access.GameState.Contract.csproj" />
+    <ProjectReference Include="..\..\..\util\randomness\vc.Gamer.Util.Randomness.Contract\vc.Gamer.Util.Randomness.Contract.csproj" />
+  </ItemGroup>
+
+</Project>

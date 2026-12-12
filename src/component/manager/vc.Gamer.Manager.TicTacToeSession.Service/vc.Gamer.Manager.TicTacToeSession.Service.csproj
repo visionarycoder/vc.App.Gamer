@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-
-  <ItemGroup>
-    <ProjectReference Include="..\vc.Gamer.Manager.TicTacToeSession.Contract\vc.Gamer.Manager.TicTacToeSession.Contract.csproj" />
-    <ProjectReference Include="..\..\engine\vc.Gamer.Engine.TicTacToeRefereeing.Contract\vc.Gamer.Engine.TicTacToeRefereeing.Contract.csproj" />
-    <ProjectReference Include="..\..\access\vc.Gamer.Access.GameState.Contract\vc.Gamer.Access.GameState.Contract.csproj" />
-  </ItemGroup>
-
-</Project>

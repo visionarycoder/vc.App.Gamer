@@ -12,8 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\src\component\engine\vc.Gamer.Engine.FiveCardStudRefereeing.Contract\vc.Gamer.Engine.FiveCardStudRefereeing.Contract.csproj" />
-    <ProjectReference Include="..\..\..\..\src\component\engine\vc.Gamer.Engine.FiveCardStudRefereeing.Service\vc.Gamer.Engine.FiveCardStudRefereeing.Service.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\fivecardstudrefereeing\vc.Gamer.Engine.FiveCardStudRefereeing.Contract\vc.Gamer.Engine.FiveCardStudRefereeing.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\fivecardstudrefereeing\vc.Gamer.Engine.FiveCardStudRefereeing.Service\vc.Gamer.Engine.FiveCardStudRefereeing.Service.csproj" />
   </ItemGroup>
 
 </Project>
