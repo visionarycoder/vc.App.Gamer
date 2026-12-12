@@ -5,12 +5,20 @@ using vc.Gamer.Access.GameState.Contract;
 using vc.Gamer.Access.GameState.Service;
 using vc.Gamer.Engine.SolitaireRefereeing.Contract;
 using vc.Gamer.Engine.SolitaireRefereeing.Service;
+using vc.Gamer.Engine.ChessRefereeing.Contract;
+using vc.Gamer.Engine.ChessRefereeing.Service;
+using vc.Gamer.Engine.CheckersRefereeing.Contract;
+using vc.Gamer.Engine.CheckersRefereeing.Service;
 using vc.Gamer.Engine.TicTacToeRefereeing.Contract;
 using vc.Gamer.Engine.TicTacToeRefereeing.Service;
 using vc.Gamer.Manager.Catalog.Contract;
 using vc.Gamer.Manager.Catalog.Service;
 using vc.Gamer.Manager.SolitaireSession.Contract;
 using vc.Gamer.Manager.SolitaireSession.Service;
+using vc.Gamer.Manager.ChessSession.Contract;
+using vc.Gamer.Manager.ChessSession.Service;
+using vc.Gamer.Manager.CheckersSession.Contract;
+using vc.Gamer.Manager.CheckersSession.Service;
 using vc.Gamer.Manager.TicTacToeSession.Contract;
 using vc.Gamer.Manager.TicTacToeSession.Service;
 using vc.Gamer.Util.Randomness.Contract;
@@ -37,6 +45,10 @@ public static class GamerModule
         services.AddScoped<IGameStateAccess, GameStateAccess>();
         services.AddScoped<ITicTacToeSessionManager, TicTacToeSessionManager>();
         services.AddScoped<ISolitaireSessionManager, SolitaireSessionManager>();
+        services.AddSingleton<ICheckersRefereeingEngine, CheckersRefereeingEngine>();
+        services.AddSingleton<IChessRefereeingEngine, ChessRefereeingEngine>();
+        services.AddScoped<IChessSessionManager, ChessSessionManager>();
+        services.AddScoped<ICheckersSessionManager, CheckersSessionManager>();
         return services;
     }
 }
