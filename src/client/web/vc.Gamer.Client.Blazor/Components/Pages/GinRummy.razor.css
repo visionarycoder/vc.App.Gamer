@@ -1,0 +1,12 @@
+.gin .table { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.gin .pile { min-width: 9rem; min-height: 5rem; border: 2px solid #333; background: #fff; color: #000; }
+.gin .pile.red { color: #a00000; }
+.gin .pile:disabled { border-style: dashed; color: #444; }
+.gin .cards { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+.gin .card { min-width: 3.5rem; min-height: 5rem; font-size: 1.25rem; border: 2px solid #333; background: #fff; color: #000; }
+.gin .card.red { color: #a00000; }
+.gin .card.melded { border-style: double; border-width: 5px; }
+.gin .card.selected { outline: 4px solid #0b57d0; outline-offset: 2px; border-width: 5px; }
+.gin .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.gin .handover { border: 3px dashed #333; padding: 1rem; max-width: 40rem; }
+.gin .result-hand { margin: 0.5rem 0; }

@@ -4,6 +4,8 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="..\..\component\access\vc.Gamer.Access.Catalog.Service\vc.Gamer.Access.Catalog.Service.csproj" />
     <ProjectReference Include="..\..\component\access\vc.Gamer.Access.GameState.Service\vc.Gamer.Access.GameState.Service.csproj" />
+    <ProjectReference Include="..\..\component\engine\vc.Gamer.Engine.GinRummyRefereeing.Service\vc.Gamer.Engine.GinRummyRefereeing.Service.csproj" />
+    <ProjectReference Include="..\..\component\manager\vc.Gamer.Manager.GinRummySession.Service\vc.Gamer.Manager.GinRummySession.Service.csproj" />
     <ProjectReference Include="..\..\component\engine\vc.Gamer.Engine.ChessRefereeing.Service\vc.Gamer.Engine.ChessRefereeing.Service.csproj" />
     <ProjectReference Include="..\..\component\engine\vc.Gamer.Engine.TicTacToeRefereeing.Service\vc.Gamer.Engine.TicTacToeRefereeing.Service.csproj" />
     <ProjectReference Include="..\..\component\engine\vc.Gamer.Engine.SolitaireRefereeing.Service\vc.Gamer.Engine.SolitaireRefereeing.Service.csproj" />

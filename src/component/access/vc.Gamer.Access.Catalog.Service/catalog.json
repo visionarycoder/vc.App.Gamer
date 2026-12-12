@@ -3,7 +3,7 @@
     { "key": "tic-tac-toe", "name": "Tic-Tac-Toe", "category": "Board", "sequence": 1, "shipped": true },
     { "key": "checkers", "name": "Checkers", "category": "Board", "sequence": 2, "shipped": true },
     { "key": "solitaire", "name": "Solitaire", "category": "Card", "sequence": 3, "shipped": true },
-    { "key": "gin-rummy", "name": "Gin Rummy", "category": "Card", "sequence": 4, "shipped": false },
+    { "key": "gin-rummy", "name": "Gin Rummy", "category": "Card", "sequence": 4, "shipped": true },
     { "key": "five-card-stud", "name": "Five-Card Stud", "category": "Card", "sequence": 5, "shipped": false },
     { "key": "chess", "name": "Chess", "category": "Strategy", "sequence": 6, "shipped": true }
   ]

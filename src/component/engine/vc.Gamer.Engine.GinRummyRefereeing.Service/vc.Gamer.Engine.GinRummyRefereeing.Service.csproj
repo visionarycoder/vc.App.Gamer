@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\vc.Gamer.Engine.GinRummyRefereeing.Contract\vc.Gamer.Engine.GinRummyRefereeing.Contract.csproj" />
+  </ItemGroup>
+
+</Project>
