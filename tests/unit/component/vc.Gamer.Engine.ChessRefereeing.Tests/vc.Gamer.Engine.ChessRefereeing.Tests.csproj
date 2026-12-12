@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="vc.Ifx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\component\engine\vc.Gamer.Engine.ChessRefereeing.Contract\vc.Gamer.Engine.ChessRefereeing.Contract.csproj" />
+    <ProjectReference Include="..\..\..\..\src\component\engine\vc.Gamer.Engine.ChessRefereeing.Service\vc.Gamer.Engine.ChessRefereeing.Service.csproj" />
+  </ItemGroup>
+
+</Project>

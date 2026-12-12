@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\vc.Gamer.Engine.ChessRefereeing.Contract\vc.Gamer.Engine.ChessRefereeing.Contract.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="vc.Gamer.Engine.ChessRefereeing.Tests" />
+  </ItemGroup>
+
+</Project>
