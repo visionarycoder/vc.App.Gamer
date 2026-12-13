@@ -3,7 +3,7 @@ title: Gamer system design
 address: suite/design/system-design
 owner: agent/sa
 status: draft
-version: 0.6.0
+version: 0.6.1
 last_updated: 2026-12-13
 tags: [gamer, design, system-design, vbd]
 ---
@@ -24,7 +24,7 @@ SA System Design for the seven-game Gamer suite, following the pinned Governance
 
 Companion documents: [[interactions|interactions]] (composition), [[decisions|decisions]] (ADR-nnn), [[validation|validation]] (design validation and requirement traceability), [[verification-design|verification design]] (TA).
 
-**Approval:** CEO approval of this revision is pending. CEO: ______ Date: ______
+**Approval:** CEO approved revision 0.6.0 on 2026-12-13 ("Approved except writing anything to vc.Ifx"), with one constraint: the universal `vc.Ifx` package is read-only and nothing is ever written to it. Changes to a suite-local Ifx are allowed, although ADR-040 does not create one. No Scribe receipt exists (waiver in [[../plan/status|status]]); the other three approvals are still pending.
 
 ## 1. Inputs and ontology status
 
@@ -496,6 +496,6 @@ Backgammon is a later construction phase (CEO 2026-12-13). Design intent, to be 
 
 ### 10.4 Open items
 
-- CEO approval of this revision; the ontology, verification design and plan also need updating for ADR-040, UI-FR-006 and Backgammon before the four approvals are requested.
+- CEO approved this revision on 2026-12-13 with the vc.Ifx read-only constraint above. Still open: the ontology, verification design and plan also need updating for ADR-040, UI-FR-006 and Backgammon before the four approvals are requested.
 - The Ifx artifact record (version, source revision, digest) for `vc.Ifx` 0.5.1 and the local package feed `ifx-local` is an EA action.
 - Q-03 timing targets cover animation and drag responsiveness only once the UI increments define them (TA).

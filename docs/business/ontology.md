@@ -3,16 +3,16 @@ title: Gamer ontology
 address: suite/business/ontology
 owner: agent/po
 status: draft
-version: 0.5.0
-last_updated: 2026-12-07
+version: 0.7.0
+last_updated: 2026-12-13
 tags: [gamer, ontology, business]
 ---
 
 # Gamer ontology
 
-Draft PO extraction of nouns, verbs and rules from the seven requirement documents indexed in [intake.json](intake.json). Nothing here is approved until the CEO approves it (see Approval): the PO records approval per entry and the CEO confirms product direction. Entry addresses follow `ontology/<domain>/<term>`. Domains: `shell`, `game` (business vocabulary common to all games), `cards` (business vocabulary common to the card games), `tic-tac-toe`, `checkers`, `chess`, `solitaire`, `gin-rummy`, `five-card-stud`. A source `@1` is the draft revision whose digest is recorded in intake.json. Every entry is revision 1; entries changed by the 0.3.0 resolutions remain revision 1 until approval, when the approved digest is recorded. Each requirement ID cited is in the named document. This revision supersedes 0.1.0, whose shell and shared terms are retained and re-addressed below.
+Draft PO extraction of nouns, verbs and rules from the seven requirement documents indexed in [intake.json](intake.json). Nothing here is approved until the CEO approves it (see Approval): the PO records approval per entry and the CEO confirms product direction. Entry addresses follow `ontology/<domain>/<term>`. Domains: `backgammon` (new, 2026-12-13), `shell`, `game` (business vocabulary common to all games), `cards` (business vocabulary common to the card games), `tic-tac-toe`, `checkers`, `chess`, `solitaire`, `gin-rummy`, `five-card-stud`. A source `@1` is the draft revision whose digest is recorded in intake.json. Every entry is revision 1; entries changed by the 0.3.0 resolutions remain revision 1 until approval, when the approved digest is recorded. Each requirement ID cited is in the named document. This revision supersedes 0.1.0, whose shell and shared terms are retained and re-addressed below.
 
-Revision 0.6.0 (2026-12-08) follows the Governance a829ee5 rule that the ontology records business meaning only: the entry `ontology/shell/component-ownership` no longer states Ifx layering or placement (moved to the system design), and `game/rules-engine` loses its interface wording. No CEO ruling changed. Revision 0.5.0 (2026-12-07) applies the CEO rulings on Ifx: global interfaces are allowed but business objects are not; there are two Ifx layers (universal `vc.Ifx` consumed, plus a restricted suite-local Ifx with null provider defaults only); every data store is a Resource Access component; the term `ontology/shell/component-ownership` is redefined and `ontology/game/rules-engine` is reworded (one generic session component). Revision 0.4.0 (2026-12-07) applies the CEO ruling on component ownership: shared business vocabulary is not shared code. Each component owns its own contracts and objects, so the shell entry `ontology/shell/suite-local-ifx` is removed and replaced by `ontology/shell/component-ownership`, and the entries `shell/game`, `shell/result`, `shell/client`, `game/rules-engine` and the OQ-04, OQ-06 and OQ-15 resolutions are reworded accordingly. Revision 0.3.1 (2026-12-07) replaces the Solitaire unlimited recycling (OQ-16) with the CEO's three-pass limit. Revision 0.3.0 (2026-12-07) records the CEO's decisions and PO proposals for every open question. The CEO acts as Scribe for this repository (waiver in [[status|status]]).
+Revision 0.7.0 (2026-12-13) adds the `backgammon` domain (Backgammon requirements), and the shell terms for presentation and for rules and how-to-play help (UI requirements UI-IN-001 to 005, UI-FR-006). Business meaning only: no component, package or art-format wording. No CEO ruling changed; the new entries are PO proposed from the CEO inputs of 2026-12-13. Revision 0.6.0 (2026-12-08) follows the Governance a829ee5 rule that the ontology records business meaning only: the entry `ontology/shell/component-ownership` no longer states Ifx layering or placement (moved to the system design), and `game/rules-engine` loses its interface wording. No CEO ruling changed. Revision 0.5.0 (2026-12-07) applies the CEO rulings on Ifx: global interfaces are allowed but business objects are not; there are two Ifx layers (universal `vc.Ifx` consumed, plus a restricted suite-local Ifx with null provider defaults only); every data store is a Resource Access component; the term `ontology/shell/component-ownership` is redefined and `ontology/game/rules-engine` is reworded (one generic session component). Revision 0.4.0 (2026-12-07) applies the CEO ruling on component ownership: shared business vocabulary is not shared code. Each component owns its own contracts and objects, so the shell entry `ontology/shell/suite-local-ifx` is removed and replaced by `ontology/shell/component-ownership`, and the entries `shell/game`, `shell/result`, `shell/client`, `game/rules-engine` and the OQ-04, OQ-06 and OQ-15 resolutions are reworded accordingly. Revision 0.3.1 (2026-12-07) replaces the Solitaire unlimited recycling (OQ-16) with the CEO's three-pass limit. Revision 0.3.0 (2026-12-07) records the CEO's decisions and PO proposals for every open question. The CEO acts as Scribe for this repository (waiver in [[status|status]]).
 
 **Approval:** CEO approval of this ontology (draft to approved) is a separate step and is pending. CEO: ______ Date: ______
 
@@ -92,7 +92,7 @@ Source: gamer/business/shell/requirements@1 SHELL-FR-001
 ## ontology/shell/category
 Revision: 1
 Kind: noun
-Definition: Classification of a game as board, card or strategy. The game contract carries it; a game belongs to exactly one category. Catalog placement is Board: Tic-Tac-Toe, Checkers; Card: Solitaire, Gin Rummy, Five-Card Stud; Strategy: Chess. See OQ-03.
+Definition: Classification of a game as board, card or strategy. The game contract carries it; a game belongs to exactly one category. Catalog placement is Board: Tic-Tac-Toe, Checkers, Backgammon (PO proposed, 2026-12-13); Card: Solitaire, Gin Rummy, Five-Card Stud; Strategy: Chess. See OQ-03.
 Source: gamer/business/shell/requirements@1 GAM-SH-001, Game catalog
 ## ontology/shell/game
 Revision: 1
@@ -399,3 +399,73 @@ Revision: 1
 Kind: verb
 Definition: Compare the two hands. The stronger hand wins; equal ranks compare kickers by the standard ranking. Identical best hands tie: the result is a draw with no pot to split (OQ-19, CEO decided). A new deal is then available.
 Source: gamer/business/five-card-stud/requirements@1 FCS-BR-003, FCS-BR-005, FCS-AC-03, FCS-AC-04
+## ontology/shell/theme
+Revision: 1
+Kind: noun
+Definition: A named visual style of the whole application. The two offered are Heritage and Midnight. A theme changes how the application looks and never any rule, view content, result or accessible name. The player's choice is kept across restarts as a preference, not as game state.
+Source: gamer/business/ui-look-and-feel/requirements@1 UI-IN-002, UI-FR-002, UI-AC-02
+## ontology/shell/deck-style
+Revision: 1
+Kind: noun
+Definition: The artwork used to draw playing cards and their backs. The two offered are Heritage and Midnight. Choosing a deck style never changes a card's rank, suit or accessible name. Distinct from the cards' own business deck (`ontology/cards/deck`).
+Source: gamer/business/ui-look-and-feel/requirements@1 UI-FR-001, UI-AC-01
+## ontology/shell/game-help
+Revision: 1
+Kind: noun
+Definition: The explanation every game offers its players: a goal, how the game works (its business rules in plain language), how it is played (the actions a player takes with the screen, keyboard or touch) and tips. The rules part says what the game's rules engine enforces and never differs between clients. A game's help is available from its catalog entry and from inside the game.
+Source: gamer/business/ui-look-and-feel/requirements@1 UI-IN-005, UI-FR-006, UI-AC-10
+## ontology/shell/coach-marks
+Revision: 1
+Kind: noun
+Definition: Short step-by-step tips shown over a live game board that explain how to play. A player can skip them and replay them from the game's help.
+Source: gamer/business/ui-look-and-feel/requirements@1 UI-FR-006, UI-AC-11
+## ontology/shell/first-play-prompt
+Revision: 1
+Kind: rule
+Definition: The first time a player opens a game, the player is offered its help page or its coach marks once. It does not return unless the player replays it.
+Source: gamer/business/ui-look-and-feel/requirements@1 UI-FR-006, UI-AC-11
+## ontology/backgammon/board
+Revision: 1
+Kind: noun
+Definition: Twenty-four points in two rows, a bar between the halves and a tray for each side where borne-off checkers are kept. Each side has 15 checkers and moves them toward its home board, the last six points on its side.
+Source: gamer/business/backgammon/requirements@1 BG-BR-001
+## ontology/backgammon/dice-roll
+Revision: 1
+Kind: verb
+Definition: The side to move rolls two dice. Each die is a separate move of one checker by that many pips. Doubles are played four times. The starting side is decided by one die each, repeated on a tie. Rolls are chance outcomes, repeatable in tests.
+Source: gamer/business/backgammon/requirements@1 BG-BR-002, BG-BR-008
+## ontology/backgammon/blot
+Revision: 1
+Kind: noun
+Definition: A point holding exactly one checker. A checker may land on an empty point, a point of its own colour or an opposing blot, but not on a point holding two or more opposing checkers (a blocked point).
+Source: gamer/business/backgammon/requirements@1 BG-BR-003
+## ontology/backgammon/hit
+Revision: 1
+Kind: verb
+Definition: Landing on an opposing blot. The hit checker goes to the bar.
+Source: gamer/business/backgammon/requirements@1 BG-BR-003, BG-AC-04
+## ontology/backgammon/bar-entry
+Revision: 1
+Kind: rule
+Definition: A side with a checker on the bar must enter it onto the opponent's home board by the die value before any other move. If it cannot enter, the turn passes.
+Source: gamer/business/backgammon/requirements@1 BG-BR-004
+## ontology/backgammon/forced-play
+Revision: 1
+Kind: rule
+Definition: A side must use as many dice as it legally can. If only one die can be played, it must play the larger one when either can be played. With no legal move the turn passes and the reason is stated.
+Source: gamer/business/backgammon/requirements@1 BG-BR-005, BG-AC-06
+## ontology/backgammon/bear-off
+Revision: 1
+Kind: verb
+Definition: Removing a checker from the board to the tray. Allowed only when all of the side's checkers are in its home board. An exact die removes a checker from that point; a higher die removes one from the highest occupied point only when no point is higher.
+Source: gamer/business/backgammon/requirements@1 BG-BR-006, BG-AC-07
+## ontology/backgammon/doubling-cube
+Revision: 1
+Kind: noun
+Definition: A cube that starts centred at 1. The side to move may offer a double before rolling (either side while centred). The opponent takes, and then owns the cube at the doubled value (2 to 64), or drops and loses the game at the current value. Only the owner may redouble; no double after 64.
+Source: gamer/business/backgammon/requirements@1 BG-BR-010, BG-AC-10, BG-AC-11
+## ontology/backgammon/game-score
+Revision: 1
+Kind: rule
+Definition: The first side to bear off all 15 checkers wins. The game is worth the cube value times 1 for a single win, 2 for a gammon (loser has borne off none) and 3 for a backgammon (loser has borne off none and has a checker on the bar or in the winner's home board). A single game, not a match.
+Source: gamer/business/backgammon/requirements@1 BG-BR-007

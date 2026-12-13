@@ -3,8 +3,8 @@ title: Gamer verification design
 address: suite/design/verification-design
 owner: agent/ta
 status: draft
-version: 0.3.0
-last_updated: 2026-12-07
+version: 0.4.0
+last_updated: 2026-12-13
 tags: [gamer, design, verification, ta]
 ---
 
@@ -295,4 +295,37 @@ A changed expected outcome requires a traceable baseline and a revised verificat
 - **Ownership.** The TA owns this design, the fixtures and the acceptance of evidence. Test Developers (independent of the Production Developer of each component) write tests under a TA-approved plan. The Production Developer runs tests only.
 - **Definition of done for a component** (standard `definition-of-done`): affected unit and contract tests pass, TA coverage criteria met, independent Test Developer verification recorded, parity and integration scenarios for the increment pass, no blocking message.
 - **Evidence.** Results are pinned to revisions of the requirement, ontology entry, design and build. Evidence for a different revision is stale.
-- **Approval.** The CEO acts as approver under the waiver; the SA conformance step against System Design 0.2.0 and the TA plan approval are waived by the CEO. Approval pending: CEO: ______ Date: ______
+- **Approval.** The CEO acts as approver under the waiver; the SA conformance step against System Design 0.6.1 and the TA plan approval are waived by the CEO. Approval pending: CEO: ______ Date: ______
+
+## 12. Revision 0.4.0 additions (2026-12-13): engine-family contracts, UI cycle, Backgammon
+
+Draft. Verifies [[system-design|system design]] 0.6.1 section 10, the [[../business/requirements/ui-look-and-feel|UI requirements]] and the [[../business/requirements/backgammon|Backgammon requirements]]. Written by the TA role under the same waiver; no test code exists for these items.
+
+### 12.1 Engine-family contract change (ADR-040)
+
+| ID | Test design | Evidence |
+| --- | --- | --- |
+| VT-F-01 | Reference-graph test: no `Engine.*` project references any `Manager.*` project; Engines reference only their own family contract and `vc.Ifx` | Test fails on any upward reference |
+| VT-F-02 | Contract test per family: each Engine family contract compiles in isolation and every Engine in the family implements it | Build and test result |
+| VT-F-03 | Adapter test: `GameSession.Service` returns the Engine's view and outcome unchanged for every game (SHELL-FR-003), through both family contracts | Existing session fixtures pass with identical output before and after the move (golden comparison) |
+| VT-F-04 | Clients reference only `Manager.GameSession.Contract` and `Manager.Catalog.Contract` | Reference-graph test (extends VT-S-01) |
+| VT-F-05 | No project writes to or modifies the universal `vc.Ifx` package or its source; the package is consumed from the pinned feed only | Package-lock and source-tree check (CEO constraint, 2026-12-13) |
+
+### 12.2 UI cycle (UI-AC-01 to UI-AC-12)
+
+| Acceptance | Test design | Level |
+| --- | --- | --- |
+| UI-AC-01, UI-AC-02, UI-AC-09 | Deck, theme and art selection: every card, board and piece resolves an asset in each theme; manifest and file set agree (52 faces and a back per deck; boards and pieces per game); rank, suit and accessible names are unchanged by a deck or theme change; light, dark and high-contrast render without clipping (screenshot checks on both clients) | Component and visual |
+| UI-AC-03 | Every catalog tile and command has an icon and an accessible name equal to the label | Component |
+| UI-AC-04, UI-AC-05 | Solitaire select, drag and select-target moves give the same result; legal targets equal the engine view; an illegal drop shows the engine reason; reduced motion skips animation with an identical final state | Component and scripted UI |
+| UI-AC-06 | Gin Rummy hand and Five-Card Stud deal use the selected deck and selection pattern; outcomes match the engine | Scripted UI |
+| UI-AC-07, UI-AC-08 | Keyboard-only and screen-reader scripts for every game; MAUI and Blazor parity harness extended to deck, theme, help text and coach-mark state | Parity harness |
+| UI-AC-10 | Help opens from the tile and from inside each game; the rules text equals the Catalog text and states the rules in the game's requirements (reviewer checklist per game) | Component and review |
+| UI-AC-11 | First-play prompt appears once, coach marks skip and replay, preference persists, state is not game state | Component |
+| UI-AC-12 | Help and coach marks reachable by keyboard and announced in reading order; no animation under reduced motion; identical rules text on both clients | Accessibility and parity |
+
+Asset provenance: a check that each vendored art set has a provenance record naming it AI-generated (ChatGPT, 2026-12-13).
+
+### 12.3 Backgammon (later phase; BG-AC-01 to BG-AC-11)
+
+Designed when the phase starts, with these fixed commitments: engine tests with fixed dice through the randomness capability for BG-AC-02 to 08; Engine property tests for forced-play, bar entry, bear-off and gammon and backgammon detection; doubling-cube transition tests for BG-AC-10 and 11; parity scenario BG-AC-09 and help and art checks as in 12.2. Test IDs are assigned then.
