@@ -43,6 +43,9 @@
     <Project Path="tests/unit/client/vc.Gamer.Client.Blazor.Tests/vc.Gamer.Client.Blazor.Tests.csproj" />
     <Project Path="tests/unit/client/vc.Gamer.Client.Maui.Tests/vc.Gamer.Client.Maui.Tests.csproj" />
   </Folder>
+  <Folder Name="/tests/ui/">
+    <Project Path="tests/ui/vc.Gamer.Client.Blazor.UiTests/vc.Gamer.Client.Blazor.UiTests.csproj" />
+  </Folder>
   <Folder Name="/tests/unit/ifx/">
     <Project Path="tests/unit/ifx/vc.Gamer.Ifx.Tests/vc.Gamer.Ifx.Tests.csproj" />
   </Folder>

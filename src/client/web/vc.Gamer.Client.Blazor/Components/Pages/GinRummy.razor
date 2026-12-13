@@ -52,9 +52,9 @@ else
                 @if (view.Stage == GinSessionStage.Discard)
                 {
                     <div class="actions">
-                        <button type="button" class="action" disabled="@(selected is null)" @onclick="DiscardAsync">Discard @(selected?.Label)</button>
-                        <button type="button" class="action" disabled="@(selected is null)" @onclick="KnockAsync">Knock, discarding @(selected?.Label)</button>
-                        <button type="button" class="action" disabled="@(selected is null)" @onclick="GinAsync">Go gin, discarding @(selected?.Label)</button>
+                        <button type="button" class="action" disabled="@(!CanDiscard)" @onclick="DiscardAsync">Discard @(selected?.Label)</button>
+                        <button type="button" class="action" disabled="@(!CanKnock)" @onclick="KnockAsync">Knock, discarding @(selected?.Label)</button>
+                        <button type="button" class="action" disabled="@(!CanGin)" @onclick="GinAsync">Go gin, discarding @(selected?.Label)</button>
                     </div>
                 }
             </section>
@@ -82,6 +82,26 @@ else
     private string? selectionText;
     private string? rejection;
     private bool focusPending;
+    private IReadOnlyList<GameAction> legal = [];
+
+    private bool CanDiscard => selected is not null && legal.OfType<GinDiscardAction>().Any(a => a.Rank == selected.Rank && a.Suit == selected.Suit);
+
+    private bool CanKnock => selected is not null && legal.OfType<GinKnockAction>().Any(a => a.Rank == selected.Rank && a.Suit == selected.Suit);
+
+    private bool CanGin => selected is not null && legal.OfType<GinDeclareGinAction>().Any(a => a.Rank == selected.Rank && a.Suit == selected.Suit);
+
+    private async Task RefreshLegalAsync()
+    {
+        legal = [];
+        if (view is { Phase: GinSessionPhase.InPlay, HandHidden: false, Stage: GinSessionStage.Discard })
+        {
+            ComponentResponse<IReadOnlyList<GameAction>> response = await GameSessions.GetLegalActionsAsync(view.SessionId, disposal.Token);
+            if (response.Success)
+            {
+                legal = response.Value!;
+            }
+        }
+    }
 
     private bool CanDraw => view is { Phase: GinSessionPhase.InPlay, HandHidden: false, Stage: GinSessionStage.Draw };
 
@@ -137,6 +157,7 @@ else
         }
 
         Show(response);
+        await RefreshLegalAsync();
         focusPending = response.Success && view is { } current && (current.HandHidden || current.Phase is GinSessionPhase.HandOver or GinSessionPhase.GameOver);
     }
 

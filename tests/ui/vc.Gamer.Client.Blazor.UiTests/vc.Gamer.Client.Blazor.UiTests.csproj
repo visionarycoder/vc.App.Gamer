@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.Playwright" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!-- Builds the web client first; the fixture starts it from its build output. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\client\web\vc.Gamer.Client.Blazor\vc.Gamer.Client.Blazor.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>
