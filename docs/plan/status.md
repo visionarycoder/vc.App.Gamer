@@ -3,7 +3,7 @@ title: Gamer work status
 address: suite/plan/status
 owner: agent/pm
 status: draft
-version: 0.7.3
+version: 0.7.4
 last_updated: 2026-12-13
 tags: [gamer, plan, status, work-board]
 ---
@@ -149,3 +149,5 @@ The gate stays `ready` (discovery and scheduling only) until the CEO records the
 - 2026-12-13: CEO confirmed board art and piece art are in scope (UI-5), supplied Tic-Tac-Toe boards and pieces for Chess, Checkers and Tic-Tac-Toe, and asked for a Backgammon game. Intake registered (backgammon.md); discovery, ontology and design for it are not started.
 
 - 2026-12-13: CEO decided Backgammon scope: doubling cube and gammon scoring included, two humans only; checkers, dice, cube and board art supplied (ChatGPT-generated).
+
+- 2026-12-13: CEO added a rules and how-to-play requirement for all games (UI-FR-006, chosen: help page plus first-play coach marks in one increment, UI-7) and scheduled Backgammon as a later new-requirement construction phase.

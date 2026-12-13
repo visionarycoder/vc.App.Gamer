@@ -3,7 +3,7 @@ title: UI look and feel requirements
 address: gamer/business/ui-look-and-feel/requirements
 owner: agent/po
 status: draft
-version: 0.1.3
+version: 0.1.4
 last_updated: 2026-12-13
 tags: [gamer, ui, fluent-2, requirements, card]
 ---
@@ -20,6 +20,7 @@ CEO direction of 2026-12-13 for the MAUI and Blazor clients (GAM-TR-001, GAM-TR-
 | UI-IN-002 | Use Microsoft Fluent 2 for the look and feel. |
 | UI-IN-003 | Add icons. |
 | UI-IN-004 | Improve the user experience. |
+| UI-IN-005 | Every game has a rules and game play screen explaining how the game works (business rules) and how it is played (UI interactions). The CEO did not prescribe the presentation. |
 
 ## Requirements
 
@@ -29,6 +30,7 @@ CEO direction of 2026-12-13 for the MAUI and Blazor clients (GAM-TR-001, GAM-TR-
 | UI-FR-002 | Fluent 2 design tokens (color, type, spacing, elevation, motion) and controls style both clients, including light and dark themes. | UI-IN-002 |
 | UI-FR-003 | The catalog, game chrome and commands use a consistent Fluent icon set with accessible names. | UI-IN-003 |
 | UI-FR-004 | Card interaction follows the Solitaire Collection pattern: select or drag to move, visible legal targets, and animated deal, draw and move. | UI-IN-001, UI-IN-004 |
+| UI-FR-006 | Every game has a help page (Goal, Rules, Controls, Tips) opened from a help button in the game and from its catalog tile, and a one-time first-play prompt that offers the page or short coach marks over the live board, with skip and replay. The rules text is catalog data shared by both clients; the controls text and coach marks name the interactions of that client. Backgammon joins when it is built. | UI-IN-005, UI-IN-004 |
 | UI-FR-005 | The presentation keeps SHELL-FR-005 accessible play and the MAUI and Blazor parity of SHELL-AC-07. | UI-IN-004 |
 
 ## Acceptance scenarios
@@ -45,6 +47,9 @@ Card games only (Solitaire, Gin Rummy, Five-Card Stud), per the CEO decision of 
 | UI-AC-06 | Play a full Gin Rummy hand and a Five-Card Stud deal. | Both use the selected deck and the same selection pattern; results match the engine unchanged (SHELL-FR-003). |
 | UI-AC-07 | Play the same actions by keyboard only and with a screen reader. | Every move is possible, focus lands where the view model nominates, and status and rejections are announced (SHELL-FR-005). |
 | UI-AC-08 | Play identical actions on MAUI and Blazor. | Status, rejection text, accessible names and selected-deck state match (SHELL-AC-07 pattern). |
+| UI-AC-10 | Open a game's help from its catalog tile and from inside the game. | The same page opens with the Goal, Rules, Controls and Tips sections; the rules text matches the engine rules in the game's requirements; closing returns to where the player was. |
+| UI-AC-11 | Launch a game for the first time, then again. | A one-time prompt offers the help page or coach marks; coach marks can be skipped and replayed from the help page; the prompt does not return unless replayed. |
+| UI-AC-12 | Open help with a keyboard and a screen reader, and with reduced motion on. | All content is reachable and announced in reading order; coach marks need no animation; MAUI and Blazor show the same rules text (SHELL-AC-07 pattern). |
 | UI-AC-09 | Open Tic-Tac-Toe, Checkers and Chess. | They use the themed board art and piece art in the selected theme, and behave as before (rules unchanged). |
 
 ## Decisions before planning
