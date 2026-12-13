@@ -35,7 +35,7 @@ CEO direction of 2026-12-13 for the MAUI and Blazor clients (GAM-TR-001, GAM-TR-
 
 | Area | Owner | Decision needed |
 | --- | --- | --- |
-| Fluent 2 implementation | SA | Choose the Fluent 2 package or tokens for MAUI and for Blazor (for example Fluent UI Blazor); confirm licensing and fit with ADR-030. |
-| Card deck art | CEO | Choose the source of deck art and whether decks are selectable. |
-| Scope | PO | Confirm whether board games (Tic-Tac-Toe, Checkers, Chess) receive the same treatment as card games. |
+| Fluent 2 implementation | SA | **Decided 2026-12-13 (CEO):** Fluent UI Blazor for Blazor; Fluent 2 tokens and Fluent System Icons font for MAUI (ADR-039). |
+| Card deck art | CEO | **Decided 2026-12-13:** two selectable decks: the public-domain Vector-Playing-Cards set (default) and an original AI-generated set (ADR-039). |
+| Scope | CEO | **Decided 2026-12-13:** card games only for now; Tic-Tac-Toe, Checkers and Chess unchanged. |
 | Acceptance | PO | Define acceptance scenarios for UI-FR-001 to UI-FR-005. |

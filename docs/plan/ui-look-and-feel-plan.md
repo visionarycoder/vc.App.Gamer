@@ -21,15 +21,15 @@ Presentation in `src/client/web/vc.Gamer.Client.Blazor` and `src/client/desktop/
 | Increment | Outcome | Traces to |
 | --- | --- | --- |
 | UI-1 Theme and icons | Fluent 2 tokens with light and dark themes and the icon set in both clients; catalog and game chrome restyled | UI-FR-002, UI-FR-003 |
-| UI-2 Card deck | Vector deck (faces and backs), selectable by deck key, rendered identically in both clients; Solitaire first | UI-FR-001 |
+| UI-2 Card deck | Two selectable decks (public-domain vector deck, original AI-generated deck) rendered identically in both clients; Solitaire first | UI-FR-001 |
 | UI-3 Card interaction | Select or drag, legal-target highlighting from the engine view, animated deal, draw and move, reduced-motion support; Solitaire first | UI-FR-004 |
 | UI-4 Other card games | Gin Rummy and Five-Card Stud adopt the deck and interaction | UI-FR-001, UI-FR-004 |
-| UI-5 Board games | Tic-Tac-Toe, Checkers and Chess adopt theme and icons (scope per PO decision) | UI-FR-002, UI-FR-003 |
+| UI-5 Board games | Deferred by CEO decision of 2026-12-13: Tic-Tac-Toe, Checkers and Chess stay unchanged for now | none |
 | UI-6 Parity and accessibility | Parity tests cover new names and states; keyboard and screen-reader pass | UI-FR-005 |
 
 ## Dependencies and gates
 
-1. CEO decides the deck art source and Fluent package; PO decides board-game scope and writes acceptance scenarios.
+1. PO writes acceptance scenarios (CEO decisions on deck art, Fluent packages and scope are recorded in ADR-039).
 2. Approvals recorded, then the `planned` gate passes before UI-1 starts.
 3. Each increment ends with `dotnet build Gamer.slnx -c Release` clean, all tests passing and a smoke launch of both clients.
 
