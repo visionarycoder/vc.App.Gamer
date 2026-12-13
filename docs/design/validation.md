@@ -3,8 +3,8 @@ title: Gamer design validation and traceability
 address: suite/design/validation
 owner: agent/sa
 status: draft
-version: 0.3.0
-last_updated: 2026-12-07
+version: 0.5.0
+last_updated: 2026-12-13
 tags: [gamer, design, validation, traceability]
 ---
 
@@ -12,7 +12,34 @@ tags: [gamer, design, validation, traceability]
 
 Design validation per `method/system-design/design-validation` for the [[system-design|system design]] revision 0.4.0, with the [[interactions|interactions]] and [[decisions|decisions]]. Component abbreviations: **Cl** the two clients (each with its own presentation); **Cat** `Manager.Catalog`; **Ses-X** the generic `Manager.Session` closed over game X's Engine types (one component, ADR-033); **Eng-X** the Engine of game X (TTT, CHK, CHS, SOL, GIN, FCS); **AccC** `Access.Catalog` (catalog JSON); **AccG** `Access.GameState`; **Rnd** `Util.Randomness`; **Ifx** the suite-local Ifx (`Ifx.Engines`, `Ifx.Piles`); **vcIfx** the universal upstream `vc.Ifx`; **Host** hosting and composition. Revision 0.3.0 replaces the per-game Managers and the no-Ifx rule with one generic Manager and two Ifx layers (ADR-030 to ADR-036). Revision 0.4.0 rechecks against Governance a829ee5 (ADR-037).
 
-## Validation checklist
+## Revision 0.5.0 validation (2026-12-13)
+
+Re-validates [[system-design|system design]] 0.6.2 (CEO approved system design 0.6.1 on 2026-12-13; 0.6.2 adds the suite-local Ifx as a default component at the CEO's direction), [[interactions|interactions]] 0.5.0 and [[decisions|decisions]] ADR-038 to ADR-040. This section supersedes the older checklist wherever they differ; the older tables are history.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Ifx content obeys the scope rules | **Pass by design** | The three failing candidates (`IRefereeingEngine`, `IEngineParametersProvider`, `Pile<TItem>`) are out of the Ifx (ADR-040). The suite-local Ifx is created empty (system design 10.5, plan C2-00), so no content can fail; VT-S-04 scans it from creation. Resolves C-1, C-2, C-3 |
+| Engine contract ownership | Pass by design | Each Engine family owns its contract; the Manager normalizes privately (system design 10.1; `contracts-and-public-surface`). Existing code still has the old shape until C2-0, so evidence is design-only |
+| Closed hierarchy and no upward references | Pass by design | Engines reference only their family contract and `vc.Ifx`; Clients reference Manager contracts only; C-8 and IX-09 are withdrawn. Tests VT-F-01, VT-F-04 |
+| `vc.Ifx` read-only | Pass | CEO constraint 2026-12-13; VT-F-05 |
+| Boundary type inventory | **Open** | System design 5.7 still lists the old owner of `IRefereeingEngine` and the Client-to-Engine row; the SA updates it with C2-0. The competing-owner rows disappear by design |
+| Presentation and help requirements (UI-FR-001 to 006) traced to components and interactions | Pass | See the traceability addendum below; INT-10 to INT-12 |
+| Ontology resolution | **Open** | Ontology 0.7.0 is draft; no digest. Entries are cited at revision 1 |
+| Backgammon | Intent only | Designed when its phase starts (system design 10.3, plan C2-7); BG IDs are traced then |
+| Approvals | System design 0.6.1 approved; the rest pending | Plan section 9 |
+
+### Traceability addendum (UI and help)
+
+| ID | Components | Interactions and ADR | Verification |
+| --- | --- | --- | --- |
+| UI-IN-001, UI-FR-001, UI-FR-004 | Cl (each); GSesMgr supplies legal targets and reasons from the Engine view | INT-03, INT-12, ADR-039 | UI-AC-01, 04, 05, 06 |
+| UI-IN-002, UI-FR-002 | Cl (each) | INT-12, ADR-039 | UI-AC-02 |
+| UI-IN-003, UI-FR-003 | Cl (each) | ADR-039 | UI-AC-03 |
+| UI-IN-004, UI-FR-005 | Cl (each) | INT-07, INT-08 | UI-AC-07, 08, 09 |
+| UI-IN-005, UI-FR-006 | CatMgr, CatAcc (rules text); Cl (controls text, coach marks, prompt flag) | INT-01a, INT-10, INT-11, ADR-039 | UI-AC-10, 11, 12 |
+| BG-BR-001 to 010 | Later phase: Eng-BG in `Engine.BoardGames`, Rnd, CatAcc | INT-03 pattern | BG-AC-01 to 11 (designed then) |
+
+## Validation checklist (revision 0.4.0, history)
 
 | Check | Result | Evidence |
 | --- | --- | --- |
@@ -169,4 +196,6 @@ Parity acceptance for every game (CHK-AC-08, SOL-AC-07, GIN-AC-07, FCS-AC-05, CH
 | V-8 | PO confirms the ontology `component-ownership` entry states business meaning only (placement belongs in the design) and dispositions the GAM-SH-003 wording | PO |
 | V-9 | CEO decides C-1, C-2, C-3 (system design 5.0.3); the SA then revises the design; approvals are re-obtained | CEO, SA |
 
-Design approval: the SA cannot approve its own revision; the CEO acts as approver under the waiver. Approval is pending: CEO: ______ Date: ______
+Revision 0.5.0 status of these items: V-2 and V-9 are resolved by the CEO's acceptance of ADR-040 on 2026-12-13 (ADR-033, 035 and 036 rejected in their Ifx form). V-1 remains open (ontology 0.7.0). V-3 remains open (record the `vc.Ifx` 0.5.1 artifact version, source revision and digest and the local feed). Other items are unchanged.
+
+Design approval: the CEO approved system design 0.6.1 on 2026-12-13 with the read-only `vc.Ifx` constraint. Approval of this document, the interactions and the decisions is pending: CEO: ______ Date: ______

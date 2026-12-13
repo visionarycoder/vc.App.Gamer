@@ -3,14 +3,16 @@ title: Gamer component interactions
 address: suite/design/interactions
 owner: agent/sa
 status: draft
-version: 0.3.0
-last_updated: 2026-12-07
+version: 0.5.0
+last_updated: 2026-12-13
 tags: [gamer, design, composition, interactions]
 ---
 
 # Gamer component interactions
 
 Ordered interactions that satisfy each use case, following `method/system-design/composition`. Components and addresses are in the [[system-design|system design]]; decisions are in [[decisions|decisions]]. Requirement IDs are traced in [[validation|validation]]. Nouns and verbs resolve to the draft [[ontology|ontology]] (0.6.0) at revision 1.
+
+Revision 0.5.0 (2026-12-13) applies [[decisions|ADR-038 to ADR-040]] and [[system-design|system design]] 0.6.2. **The interactions in section "Revision 0.5.0 changes" at the end of this document take precedence over the sequences below where they differ**: the Manager calls each Engine family through that family's own contract (not the Ifx `IRefereeingEngine` or `IGameEngine`), engine parameters are constants (not a provider), clients reference Manager contracts only (IX-09 is withdrawn), and new interactions INT-10 to INT-12 cover game help, the first-play prompt and deck and theme choice. The older revision notes below are history.
 
 Revision 0.4.0 (2026-12-08) rechecks against Governance a829ee5: the generic engine interface call (ADR-033) and the parameters provider (ADR-036) conflict with the IFX scope wording (system design 5.0.3, C-1 and C-2). The sequences below are the CEO-ruled baseline. Under F-1 each step "Manager.Session calls the Engine through the Ifx interface" becomes "the `<Game>Session` Manager calls its Engine's own contract", and under F-3 the "parameters provider" step becomes "Manager.Session calls `Access.Catalog.GetGameAsync` and reads `ParametersText`"; all other steps are unchanged. The Client-to-Engine type-only reference is IX-09 in the boundary type inventory (5.7).
 
@@ -219,3 +221,37 @@ Each game uses INT-01 to INT-08 through `Manager.Session` and its own Engine. Th
 2. INT-03 move piece (from, to). Eng checks piece movement, check, castling, en passant, automatic queen promotion.
 3. Eng reports check state in the view and result: checkmate (Win), stalemate, fifty-move, repetition, insufficient material (Draw with reason codes).
 4. Perft is a test of the Engine against the start position and is not an interaction.
+
+## Revision 0.5.0 changes (2026-12-13)
+
+Abbreviations added: **GSesMgr** `Manager.GameSession`; **BoardEng** and **CardEng** the family contracts of `Engine.BoardGames` and `Engine.CardGames`; **Adapter** the private adapter inside `GameSession.Service`.
+
+### Replacement for every "Manager calls the Engine through the Ifx interface" step (INT-02 to INT-06 and the per-game sequences)
+
+1. GSesMgr selects the family for the game key and calls that family''s own contract (BoardEng or CardEng) with the Engine''s own types.
+2. The Adapter, private to GSesMgr, normalizes the family''s results into the session view and action types of `Manager.GameSession.Contract`. It changes no result: the outcome and view content pass through unchanged (SHELL-FR-003; VT-F-03).
+3. Engine parameters are constants inside the Engine. If tunable parameters are later wanted, GSesMgr reads the parameter text from `CatAcc.GetGameAsync` and passes it to the Engine start (no provider interface exists).
+4. Clients call only `CatMgr` and `GSesMgr` and use the types in their contracts. No Client references an Engine contract (the former IX-09 is withdrawn).
+
+### INT-10 Open the help for a game (UI-FR-006, UI-AC-10, UI-AC-12)
+
+1. From the catalog tile or the help button in the game, the Client calls `CatMgr.GetRulesAsync(gameKey)` (INT-01a), which returns the game''s goal, rules and tips text from `CatAcc` unchanged in meaning.
+2. The Client adds its own "how it is played" content (controls for pointer, touch and keyboard) from its own resources and shows the page with sections Goal, Rules, Controls and Tips.
+3. Closing the help returns the player to the tile or the game with the session untouched; opening help never calls `GSesMgr` or changes game state.
+4. Keyboard and screen-reader reading order and reduced-motion behavior follow INT-07. MAUI and Blazor show the same rules text (INT-08).
+
+### INT-11 First-play prompt and coach marks (UI-FR-006, UI-AC-11)
+
+1. When a game screen opens, the Client reads its own preference store for "help offered" for that game key.
+2. If not yet offered, the Client shows the one-time prompt with Open help, Show coach marks and Skip, then records the preference. No component other than the Client is called.
+3. Coach marks run over the live board using the Client''s own content; they can be skipped at any step and replayed from the help page (INT-10), which clears the preference for that game only.
+
+### INT-12 Choose a theme or card deck (UI-FR-001, UI-FR-002, UI-AC-01, UI-AC-02)
+
+1. The Client reads and writes its own preference store; the choice is persisted across restarts as a preference, not as game state.
+2. The Client re-resolves its art assets (deck, board, pieces, dice) from the chosen theme or deck. The Manager, Engines and Access are not called and no view content, rule, result or accessible name changes.
+3. Parity (INT-08) compares the chosen theme or deck state and the rendered names, not pixels.
+
+### Backgammon (later phase)
+
+Backgammon uses INT-01 to INT-08 with the board-game family contract. Dice come from Rnd through GSesMgr, as arrangements do, and the doubling cube offer, take, drop and redouble are values of the Engine''s own action type. Interaction sequences are detailed when the phase starts.

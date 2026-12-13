@@ -14,10 +14,10 @@ Register approved system interactions, component contracts, verification plans a
 
 | Document | Address | Content |
 | --- | --- | --- |
-| [[system-design|System design]] 0.6.0 | `suite/design/system-design` | Revision 0.6.0 section 10 (ADR-040 engine-family contracts, UI presentation, help, later Backgammon). Requirements analysis, volatility analysis, decomposition (one generic Session Manager, Catalog Manager, per-game Engines, `Access.Catalog`, `Access.GameState`, `Util.Randomness`, suite-local Ifx), component-owned business contracts, quality constraints, technology |
-| [[interactions|Interactions]] 0.4.0 | `suite/design/interactions` | Ordered component interactions per use case and game (composition) |
+| [[system-design|System design]] 0.6.2 | `suite/design/system-design` | Revision 0.6.0 section 10 (ADR-040 engine-family contracts, UI presentation, help, later Backgammon). Requirements analysis, volatility analysis, decomposition (one generic Session Manager, Catalog Manager, per-game Engines, `Access.Catalog`, `Access.GameState`, `Util.Randomness`, suite-local Ifx), component-owned business contracts, quality constraints, technology |
+| [[interactions|Interactions]] 0.5.0 | `suite/design/interactions` | Ordered component interactions per use case and game (composition) |
 | [[decisions|Decisions]] 0.6.1 | `suite/design/decisions` | Architecture decision records ADR-001 to ADR-040 (history kept; ADR-033 and ADR-036 conflict with Governance, ADR-035 is conditional: CEO decision needed; ADR-038 GameSession Manager; ADR-039 Fluent 2 presentation and card decks, proposed; ADR-040 re-resolution options for ADR-033/035/036 against a28c9b7, CEO accepted 2026-12-13; board art item in ADR-039) |
-| [[validation|Validation]] 0.4.0 | `suite/design/validation` | Design validation, requirement traceability, open items |
+| [[validation|Validation]] 0.5.0 | `suite/design/validation` | Design validation, requirement traceability, open items |
 | [[verification-design|Verification design]] 0.4.0 | `suite/design/verification-design` | Per-component contract tests with no shared kit, Ifx content scan, acceptance-criterion traceability, fixtures, parity and integration scenarios, quality criteria (agent/ta) |
 
 The first four are owned by `agent/sa` and the verification design by `agent/ta`. All are draft, awaiting CEO approval and ontology approval.
