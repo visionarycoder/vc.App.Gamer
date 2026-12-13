@@ -51,6 +51,7 @@ ADR list for the [[system-design|system design]]. Each record has an ID, status,
 | ADR-036 | Engine parameters from catalog JSON, rule logic stays in code | catalog-JSON parameters conform; Ifx provider and null default **conflict with Governance a829ee5; CEO decision needed** |
 | ADR-037 | Governance a829ee5 conformance review and fallback designs | proposed, records the review |
 | ADR-038 | One GameSession Manager, engine families and capability folders | **directed by the CEO**; supersedes ADR-023; Governance conflict open |
+| ADR-039 | Fluent 2 presentation and card-deck rendering in the clients | proposed, **CEO decisions needed (deck art, Fluent package)** |
 
 ## ADR-001 Volatility-based component set
 
@@ -346,3 +347,19 @@ ADR list for the [[system-design|system design]]. Each record has an ID, status,
 - **Consequences:** One workflow implementation and one test suite for sessions. Engine selection is data. The Manager contract is larger (it carries every game's view and action types). Error names are the reason code strings; error codes are unchanged.
 - **Known limits:** Families share only the base-class plumbing so far; shared card, square and piece types are not yet merged across games (each game keeps its own, so the rules remain independent).
 - **Alternatives rejected:** keep six Managers (duplicated workflow); one Engine project per family without a port (Manager would need per-game switches); a generic game registry component.
+
+
+## ADR-039 Fluent 2 presentation and card-deck rendering in the clients
+
+- **Status:** proposed (SA), tracing to the CEO direction of 2026-12-13 in [UI requirements](../business/requirements/ui-look-and-feel.md) (UI-IN-001 to UI-IN-004). Needs CEO decisions on deck art and on the Fluent packages. Presentation only: engines, Managers and contracts are unchanged.
+- **Context:** The clients style their own pages (Blazor `app.css` and scoped CSS, MAUI XAML). The CEO wants a Microsoft Solitaire Collection feel, Microsoft Fluent 2, icons and a better experience.
+- **Decision:**
+  1. **Ownership.** Each client owns its presentation (ADR-027). Tokens, deck rendering and interaction are implemented once per client and checked against each other by the existing parity tests; nothing presentational moves into a Manager or Engine contract.
+  2. **Fluent 2 tokens.** Blazor adopts the Fluent UI Blazor library (`Microsoft.FluentUI.AspNetCore.Components` and its icons package), which implements Fluent 2 tokens, controls, light and dark themes. MAUI has no official Fluent 2 control set, so it adopts the Fluent 2 tokens (color ramps, type ramp, spacing, corner radius, elevation, motion durations) as a `ResourceDictionary` with light and dark themes, and uses the Fluent System Icons font (MIT) for glyphs.
+  3. **Icons.** One named icon per catalog game and per command (new deal, draw, settings, back), each with an accessible name equal to the existing `aria-label` and `SemanticProperties.Description`.
+  4. **Card deck rendering.** A deck is a vector (SVG) set of 52 faces plus backs, selected by a deck key held in client settings. The Blazor client renders SVG inline; MAUI renders the same SVG through a vector image control. Faces carry the existing card identity (rank, suit) so views and tests do not change.
+  5. **Card interaction.** Select-or-drag to move, highlighted legal targets (from the engine's view, never computed in the client), and short deal, draw and move animations that respect the OS reduced-motion setting. Keyboard and screen-reader paths from SHELL-FR-005 stay complete.
+  6. **Deck art source (CEO decision).** Do not copy Microsoft Solitaire Collection artwork or branding; it is copyrighted. Proposed: original or openly licensed vector decks with their licences recorded.
+- **Consequences:** Two new client dependencies on the Blazor side and font and SVG assets on the MAUI side; larger client assets; parity tests extend to the new accessible names and states. No change to Manager, Engine or Access components.
+- **Open decisions:** Fluent package choice and licensing (SA, CEO), deck art source and selectable decks (CEO), whether board games get the same treatment (PO).
+- **Alternatives rejected:** a shared UI project across both clients (conflicts with ADR-027); raster card art (poor scaling, large); computing legal targets in the client (breaks the engine as the sole rules authority).
