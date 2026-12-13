@@ -3,14 +3,14 @@ title: Backgammon requirements
 address: gamer/business/backgammon/requirements
 owner: agent/po
 status: draft
-version: 0.1.0
+version: 0.1.1
 last_updated: 2026-12-13
 tags: [gamer, backgammon, requirements, board]
 ---
 
 # Backgammon requirements
 
-New game requested by the CEO on 2026-12-13 (BG-IN-001), added alongside the themed board art supplied the same day. Backgammon for two players sharing one device. The rules engine owns every invariant; the shell and clients present it unchanged. Dice come from the existing randomness capability so tests can fix the rolls.
+New game requested by the CEO on 2026-12-13 (BG-IN-001), added alongside the themed board art supplied the same day. Backgammon for two players sharing one device. The rules engine owns every invariant; the shell and clients present it unchanged. Dice come from the existing randomness capability so tests can fix the rolls. The doubling cube is a decision-bearing rule the engine owns, not a client feature.
 
 ## Rules
 
@@ -22,7 +22,8 @@ New game requested by the CEO on 2026-12-13 (BG-IN-001), added alongside the the
 | BG-BR-004 | A side with a checker on the bar must enter it before any other move, onto the opponent's home board by the die value. If it cannot enter, the turn passes. |
 | BG-BR-005 | A side must use as many dice as it legally can. When only one die can be played, it must play the larger if either can be played. When no move is legal the turn passes with a stated reason. |
 | BG-BR-006 | A side may bear checkers off only when all of its checkers are in its home board. An exact die removes a checker from that point; a higher die removes from the highest occupied point only when none is higher. |
-| BG-BR-007 | The first side to bear off all 15 checkers wins. Scoring a gammon or backgammon, and the doubling cube, are outside this proposal. |
+| BG-BR-007 | The first side to bear off all 15 checkers wins the game. The game is worth the cube value times 1 for a single win, 2 for a gammon (the loser has borne off none) and 3 for a backgammon (the loser has borne off none and has a checker on the bar or in the winner's home board). |
+| BG-BR-010 | The doubling cube starts centred at 1. Before rolling, the side to move (or either side while centred) may offer a double. The opponent takes, and then owns the cube at the doubled value (2, 4, 8, 16, 32, 64), or drops and loses the game at the current value. Only the cube owner may redouble. A side may not double after the cube reaches 64. |
 | BG-BR-008 | The first roll to decide who starts is one die each, re-rolled on a tie; the starter plays that roll. |
 | BG-BR-009 | A rejected move explains the reason (no active game, wrong side, no roll, checker on the bar, blocked point, illegal bear-off) and preserves board, dice and turn. |
 
@@ -37,16 +38,18 @@ New game requested by the CEO on 2026-12-13 (BG-IN-001), added alongside the the
 | BG-AC-05 | Try to land on a point with two opposing checkers. | The move is rejected as blocked and nothing changes. |
 | BG-AC-06 | Roll when no legal move exists. | The turn passes with the reason shown. |
 | BG-AC-07 | Move all checkers home, then bear off with exact and higher dice. | Exact and highest-point rules apply; a bear-off before all are home is rejected. |
-| BG-AC-08 | Bear off the 15th checker. | The game ends with a win and further moves are rejected. |
+| BG-AC-08 | Bear off the 15th checker. | The game ends with a win, the score reflects single, gammon or backgammon times the cube, and further moves are rejected. |
+| BG-AC-10 | Offer a double and the opponent takes. | The cube shows the doubled value on the taker's side and only the taker may redouble. |
+| BG-AC-11 | Offer a double and the opponent drops. | The game ends, the offerer wins at the pre-double cube value. |
 | BG-AC-09 | Play the same fixed rolls on MAUI and Blazor. | Both clients show the same board, dice, bar, trays, turn and rejection reasons. |
 
 ## Decisions before planning
 
 | Area | Owner | Decision needed |
 | --- | --- | --- |
-| Variant | CEO | Confirm single-game scoring without gammons or the doubling cube (BG-BR-007). |
+| Variant | CEO | Decided 2026-12-13: doubling cube and gammon and backgammon scoring are included (BG-BR-007, BG-BR-010); single game, not a match (match play, the Crawford rule and the Jacoby rule are not included). |
 | Input | PO | Confirm moves are made by selecting a checker and a destination point, with dice moves chosen from the shown legal destinations. |
-| Opponent | PO | Confirm two humans on one device, as the other board games (no computer opponent). |
-| Art | PO | Board art is supplied (`backgammon.png`, both themes). Checker and dice art is not supplied; propose drawing them in the client from theme tokens, or request art. |
+| Opponent | CEO | Decided 2026-12-13: two people on one device; no computer opponent at this time. |
+| Art | CEO | Decided 2026-12-13: supplied by the CEO, ChatGPT-generated: boards, checkers (15 per side, red and light), dice (red and light, faces 1 to 6) and doubling cube faces 2 to 64, in the Heritage and Midnight themes, 256x256 PNG anchored at 128,128. |
 
 Draft; confers no authority until owners decide.

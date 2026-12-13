@@ -3,7 +3,7 @@
   "inputs": [
     {
       "path": "docs/business/requirements/backgammon.md",
-      "sha256": "0df276af9ee84a5076e41403164fbbbd175ef59378149720ddb828210252cb31",
+      "sha256": "ebe0891fdcc6b8635308db5bea4ae05d6a9e262cfe686bc494827e64b6f2f447",
       "classification": "original-input"
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "path": "docs/business/requirements/ui-look-and-feel.md",
-      "sha256": "3f598c18cc398d9d8b3aa4da1a154363988965b5b876656723803a9713531eff",
+      "sha256": "f216ef8466ee8961964b3eedfcc6693ee0a95a3edb26e0acaa3e16bef5a367da",
       "classification": "original-input"
     }
   ]
