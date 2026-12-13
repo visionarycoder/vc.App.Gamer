@@ -28,7 +28,7 @@ The CEO authorized the launch and restart in session.
 | --- | --- |
 | Requirements intake | Registered in [intake](../business/intake.json) |
 | Ontology | Draft, awaiting PO approval and CEO confirmation |
-| Gate | `ready`: discovery and scheduling only |
+| Gate | `planned` (2026-12-13): CEO approved items 1 to 4 of plan section 9; implementation may begin with C2-00 |
 | Design | Draft system design, interactions, decisions and validation (SA, 0.4.0, rechecked against Governance a829ee5; ADR-033, 035 and 036 conflict with or only conditionally meet Governance and need CEO decision), draft [[verification-design|verification design]] (TA, 0.4.0). See [[README|design]]. Not approved; earlier approvals reset |
 | Plan | Draft [[project-plan|project plan]] (PM, 0.4.0, nine increments). Not approved. The gate stays `ready` until the CEO records the conflict decisions and the four approvals; the `planned` gate must pass before implementation |
 

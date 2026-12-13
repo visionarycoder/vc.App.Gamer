@@ -42,7 +42,7 @@ jobs:
           SUITE = Path("suite")
           GOV = Path("governance")
           VALIDATOR = GOV / "tools/governance-validator/bin/Release/net8.0/GovernanceValidator.dll"
-          GATE = "ready"  # Suite current gate per docs/plan/status.md; update when the suite advances.
+          GATE = "planned"  # Suite current gate per docs/plan/status.md; update when the suite advances.
 
           def find(name):
               return sorted(p for p in SUITE.rglob(name) if ".git" not in p.parts)
