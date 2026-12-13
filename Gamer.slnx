@@ -27,6 +27,9 @@
     <Project Path="src/component/util/randomness/vc.Gamer.Util.Randomness.Contract/vc.Gamer.Util.Randomness.Contract.csproj" />
     <Project Path="src/component/util/randomness/vc.Gamer.Util.Randomness.Service/vc.Gamer.Util.Randomness.Service.csproj" />
   </Folder>
+  <Folder Name="/src/ifx/">
+    <Project Path="src/ifx/vc.Gamer.Ifx/vc.Gamer.Ifx.csproj" />
+  </Folder>
   <Folder Name="/src/hosting/">
     <Project Path="src/hosting/vc.Gamer.Hosting.AppHost/vc.Gamer.Hosting.AppHost.csproj" />
     <Project Path="src/hosting/vc.Gamer.Hosting.Composition/vc.Gamer.Hosting.Composition.csproj" />
@@ -39,6 +42,9 @@
   <Folder Name="/tests/unit/client/">
     <Project Path="tests/unit/client/vc.Gamer.Client.Blazor.Tests/vc.Gamer.Client.Blazor.Tests.csproj" />
     <Project Path="tests/unit/client/vc.Gamer.Client.Maui.Tests/vc.Gamer.Client.Maui.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/unit/ifx/">
+    <Project Path="tests/unit/ifx/vc.Gamer.Ifx.Tests/vc.Gamer.Ifx.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/unit/component/">
     <Project Path="tests/unit/component/vc.Gamer.Engine.BoardGames.Tests/vc.Gamer.Engine.BoardGames.Tests.csproj" />
