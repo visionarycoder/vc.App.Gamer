@@ -3,7 +3,7 @@ title: Gamer architecture decisions
 address: suite/design/decisions
 owner: agent/sa
 status: draft
-version: 0.5.0
+version: 0.6.0
 last_updated: 2026-12-13
 tags: [gamer, design, adr]
 ---
@@ -363,3 +363,42 @@ ADR list for the [[system-design|system design]]. Each record has an ID, status,
 - **Consequences:** Two new client dependencies on the Blazor side and font and PNG deck assets on the MAUI side; larger client assets (about 1.6 MB per two decks); parity tests extend to the new accessible names and states. No change to Manager, Engine or Access components.
 - **Open decisions:** acceptance scenarios (PO). Decided by the CEO on 2026-12-13: Fluent packages as proposed, the two CEO-supplied decks, selectable decks, board games unchanged for now.
 - **Alternatives rejected:** a shared UI project across both clients (conflicts with ADR-027); vector-only art (the CEO's decks are PNG at 480 × 672, which is adequate for card sizes in these clients; revisit if cards must render much larger); computing legal targets in the client (breaks the engine as the sole rules authority).
+
+
+## ADR-040 Re-resolution of ADR-033, ADR-035 and ADR-036 against Governance a28c9b7
+
+- **Status:** proposed (SA), **CEO decision needed**. Rechecks the three open conflicts of ADR-037 against Governance `a28c9b7` (Framework `db59305`). Governance #44 (`9b17787`, "Clarify component ownership and design boundaries") changed the rules these ADRs depend on. Nothing here is approved.
+- **What changed upstream (quoted from `a28c9b7`):**
+  - `contracts-and-public-surface` 1.2.3: "When several Engine implementations supply one capability, the approved System Design identifies one owning component and AA for the public contract. Record the shared volatility and why the implementations can substitute for one another. When the Engines own independent rules, keep their public contracts distinct. The Manager can normalize their results behind a private adapter without changing Engine contract ownership."
+  - `architecture-and-vbd-boundaries` 1.6.4: a technical provider is "for a capability such as time, telemetry, or transport. A supplying component owns its business operations and payloads." A null or fixed default is allowed only "when the technical contract permits it and the caller can safely proceed without the provider's normal effects". The earlier rule that a Manager-to-Engine interface remains a component contract is unchanged.
+  - `decomposition` 1.0.3: "When the rules change independently, preserve their separate ownership and record why the apparent duplication is intentional. A stateless algorithm that satisfies the IFX scope test may live in the appropriate technical capability."
+- **Built state (checked 2026-12-13):** no suite-local Ifx project exists; there is no shared `Pile<T>` and no engine parameters provider in `src`. The one engine port is `IGameEngine` in `Manager.GameSession.Contract` (ADR-038), and `Engine.BoardGames.Service` and `Engine.CardGames.Service` reference that Manager contract, an upward reference. So ADR-035 and ADR-036 are already built on their fallbacks, and ADR-033 as superseded by ADR-038 is the real open item.
+
+### Decision 1: engine port (ADR-033, ADR-038)
+
+| Option | What it is | Fit with a28c9b7 | Cost |
+| --- | --- | --- | --- |
+| A | Keep as built: `IGameEngine` owned by `Manager.GameSession.Contract`; Engines reference it | Conflicts. It is a Manager-to-Engine interaction owned by the Manager, and Engines point up at a Manager | None now; a known violation |
+| **B (recommended)** | Each Engine family owns its public contract: `Engine.BoardGames.Contract` and `Engine.CardGames.Contract` declare the family engine port and keep distinct per-game types. `GameSession.Service` normalizes both behind a private adapter into the client-facing views and actions in `Manager.GameSession.Contract` | Conforms. One owning component per shared capability, distinct contracts for independent rules, Manager normalizes privately, no upward reference | Mapping code in the Manager adapter (the translation ADR-033 wanted to avoid); the board and card families do not share a port, so there are two adapters |
+| C | Restore per-game Managers over the family Engines (ADR-023, fallback F-1) | Conforms | Six Managers repeat one workflow; the CEO judged this a smell, and each Manager must justify its own volatility |
+| D | New `Engine.Common.Contract` owning one port for both families (ADR-038 fallback) | Possible, but the System Design must show one shared volatility across board and card rules and that they substitute for each other, which does not hold | A contract-only component with no behavior |
+
+Recommendation: **B**. It keeps the CEO's single GameSession Manager (ADR-038 point 1) and the engine families, and removes the upward dependency. Required System Design record: shared volatility within each family and why its games can substitute for one another, and why the two families cannot.
+
+### Decision 2: shared pile (ADR-035)
+
+Options: (a) a suite-local `Pile<TItem>` in `Ifx.Piles`; (b) per-Engine or per-family piles with the duplication recorded as intentional; (c) propose a neutral ordered-sequence type to `vc.Ifx` through the IFX reuse workflow.
+
+Recommendation: **(b)**, which is what is built. The three card games' rules change independently, so `decomposition` says to preserve separate ownership and record why the duplication is intentional. Hold (c) until a second real consumer needs it. ADR-035 becomes rejected and the suite-local Ifx stays unnecessary.
+
+### Decision 3: engine parameters (ADR-036)
+
+Options: (a) `IEngineParametersProvider` with a null default in a suite-local Ifx; (b) `Access.Catalog` publishes the parameter text in its own contract and `GameSession.Service` passes it to the Engine start (fallback F-3); (c) constants in code only.
+
+Recommendation: **(b)** when tunable parameters are wanted, otherwise **(c)** until then, which is what is built. (a) fails: the parameters are business decision values, not a technical capability, and a null default would silently change the rules, so the caller cannot safely proceed without the provider. ADR-036 becomes rejected in its Ifx form; the catalog-JSON parameters part remains conformant under `data-access-standards`.
+
+### Consequences if the CEO adopts B, (b) and (b) or (c)
+
+- The suite-local Ifx is empty and is not created; the suite consumes only `vc.Ifx` (ADR-030, ADR-034). ADR-033, ADR-035 and the Ifx part of ADR-036 become rejected; ADR-038 is amended by Decision 1.
+- Follow-up work, none started: move the engine port into the two family contracts, add the Manager adapter and update the architecture test and the contract tests. This needs the `planned` gate.
+- **Ifx artifact record:** Governance expects the consumed artifact version, source revision and digest to be recorded (exact document not yet cited; verify before relying on this). The suite uses `vc.Ifx` 0.5.1 from a local feed (`nuget.config`, `ifx-local`, an absolute machine path) packed from pinned source `df1f7d0`; no digest is recorded yet. This is an EA action and is open.

@@ -16,7 +16,7 @@ Register approved system interactions, component contracts, verification plans a
 | --- | --- | --- |
 | [[system-design|System design]] 0.4.0 | `suite/design/system-design` | Requirements analysis, volatility analysis, decomposition (one generic Session Manager, Catalog Manager, per-game Engines, `Access.Catalog`, `Access.GameState`, `Util.Randomness`, suite-local Ifx), component-owned business contracts, quality constraints, technology |
 | [[interactions|Interactions]] 0.4.0 | `suite/design/interactions` | Ordered component interactions per use case and game (composition) |
-| [[decisions|Decisions]] 0.5.0 | `suite/design/decisions` | Architecture decision records ADR-001 to ADR-039 (history kept; ADR-033 and ADR-036 conflict with Governance, ADR-035 is conditional: CEO decision needed; ADR-038 GameSession Manager; ADR-039 Fluent 2 presentation and card decks, proposed) |
+| [[decisions|Decisions]] 0.6.0 | `suite/design/decisions` | Architecture decision records ADR-001 to ADR-040 (history kept; ADR-033 and ADR-036 conflict with Governance, ADR-035 is conditional: CEO decision needed; ADR-038 GameSession Manager; ADR-039 Fluent 2 presentation and card decks, proposed; ADR-040 re-resolution options for ADR-033/035/036 against a28c9b7, CEO decision needed) |
 | [[validation|Validation]] 0.4.0 | `suite/design/validation` | Design validation, requirement traceability, open items |
 | [[verification-design|Verification design]] 0.4.0 | `suite/design/verification-design` | Per-component contract tests with no shared kit, Ifx content scan, acceptance-criterion traceability, fixtures, parity and integration scenarios, quality criteria (agent/ta) |
 
