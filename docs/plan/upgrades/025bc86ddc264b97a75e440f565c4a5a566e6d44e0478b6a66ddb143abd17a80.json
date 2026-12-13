@@ -1,0 +1,7 @@
+{
+  "suiteId": "5a153ec3-5a64-44d0-8f16-156374c45602",
+  "from": "025bc86ddc264b97a75e440f565c4a5a566e6d44e0478b6a66ddb143abd17a80",
+  "to": "36a568953d30f9fce2040267a13c0e1dd970f80d0692ceec58de8204a95352a4",
+  "decision": "ceo/gamer-framework-resync-2026-12-13@1",
+  "previous": "{\n  \"schemaVersion\": 1,\n  \"repositories\": {\n    \"governance\": {\n      \"repository\": \"visionarycoder/vc.Governance\",\n      \"revision\": \"9b17787b9c03bac6471691f831d6932005a01863\"\n    },\n    \"ifx\": {\n      \"repository\": \"visionarycoder/vc.Ifx\",\n      \"revision\": \"3bd2b502c48e9bab7114d5b6491984e7349da542\"\n    },\n    \"agentic\": {\n      \"repository\": \"visionarycoder/vc.Agentic\",\n      \"revision\": \"1b63e2a8297404f55be35390daf8d613ef344a72\"\n    }\n  }\n}\n"
+}
