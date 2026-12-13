@@ -3,7 +3,7 @@ title: Gamer work status
 address: suite/plan/status
 owner: agent/pm
 status: draft
-version: 0.7.7
+version: 0.7.8
 last_updated: 2026-12-13
 tags: [gamer, plan, status, work-board]
 ---
@@ -157,3 +157,5 @@ The gate stays `ready` (discovery and scheduling only) until the CEO records the
 - 2026-12-13: CEO approved system design 0.6.1, with the constraint that the universal vc.Ifx package is read-only (nothing written to it; local Ifx changes allowed). Ontology 0.7.0 (shell presentation and help terms, Backgammon domain), verification design 0.4.0 (section 12) and project plan 0.5.0 (section 4.1, cycle 2) drafted for approval. interactions.md and validation.md are not yet revised for ADR-040.
 
 - 2026-12-13: CEO directed that the suite-local Ifx library is a default part of the system design and is created once the initial design is complete (system design 0.6.2 section 10.5, plan C2-00). The universal vc.Ifx stays read-only.
+
+- 2026-12-13: Framework feedback recorded in [[framework-feedback]] (FB-01 suite-local Ifx default status and creation point; FB-02 prose role waiver; FB-03 runtime hydrate step). Not yet submitted upstream.
