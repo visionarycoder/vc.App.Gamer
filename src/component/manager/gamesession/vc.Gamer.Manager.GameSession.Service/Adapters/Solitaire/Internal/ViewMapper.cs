@@ -26,6 +26,8 @@ internal static class ViewMapper
         },
         pile.Index);
 
+    public static SolitaireSessionPile ToSession(SolitairePile pile) => new((SolitaireSessionPileKind)(int)pile.Kind, pile.Index);
+
     private static SolitaireSessionCard ToCard(SolitaireCardView card) => new(
         card.FaceUp,
         card.Card?.Rank ?? 0,

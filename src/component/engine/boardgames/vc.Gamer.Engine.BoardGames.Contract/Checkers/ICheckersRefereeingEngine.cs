@@ -17,6 +17,12 @@ public interface ICheckersRefereeingEngine
     /// </summary>
     ComponentResponse<CheckersState> Apply(CheckersState state, CheckersMove move);
 
+    /// <summary>
+    /// Every step the active side may make now, honouring mandatory capture and a capture chain in progress.
+    /// Rejected when no game is in play.
+    /// </summary>
+    ComponentResponse<IReadOnlyList<CheckersMove>> LegalMoves(CheckersState state);
+
     ComponentResponse<CheckersView> ViewOf(CheckersState state);
 
     /// <summary>Returns the position as text, including the turn, any capture chain and the draw counter.</summary>

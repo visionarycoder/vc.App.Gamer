@@ -24,6 +24,9 @@ internal sealed class CheckersGameEngine(ICheckersRefereeingEngine rules) : Boar
         _ => Unsupported<CheckersState>(),
     };
 
+    protected override ComponentResponse<IReadOnlyList<GameAction>> LegalActionsOf(CheckersState state) =>
+        Actions(rules.LegalMoves(state), move => new CheckersMoveAction(ViewMapper.ToSession(move.Side), ViewMapper.ToSession(move.From), ViewMapper.ToSession(move.To)));
+
     protected override ComponentResponse<GameSessionView> Describe(string sessionId, CheckersState state)
     {
         ComponentResponse<CheckersView> view = rules.ViewOf(state);

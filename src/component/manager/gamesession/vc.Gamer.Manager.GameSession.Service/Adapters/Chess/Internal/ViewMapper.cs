@@ -18,6 +18,10 @@ internal static class ViewMapper
 
     public static ChessSquare ToEngine(ChessSessionSquare square) => new(square.File, square.Rank);
 
+    public static ChessSessionSide ToSession(ChessSide side) => side == ChessSide.White ? ChessSessionSide.White : ChessSessionSide.Black;
+
+    public static ChessSessionSquare ToSession(ChessSquare square) => ToSquare(square);
+
     private static ChessSessionSquare ToSquare(ChessSquare square) => new(square.File, square.Rank);
 
     private static ChessSessionPiece? ToPiece(ChessPiece? piece) =>

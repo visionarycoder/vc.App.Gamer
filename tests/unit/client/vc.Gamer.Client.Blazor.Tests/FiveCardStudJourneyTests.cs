@@ -121,6 +121,10 @@ public sealed class FiveCardStudJourneyTests : BunitContext
 
         public Task<ComponentResponse<GameSessionView>> GetViewAsync(string sessionId, CancellationToken cancellationToken) => Task.FromResult(Result());
 
+        public Task<ComponentResponse<IReadOnlyList<GameAction>>> GetLegalActionsAsync(string sessionId, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+        public Task<ComponentResponse> ValidateActionAsync(string sessionId, GameAction action, CancellationToken cancellationToken) => throw new NotSupportedException();
+
         public Task<ComponentResponse<GameSessionView>> StartAgainAsync(string sessionId, CancellationToken cancellationToken) => Task.FromResult(Result());
         public Task<ComponentResponse> LeaveSessionAsync(string sessionId, CancellationToken cancellationToken) => Task.FromResult(new ComponentResponse(true));
 

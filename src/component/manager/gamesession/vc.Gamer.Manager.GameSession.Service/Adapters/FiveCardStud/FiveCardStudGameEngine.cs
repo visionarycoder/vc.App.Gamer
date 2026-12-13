@@ -26,6 +26,15 @@ internal sealed class FiveCardStudGameEngine(IFiveCardStudRefereeingEngine rules
         _ => Unsupported<StudState>(),
     };
 
+    // The only action is the showdown; the rules of record decide whether it is allowed.
+    protected override ComponentResponse<IReadOnlyList<GameAction>> LegalActionsOf(StudState state)
+    {
+        ComponentResponse<StudState> showdown = rules.Showdown(state);
+        return showdown.Success
+            ? new ComponentResponse<IReadOnlyList<GameAction>>(true, [new StudShowdownAction()])
+            : new ComponentResponse<IReadOnlyList<GameAction>>(false, null, showdown.ErrorsCollection, showdown.FaultsCollection);
+    }
+
     protected override ComponentResponse<GameSessionView> Describe(string sessionId, StudState state)
     {
         ComponentResponse<StudView> view = rules.ViewOf(state);

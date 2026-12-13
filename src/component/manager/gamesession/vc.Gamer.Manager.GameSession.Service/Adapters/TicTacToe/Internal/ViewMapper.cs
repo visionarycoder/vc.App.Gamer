@@ -16,6 +16,10 @@ internal static class ViewMapper
 
     public static TicTacToeCell ToEngine(TicTacToeSessionPosition position) => new(position.Column, position.Row);
 
+    public static TicTacToeSessionMark ToSession(TicTacToeMark mark) => mark == TicTacToeMark.X ? TicTacToeSessionMark.X : TicTacToeSessionMark.O;
+
+    public static TicTacToeSessionPosition ToSession(TicTacToeCell cell) => new(cell.Column, cell.Row);
+
     private static TicTacToeSessionOutcome ToOutcome(TicTacToeOutcome outcome) => new(
         outcome.Kind == TicTacToeOutcomeKind.Win ? TicTacToeSessionOutcomeKind.Win : TicTacToeSessionOutcomeKind.Draw,
         ToMark(outcome.Winner),

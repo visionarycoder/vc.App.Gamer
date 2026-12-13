@@ -26,6 +26,8 @@ internal abstract class BoardGameEngine<TState> : IGameEngine
 
     protected abstract ComponentResponse<TState> Play(TState state, GameAction action);
 
+    protected abstract ComponentResponse<IReadOnlyList<GameAction>> LegalActionsOf(TState state);
+
     protected abstract ComponentResponse<GameSessionView> Describe(string sessionId, TState state);
 
     public ComponentResponse<string> Start(string? snapshot)
@@ -50,6 +52,32 @@ internal abstract class BoardGameEngine<TState> : IGameEngine
         ArgumentNullException.ThrowIfNull(action);
         ComponentResponse<TState> restored = Restore(snapshot);
         return restored.Success ? Persist(Play(restored.Value!, action)) : StateInvalid<string>();
+    }
+
+    public ComponentResponse<IReadOnlyList<GameAction>> LegalActions(string snapshot)
+    {
+        ComponentResponse<TState> restored = Restore(snapshot);
+        return restored.Success ? LegalActionsOf(restored.Value!) : StateInvalid<IReadOnlyList<GameAction>>();
+    }
+
+    public ComponentResponse Check(string snapshot, GameAction action)
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        ComponentResponse<TState> restored = Restore(snapshot);
+        if (!restored.Success)
+        {
+            return StateInvalid<string>();
+        }
+
+        ComponentResponse<TState> played = Play(restored.Value!, action);
+        return new ComponentResponse(played.Success, played.ErrorsCollection, played.FaultsCollection);
+    }
+
+    protected static ComponentResponse<IReadOnlyList<GameAction>> Actions<TAction>(ComponentResponse<IReadOnlyList<TAction>> moves, Func<TAction, GameAction> toAction)
+    {
+        return moves.Success
+            ? new ComponentResponse<IReadOnlyList<GameAction>>(true, [.. moves.Value!.Select(toAction)])
+            : new ComponentResponse<IReadOnlyList<GameAction>>(false, null, moves.ErrorsCollection, moves.FaultsCollection);
     }
 
     public ComponentResponse<GameSessionView> ViewOf(string sessionId, string snapshot)

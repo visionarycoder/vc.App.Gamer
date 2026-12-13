@@ -113,6 +113,23 @@ public sealed class GameSessionManager : IGameSessionManager
         return failure ?? engine!.ViewOf(sessionId, record!.Board);
     }
 
+    public async Task<ComponentResponse<IReadOnlyList<GameAction>>> GetLegalActionsAsync(string sessionId, CancellationToken cancellationToken)
+    {
+        (GameStateRecord? record, IGameEngine? engine, ComponentResponse<GameSessionView>? failure) = await LoadAsync(sessionId, cancellationToken);
+        return failure is not null
+            ? new ComponentResponse<IReadOnlyList<GameAction>>(false, null, failure.ErrorsCollection, failure.FaultsCollection)
+            : engine!.LegalActions(record!.Board);
+    }
+
+    public async Task<ComponentResponse> ValidateActionAsync(string sessionId, GameAction action, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        (GameStateRecord? record, IGameEngine? engine, ComponentResponse<GameSessionView>? failure) = await LoadAsync(sessionId, cancellationToken);
+        return failure is not null
+            ? new ComponentResponse(false, failure.ErrorsCollection, failure.FaultsCollection)
+            : engine!.Check(record!.Board, action);
+    }
+
     public async Task<ComponentResponse<GameSessionView>> StartAgainAsync(string sessionId, CancellationToken cancellationToken)
     {
         (GameStateRecord? record, IGameEngine? engine, ComponentResponse<GameSessionView>? failure) = await LoadAsync(sessionId, cancellationToken);

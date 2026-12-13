@@ -33,6 +33,17 @@ internal sealed class GinRummyGameEngine(IGinRummyRefereeingEngine rules, IRando
         _ => Unsupported<GinState>(),
     };
 
+    protected override ComponentResponse<IReadOnlyList<GameAction>> LegalActionsOf(GinState state)
+    {
+        ComponentResponse<IReadOnlyList<GameAction>> moves = Actions(rules.LegalMoves(state), ViewMapper.ToSession);
+        if (moves.Success || state.Phase != GinPhase.HandOver)
+        {
+            return moves;
+        }
+
+        return new ComponentResponse<IReadOnlyList<GameAction>>(true, [new GinNextHandAction()]);
+    }
+
     protected override ComponentResponse<GameSessionView> Describe(string sessionId, GinState state)
     {
         ComponentResponse<GinView> view = rules.ViewOf(state);

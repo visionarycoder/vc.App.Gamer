@@ -34,6 +34,21 @@ internal static class ViewMapper
 
     public static GinCard ToEngine(int rank, GinSessionSuit suit) => new(rank, (GinSuit)(int)suit);
 
+    public static GameAction ToSession(GinMove move)
+    {
+        GinSessionPlayer player = (GinSessionPlayer)(int)move.Player;
+        (int rank, GinSessionSuit suit) = move.Card is { } card ? (card.Rank, (GinSessionSuit)(int)card.Suit) : (0, GinSessionSuit.Clubs);
+        return move.Kind switch
+        {
+            GinMoveKind.Reveal => new GinRevealAction(player),
+            GinMoveKind.DrawStock => new GinDrawAction(player, GinSessionDrawSource.Stock),
+            GinMoveKind.DrawDiscard => new GinDrawAction(player, GinSessionDrawSource.Discard),
+            GinMoveKind.Discard => new GinDiscardAction(player, rank, suit),
+            GinMoveKind.Knock => new GinKnockAction(player, rank, suit),
+            _ => new GinDeclareGinAction(player, rank, suit),
+        };
+    }
+
     private static GinSessionPlayer? ToPlayer(GinPlayer? player) => player is { } p ? (GinSessionPlayer)(int)p : null;
 
     private static GinSessionHand ToHand(GinHandView hand) => new(

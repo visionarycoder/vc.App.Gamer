@@ -3,7 +3,7 @@ title: Gamer system design
 address: suite/design/system-design
 owner: agent/sa
 status: draft
-version: 0.6.3
+version: 0.6.4
 last_updated: 2026-12-13
 tags: [gamer, design, system-design, vbd]
 ---
@@ -310,6 +310,8 @@ Every public type that crosses a component boundary, with its single owner. Cont
 | Card piles | internal to each card Engine (ADR-040); not shared | each card Engine `.Service` | the card Engine | none | n/a |
 
 No type has two owners (ADR-040 resolves C-1 to C-3; built in C2-0 on 2026-12-13, with VT-F-01 to VT-F-05 in `LayeringTests`). The reconciliation against 5.3 shows no 5.3 type missing here.
+
+**Legal moves (C2-3, CEO request 2026-12-13).** `IGameSessionManager` gains `GetLegalActionsAsync(sessionId)`, the list of `GameAction`s the players may take now, and `ValidateActionAsync(sessionId, action)`, a success or the rules' own rejection, neither changing the session. Each `I<Game>RefereeingEngine` owns legality through a `LegalMoves(state)` operation (Chess already had one); every engine builds the list by trying candidate moves against its own `Apply`, so playing and listing cannot disagree. The private adapters map engine moves to the typed session actions, and `ValidateActionAsync` runs the same `Apply` and discards the result. Five-Card Stud has one action, the showdown, decided by `Showdown`; dealing the next Gin hand is listed as `GinNextHandAction` when a hand is over. A finished game rejects the request with the engine's no-active-game reason.
 
 ### 5.8 Diagrams
 

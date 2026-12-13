@@ -24,6 +24,9 @@ internal sealed class ChessGameEngine(IChessRefereeingEngine rules) : BoardGameE
         _ => Unsupported<ChessState>(),
     };
 
+    protected override ComponentResponse<IReadOnlyList<GameAction>> LegalActionsOf(ChessState state) =>
+        Actions(rules.LegalMoves(state), move => new ChessMovePieceAction(ViewMapper.ToSession(move.Side), ViewMapper.ToSession(move.From), ViewMapper.ToSession(move.To)));
+
     protected override ComponentResponse<GameSessionView> Describe(string sessionId, ChessState state)
     {
         ComponentResponse<ChessView> view = rules.ViewOf(state);

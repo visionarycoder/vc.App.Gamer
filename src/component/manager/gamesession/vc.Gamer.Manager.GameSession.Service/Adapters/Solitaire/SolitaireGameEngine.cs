@@ -27,6 +27,11 @@ internal sealed class SolitaireGameEngine(ISolitaireRefereeingEngine rules, IRan
         _ => Unsupported<SolitaireState>(),
     };
 
+    protected override ComponentResponse<IReadOnlyList<GameAction>> LegalActionsOf(SolitaireState state) =>
+        Actions(rules.LegalMoves(state), move => move.Kind == SolitaireMoveKind.Draw
+            ? new SolitaireDrawAction()
+            : new SolitaireMoveCardsAction(ViewMapper.ToSession(move.Source!), ViewMapper.ToSession(move.Destination!), move.Count));
+
     protected override ComponentResponse<GameSessionView> Describe(string sessionId, SolitaireState state)
     {
         ComponentResponse<SolitaireView> view = rules.ViewOf(state);

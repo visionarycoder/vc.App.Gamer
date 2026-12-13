@@ -49,6 +49,60 @@ public sealed class SolitaireRefereeingEngine : ISolitaireRefereeingEngine
         return rejected ?? Succeed(board.ToState(Rules.PhaseOf(board)));
     }
 
+    public ComponentResponse<IReadOnlyList<SolitaireMove>> LegalMoves(SolitaireState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+
+        if (state.Phase != SolitairePhase.InPlay)
+        {
+            return Rejection.NoActiveGame<IReadOnlyList<SolitaireMove>>();
+        }
+
+        // Candidates are tried against Apply, so the rules of play stay in one place.
+        List<(SolitairePile Source, int MaxCount)> sources = [];
+        if (state.Waste.Count > 0)
+        {
+            sources.Add((SolitairePile.Waste, 1));
+        }
+
+        for (int pile = 0; pile < state.Tableau.Count; pile++)
+        {
+            int faceUp = state.Tableau[pile].Count(entry => entry.FaceUp);
+            if (faceUp > 0)
+            {
+                sources.Add((SolitairePile.Tableau(pile), faceUp));
+            }
+        }
+
+        for (int pile = 0; pile < state.Foundations.Count; pile++)
+        {
+            if (state.Foundations[pile].Count > 0)
+            {
+                sources.Add((SolitairePile.Foundation(pile), 1));
+            }
+        }
+
+        List<SolitairePile> destinations =
+        [
+            .. Enumerable.Range(0, SolitaireDeck.TableauPiles).Select(SolitairePile.Tableau),
+            .. Enumerable.Range(0, SolitaireDeck.Foundations).Select(SolitairePile.Foundation),
+        ];
+
+        List<SolitaireMove> candidates = [SolitaireMove.Draw];
+        foreach ((SolitairePile source, int maxCount) in sources)
+        {
+            foreach (SolitairePile destination in destinations)
+            {
+                for (int count = 1; count <= maxCount; count++)
+                {
+                    candidates.Add(SolitaireMove.Move(source, destination, count));
+                }
+            }
+        }
+
+        return Succeed<IReadOnlyList<SolitaireMove>>([.. candidates.Where(move => Apply(state, move).Success)]);
+    }
+
     public ComponentResponse<SolitaireView> ViewOf(SolitaireState state)
     {
         ArgumentNullException.ThrowIfNull(state);

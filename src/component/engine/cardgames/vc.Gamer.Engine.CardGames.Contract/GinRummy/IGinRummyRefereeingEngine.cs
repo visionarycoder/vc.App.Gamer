@@ -35,6 +35,13 @@ public interface IGinRummyRefereeingEngine
     /// Finds the best meld arrangement of up to 11 distinct cards: fewest deadwood points, Ace 1, cards 2 to 10 their pips,
     /// Jack, Queen and King 10 (GIN-BR-003, GIN-BR-004).
     /// </summary>
+    /// <summary>
+    /// Every move the active player may make now, each one accepted by <see cref="Apply"/>: the reveal while the hand-over is
+    /// unconfirmed, then the draws, then every discard with the knock or gin where it is allowed. Dealing the next hand is not a
+    /// move and is not listed. Rejected when no hand is in play.
+    /// </summary>
+    ComponentResponse<IReadOnlyList<GinMove>> LegalMoves(GinState state);
+
     ComponentResponse<GinAnalysis> Analyze(IReadOnlyList<GinCard> hand);
 
     /// <summary>Returns what the players may see in <paramref name="state"/>; hidden hands are never included.</summary>

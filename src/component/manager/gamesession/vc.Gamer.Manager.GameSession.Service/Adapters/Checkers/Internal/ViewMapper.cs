@@ -18,6 +18,10 @@ internal static class ViewMapper
 
     public static CheckersSquare ToEngine(CheckersSessionPosition position) => new(position.Column, position.Row);
 
+    public static CheckersSessionSide ToSession(CheckersSide side) => side == CheckersSide.Red ? CheckersSessionSide.Red : CheckersSessionSide.Black;
+
+    public static CheckersSessionPosition ToSession(CheckersSquare square) => new(square.Column, square.Row);
+
     private static CheckersSessionOutcome ToOutcome(CheckersOutcome outcome) => new(
         outcome.Kind == CheckersOutcomeKind.Win ? CheckersSessionOutcomeKind.Win : CheckersSessionOutcomeKind.Draw,
         ToSide(outcome.Winner),

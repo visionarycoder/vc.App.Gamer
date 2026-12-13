@@ -3,7 +3,7 @@ title: Gamer project plan
 address: suite/plan/project-plan
 owner: agent/pm
 status: draft
-version: 0.5.9
+version: 0.5.10
 last_updated: 2026-12-13
 tags: [gamer, plan, schedule]
 ---
@@ -196,7 +196,7 @@ Increments I1 to I9 above describe the first delivery cycle. Cycle 2 follows; it
 | C2-0 Engine-family contracts (**done 2026-12-13**) | Move the engine port into `Engine.BoardGames.Contract` and `Engine.CardGames.Contract`; add the Manager adapter; remove the upward references and `IGameEngine` from `Manager.GameSession.Contract`; update the architecture and contract tests (VT-F-01 to VT-F-05) | ADR-040 | C2-00 |
 | C2-1 Theme and icons (**done 2026-12-13**) | UI-1 | UI-FR-002, UI-FR-003 | C2-0 |
 | C2-2 Card decks (**done 2026-12-13**) | UI-2, with vendored Heritage and Midnight decks and a provenance record | UI-FR-001 | C2-1 |
-| C2-3 Card interaction and other card games | UI-3 and UI-4 | UI-FR-004 | C2-2 |
+| C2-3 Card interaction and other card games (engine and manager legal-move support **done 2026-12-13**; client select, drag and animation to follow) | UI-3 and UI-4 | UI-FR-004 | C2-2 |
 | C2-4 Board art and pieces | UI-5 for Tic-Tac-Toe, Checkers and Chess | UI-FR-001 | C2-1 |
 | C2-5 Rules and how-to-play | UI-7: Catalog help content, help page, first-play prompt and coach marks in both clients | UI-FR-006 | C2-1 |
 | C2-6 Parity and accessibility | UI-6 | UI-FR-005 | C2-2 to C2-5 |

@@ -63,6 +63,20 @@ public sealed class CheckersRefereeingEngine : ICheckersRefereeingEngine
         return Succeed(Play(state, side, chosen.Value));
     }
 
+    public ComponentResponse<IReadOnlyList<CheckersMove>> LegalMoves(CheckersState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+
+        if (state.Phase != CheckersPhase.InPlay)
+        {
+            return Rejection.NoActiveGame<IReadOnlyList<CheckersMove>>();
+        }
+
+        CheckersSide side = state.ActiveSide!.Value;
+        return Succeed<IReadOnlyList<CheckersMove>>([.. Board.LegalSteps(state.Squares, side, ChainIndex(state))
+            .Select(step => new CheckersMove(side, Board.SquareAt(step.From), Board.SquareAt(step.To)))]);
+    }
+
     public ComponentResponse<CheckersView> ViewOf(CheckersState state)
     {
         ArgumentNullException.ThrowIfNull(state);

@@ -22,6 +22,12 @@ internal interface IGameEngine
     /// <summary>Applies an action to the game held in the snapshot and returns the new snapshot.</summary>
     ComponentResponse<string> Apply(string snapshot, GameAction action);
 
+    /// <summary>Lists the actions the game held in the snapshot accepts now; rejected when no game is in play.</summary>
+    ComponentResponse<IReadOnlyList<GameAction>> LegalActions(string snapshot);
+
+    /// <summary>Checks an action against the game held in the snapshot without keeping the result.</summary>
+    ComponentResponse Check(string snapshot, GameAction action);
+
     /// <summary>Describes the game held in the snapshot as a typed session view.</summary>
     ComponentResponse<GameSessionView> ViewOf(string sessionId, string snapshot);
 }

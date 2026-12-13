@@ -24,6 +24,12 @@ public interface ISolitaireRefereeingEngine
     /// </summary>
     ComponentResponse<SolitaireState> Apply(SolitaireState state, SolitaireMove move);
 
+    /// <summary>
+    /// Every draw and move the player may make now, each one accepted by <see cref="Apply"/>. A move of a face-up run is listed once per
+    /// legal run length. Rejected when no game is in play.
+    /// </summary>
+    ComponentResponse<IReadOnlyList<SolitaireMove>> LegalMoves(SolitaireState state);
+
     ComponentResponse<SolitaireView> ViewOf(SolitaireState state);
 
     /// <summary>

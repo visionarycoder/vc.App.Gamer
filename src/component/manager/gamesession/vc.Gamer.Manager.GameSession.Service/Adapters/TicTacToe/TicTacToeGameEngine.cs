@@ -24,6 +24,9 @@ internal sealed class TicTacToeGameEngine(ITicTacToeRefereeingEngine rules) : Bo
         _ => Unsupported<TicTacToeState>(),
     };
 
+    protected override ComponentResponse<IReadOnlyList<GameAction>> LegalActionsOf(TicTacToeState state) =>
+        Actions(rules.LegalMoves(state), move => new TicTacToePlaceMarkAction(ViewMapper.ToSession(move.Mark), ViewMapper.ToSession(move.Cell)));
+
     protected override ComponentResponse<GameSessionView> Describe(string sessionId, TicTacToeState state)
     {
         ComponentResponse<TicTacToeView> view = rules.ViewOf(state);

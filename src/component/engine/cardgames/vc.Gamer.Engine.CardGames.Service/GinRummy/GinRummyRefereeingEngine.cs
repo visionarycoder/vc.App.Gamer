@@ -65,6 +65,27 @@ public sealed class GinRummyRefereeingEngine : IGinRummyRefereeingEngine
         };
     }
 
+    public ComponentResponse<IReadOnlyList<GinMove>> LegalMoves(GinState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+
+        if (state.Phase != GinPhase.InPlay)
+        {
+            return Rejection.NoActiveGame<IReadOnlyList<GinMove>>();
+        }
+
+        GinPlayer player = state.Active;
+        List<GinMove> candidates = [GinMove.Reveal(player), GinMove.DrawStock(player), GinMove.DrawDiscard(player)];
+        foreach (GinCard card in HandOf(state, player))
+        {
+            candidates.Add(GinMove.Discard(player, card));
+            candidates.Add(GinMove.Knock(player, card));
+            candidates.Add(GinMove.Gin(player, card));
+        }
+
+        return Succeed<IReadOnlyList<GinMove>>([.. candidates.Where(move => Apply(state, move).Success)]);
+    }
+
     public ComponentResponse<GinAnalysis> Analyze(IReadOnlyList<GinCard> hand)
     {
         if (hand is null || hand.Count > GinRules.HandSize + 1 || !hand.All(Cards.IsValid) || hand.Distinct().Count() != hand.Count)

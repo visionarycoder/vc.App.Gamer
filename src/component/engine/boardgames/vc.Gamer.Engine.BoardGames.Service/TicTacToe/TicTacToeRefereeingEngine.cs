@@ -52,6 +52,21 @@ public sealed class TicTacToeRefereeingEngine : ITicTacToeRefereeingEngine
             : Succeed(new TicTacToeState(TicTacToePhase.InPlay, cells, Other(move.Mark)));
     }
 
+    public ComponentResponse<IReadOnlyList<TicTacToeMove>> LegalMoves(TicTacToeState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+
+        if (state.Phase != TicTacToePhase.InPlay)
+        {
+            return Rejection.NoActiveGame<IReadOnlyList<TicTacToeMove>>();
+        }
+
+        TicTacToeMark mark = state.ActiveMark!.Value;
+        return Succeed<IReadOnlyList<TicTacToeMove>>([.. Enumerable.Range(0, BoardLines.CellCount)
+            .Where(index => state.Cells[index] is null)
+            .Select(index => new TicTacToeMove(mark, BoardLines.CellAt(index)))]);
+    }
+
     public ComponentResponse<TicTacToeView> ViewOf(TicTacToeState state)
     {
         ArgumentNullException.ThrowIfNull(state);

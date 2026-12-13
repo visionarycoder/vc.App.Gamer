@@ -14,6 +14,9 @@ public interface ITicTacToeRefereeingEngine
     /// <summary>Places a mark. Checks in order: no active game, wrong mark, invalid coordinate, occupied cell (TTT-BR-001, 002).</summary>
     ComponentResponse<TicTacToeState> Apply(TicTacToeState state, TicTacToeMove move);
 
+    /// <summary>Every placement the active mark may make now: one per empty cell. Rejected when no game is in play.</summary>
+    ComponentResponse<IReadOnlyList<TicTacToeMove>> LegalMoves(TicTacToeState state);
+
     ComponentResponse<TicTacToeView> ViewOf(TicTacToeState state);
 
     /// <summary>Returns the nine cells as text, row by row, using X, O and a full stop for empty.</summary>
