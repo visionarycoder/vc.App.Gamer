@@ -3,7 +3,7 @@ title: Gamer security and privacy review (U-3, U-4, regulatory)
 address: suite/design/security-review
 owner: agent/security-architect
 status: draft
-version: 0.1.0
+version: 0.1.1
 last_updated: 2026-12-13
 tags: [gamer, design, security, privacy]
 ---
@@ -39,4 +39,4 @@ Not applicable. No accounts, personal data, payments, wagering or online play; F
 
 ## Approval
 
-Security Architect review and PO regulatory confirmation: pending CEO (visionarycoder).
+Security Architect review and PO regulatory confirmation: approved by the CEO (visionarycoder), 2026-12-13, with the conditions above.

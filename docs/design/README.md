@@ -18,7 +18,7 @@ Register approved system interactions, component contracts, verification plans a
 | [[interactions|Interactions]] 0.5.0 | `suite/design/interactions` | Ordered component interactions per use case and game (composition) |
 | [[decisions|Decisions]] 0.6.5 | `suite/design/decisions` | Architecture decision records ADR-001 to ADR-040 (history kept; ADR-033 and ADR-036 conflict with Governance, ADR-035 is conditional: CEO decision needed; ADR-038 GameSession Manager; ADR-039 Fluent 2 presentation and card decks, proposed; ADR-040 re-resolution options for ADR-033/035/036 against a28c9b7, CEO accepted 2026-12-13; board art item in ADR-039) |
 | [[validation|Validation]] 0.5.0 | `suite/design/validation` | Design validation, requirement traceability, open items |
-| [[security-review|Security review]] 0.1.0 | `suite/design/security-review` | Shared-device, privacy and regulatory review (U-3, U-4) |
+| [[security-review|Security review]] 0.1.1 | `suite/design/security-review` | Shared-device, privacy and regulatory review (U-3, U-4) |
 | [[verification-design|Verification design]] 0.4.0 | `suite/design/verification-design` | Per-component contract tests with no shared kit, Ifx content scan, acceptance-criterion traceability, fixtures, parity and integration scenarios, quality criteria (agent/ta) |
 
 The first four are owned by `agent/sa` and the verification design by `agent/ta`. All are draft, awaiting CEO approval and ontology approval.

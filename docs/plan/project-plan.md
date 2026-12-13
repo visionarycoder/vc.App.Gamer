@@ -3,7 +3,7 @@ title: Gamer project plan
 address: suite/plan/project-plan
 owner: agent/pm
 status: draft
-version: 0.5.5
+version: 0.5.6
 last_updated: 2026-12-13
 tags: [gamer, plan, schedule]
 ---
@@ -259,7 +259,7 @@ Record each approval with date; the gate stays `ready` until items 1 to 4 are co
 - [x] 4. **Plan approval.** Approve this plan, including the sequence and the two refinements in section 2. CEO: visionarycoder Date: 2026-12-13 (reported in session)
 - [x] 5. EA confirms technology choices (system design section 8): .NET and MAUI versions and targets, Blazor hosting, Aspire version, browsers and UI-automation tooling. EA decision 2026-12-13 (visionarycoder): .NET SDK 11.0.100, Aspire 17.0.1, MAUI Windows only (net11.0-windows10.0.19041.0), Blazor Web App interactive server, evergreen desktop browsers confirmed. Fluent UI Blazor: latest stable compatible with net11.0, version recorded when added (C2-1). vc.Ifx rebuilt as 0.5.2 from upstream df1f7d0 (the adopted lock pin; upstream untouched, built from a copy at E:\dev\wt\ifx-src-df1f7d0) into the local feed; nupkg sha256 8958DCE1836B1593353CE1712AD630344AEC18E5274CCF2F5725F5848EB40809; the suite builds with 0 warnings and all 11 test projects pass. UI-automation tooling is still to be chosen by the TA before C2-6.
 - [x] 6. EA and PO confirm performance thresholds Q-03 and Q-04. Confirmed as written in system design 8 (50 ms p95 non-Chess, 200 ms Chess, 250 ms client, perft depth 4 under 5 s). CEO (visionarycoder), 2026-12-13.
-- [ ] 7. (Deferred by the CEO to before C2-1; the UI cycle stores theme, deck and first-play preferences.) Security Architect reviews shared-device and circuit privacy (inventory U-3, U-4); PO confirms the regulatory category is not applicable.
+- [x] 7. (Approved by the CEO (visionarycoder), 2026-12-13, as [[security-review|security review]] 0.1.1; its conditions are checked in C2-1.) Security Architect reviews shared-device and circuit privacy (inventory U-3, U-4); PO confirms the regulatory category is not applicable.
 - [x] 8. (Covered by the design approval of item 2, which lists ADR-016 and ADR-021. CEO (visionarycoder), 2026-12-13.) CEO confirms the Gin scoring readings (ADR-016) and the Solitaire pass-counting interpretation (ADR-021).
 - [x] 9. (Superseded: the skeleton and all games were built in cycle 1. CEO (visionarycoder), 2026-12-13.) CEO confirms the client walking skeleton (I3) before the other games.
 - [x] 10. (Superseded: built in cycle 1. CEO (visionarycoder), 2026-12-13.) CEO confirms the game order Checkers, Chess, Solitaire, Gin Rummy, Five-Card Stud (differs from GAM-IN-002 and system design section 9).
