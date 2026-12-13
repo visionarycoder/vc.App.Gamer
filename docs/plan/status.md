@@ -3,8 +3,8 @@ title: Gamer work status
 address: suite/plan/status
 owner: agent/pm
 status: draft
-version: 0.6.3
-last_updated: 2026-12-11
+version: 0.7.0
+last_updated: 2026-12-13
 tags: [gamer, plan, status, work-board]
 ---
 
@@ -31,6 +31,17 @@ The CEO authorized the launch and restart in session.
 | Gate | `ready`: discovery and scheduling only |
 | Design | Draft system design, interactions, decisions and validation (SA, 0.4.0, rechecked against Governance a829ee5; ADR-033, 035 and 036 conflict with or only conditionally meet Governance and need CEO decision), draft [[verification-design|verification design]] (TA, 0.4.0). See [[README|design]]. Not approved; earlier approvals reset |
 | Plan | Draft [[project-plan|project plan]] (PM, 0.4.0, nine increments). Not approved. The gate stays `ready` until the CEO records the conflict decisions and the four approvals; the `planned` gate must pass before implementation |
+
+## Framework resync and UI intake (2026-12-13)
+
+> [!success] Suite lock matches the Framework baseline
+> Under the CEO decision `ceo/gamer-framework-resync-2026-12-13@1` the suite was upgraded through the documented `vc framework upgrade --apply` procedure. Previous lock archived under [upgrades](upgrades) as `025bc86d…`.
+
+- **Baseline:** Framework `db59305`; Governance `9b17787` → `a28c9b7`, Ifx `3bd2b50` → `df1f7d0`, Agentic `1b63e2a` → `164508a`. Commit `41fa6dc`. `framework drift` reports no drift and `framework validate` reports `structure: valid`.
+- **Requalification:** required by the upgrade receipt; waived for this repository by the CEO on 2026-12-07, so recorded as waived, not performed.
+- **Design caveat:** the design documents now trail Governance `a28c9b7` as well as `9b17787`; ADR-033, ADR-035 and ADR-036 must be re-resolved against the current text before the section 9 approvals.
+- **UI intake:** registered [UI look and feel requirements](../business/requirements/ui-look-and-feel.md) (UI-FR-001 to UI-FR-005, draft acceptance UI-AC-01 to UI-AC-09), proposed ADR-039 and the draft [UI plan](ui-look-and-feel-plan.md). CEO decisions: Fluent UI Blazor and Fluent 2 tokens for MAUI, two supplied PNG card decks (Heritage, Midnight), card games first. The gate stays `ready`; no UI code is authorized.
+- **Records:** written without a Scribe receipt under the CEO waiver of 2026-12-07.
 
 ## Baseline upgrade and framework validation (2026-12-11)
 

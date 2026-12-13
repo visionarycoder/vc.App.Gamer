@@ -3,8 +3,8 @@ title: Gamer architecture decisions
 address: suite/design/decisions
 owner: agent/sa
 status: draft
-version: 0.3.0
-last_updated: 2026-12-07
+version: 0.5.0
+last_updated: 2026-12-13
 tags: [gamer, design, adr]
 ---
 
