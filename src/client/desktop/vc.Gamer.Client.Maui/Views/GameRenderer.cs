@@ -37,6 +37,13 @@ public abstract class GameRenderer
             AutomationId = control.Key,
         };
         SemanticProperties.SetDescription(button, control.Name);
+        if (control.Key?.StartsWith("card|", StringComparison.Ordinal) == true && DeckImages.Face(control.Text) is { } face)
+        {
+            button.Text = string.Empty;
+            button.ImageSource = face;
+            button.Padding = 0;
+        }
+
         if (size > 0)
         {
             button.WidthRequest = size;

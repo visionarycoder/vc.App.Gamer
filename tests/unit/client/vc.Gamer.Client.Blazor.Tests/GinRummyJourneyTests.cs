@@ -1,3 +1,4 @@
+using vc.Gamer.Client.Blazor;
 using Bunit;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,6 +17,7 @@ public sealed class GinRummyJourneyTests : BunitContext
     public GinRummyJourneyTests()
     {
         Services.AddGamer();
+        Services.AddGamerWebClient();
         JSInterop.Mode = JSRuntimeMode.Loose;
     }
 

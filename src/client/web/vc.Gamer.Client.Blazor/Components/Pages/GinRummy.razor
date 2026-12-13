@@ -46,7 +46,7 @@ else
                         <button type="button" class="card @RedClass(card) @(isSelected ? "selected" : null) @(entry.InMeld ? "melded" : null)"
                                 aria-pressed="@(isSelected ? "true" : "false")"
                                 aria-label="@($"{card.Name}, {(entry.InMeld ? "in a meld" : "deadwood")}")"
-                                @onclick="() => Choose(card)">@card.Label</button>
+                                @onclick="() => Choose(card)"><CardFace Label="@card.Label" /></button>
                     }
                 </div>
                 @if (view.Stage == GinSessionStage.Discard)

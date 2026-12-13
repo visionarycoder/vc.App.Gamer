@@ -1,0 +1,280 @@
+{
+  "cards": [
+    {
+      "rank": "A",
+      "suit": "spades",
+      "file": "spades-a.png"
+    },
+    {
+      "rank": "2",
+      "suit": "spades",
+      "file": "spades-2.png"
+    },
+    {
+      "rank": "3",
+      "suit": "spades",
+      "file": "spades-3.png"
+    },
+    {
+      "rank": "4",
+      "suit": "spades",
+      "file": "spades-4.png"
+    },
+    {
+      "rank": "5",
+      "suit": "spades",
+      "file": "spades-5.png"
+    },
+    {
+      "rank": "6",
+      "suit": "spades",
+      "file": "spades-6.png"
+    },
+    {
+      "rank": "7",
+      "suit": "spades",
+      "file": "spades-7.png"
+    },
+    {
+      "rank": "8",
+      "suit": "spades",
+      "file": "spades-8.png"
+    },
+    {
+      "rank": "9",
+      "suit": "spades",
+      "file": "spades-9.png"
+    },
+    {
+      "rank": "10",
+      "suit": "spades",
+      "file": "spades-10.png"
+    },
+    {
+      "rank": "J",
+      "suit": "spades",
+      "file": "spades-j.png"
+    },
+    {
+      "rank": "Q",
+      "suit": "spades",
+      "file": "spades-q.png"
+    },
+    {
+      "rank": "K",
+      "suit": "spades",
+      "file": "spades-k.png"
+    },
+    {
+      "rank": "A",
+      "suit": "hearts",
+      "file": "hearts-a.png"
+    },
+    {
+      "rank": "2",
+      "suit": "hearts",
+      "file": "hearts-2.png"
+    },
+    {
+      "rank": "3",
+      "suit": "hearts",
+      "file": "hearts-3.png"
+    },
+    {
+      "rank": "4",
+      "suit": "hearts",
+      "file": "hearts-4.png"
+    },
+    {
+      "rank": "5",
+      "suit": "hearts",
+      "file": "hearts-5.png"
+    },
+    {
+      "rank": "6",
+      "suit": "hearts",
+      "file": "hearts-6.png"
+    },
+    {
+      "rank": "7",
+      "suit": "hearts",
+      "file": "hearts-7.png"
+    },
+    {
+      "rank": "8",
+      "suit": "hearts",
+      "file": "hearts-8.png"
+    },
+    {
+      "rank": "9",
+      "suit": "hearts",
+      "file": "hearts-9.png"
+    },
+    {
+      "rank": "10",
+      "suit": "hearts",
+      "file": "hearts-10.png"
+    },
+    {
+      "rank": "J",
+      "suit": "hearts",
+      "file": "hearts-j.png"
+    },
+    {
+      "rank": "Q",
+      "suit": "hearts",
+      "file": "hearts-q.png"
+    },
+    {
+      "rank": "K",
+      "suit": "hearts",
+      "file": "hearts-k.png"
+    },
+    {
+      "rank": "A",
+      "suit": "clubs",
+      "file": "clubs-a.png"
+    },
+    {
+      "rank": "2",
+      "suit": "clubs",
+      "file": "clubs-2.png"
+    },
+    {
+      "rank": "3",
+      "suit": "clubs",
+      "file": "clubs-3.png"
+    },
+    {
+      "rank": "4",
+      "suit": "clubs",
+      "file": "clubs-4.png"
+    },
+    {
+      "rank": "5",
+      "suit": "clubs",
+      "file": "clubs-5.png"
+    },
+    {
+      "rank": "6",
+      "suit": "clubs",
+      "file": "clubs-6.png"
+    },
+    {
+      "rank": "7",
+      "suit": "clubs",
+      "file": "clubs-7.png"
+    },
+    {
+      "rank": "8",
+      "suit": "clubs",
+      "file": "clubs-8.png"
+    },
+    {
+      "rank": "9",
+      "suit": "clubs",
+      "file": "clubs-9.png"
+    },
+    {
+      "rank": "10",
+      "suit": "clubs",
+      "file": "clubs-10.png"
+    },
+    {
+      "rank": "J",
+      "suit": "clubs",
+      "file": "clubs-j.png"
+    },
+    {
+      "rank": "Q",
+      "suit": "clubs",
+      "file": "clubs-q.png"
+    },
+    {
+      "rank": "K",
+      "suit": "clubs",
+      "file": "clubs-k.png"
+    },
+    {
+      "rank": "A",
+      "suit": "diamonds",
+      "file": "diamonds-a.png"
+    },
+    {
+      "rank": "2",
+      "suit": "diamonds",
+      "file": "diamonds-2.png"
+    },
+    {
+      "rank": "3",
+      "suit": "diamonds",
+      "file": "diamonds-3.png"
+    },
+    {
+      "rank": "4",
+      "suit": "diamonds",
+      "file": "diamonds-4.png"
+    },
+    {
+      "rank": "5",
+      "suit": "diamonds",
+      "file": "diamonds-5.png"
+    },
+    {
+      "rank": "6",
+      "suit": "diamonds",
+      "file": "diamonds-6.png"
+    },
+    {
+      "rank": "7",
+      "suit": "diamonds",
+      "file": "diamonds-7.png"
+    },
+    {
+      "rank": "8",
+      "suit": "diamonds",
+      "file": "diamonds-8.png"
+    },
+    {
+      "rank": "9",
+      "suit": "diamonds",
+      "file": "diamonds-9.png"
+    },
+    {
+      "rank": "10",
+      "suit": "diamonds",
+      "file": "diamonds-10.png"
+    },
+    {
+      "rank": "J",
+      "suit": "diamonds",
+      "file": "diamonds-j.png"
+    },
+    {
+      "rank": "Q",
+      "suit": "diamonds",
+      "file": "diamonds-q.png"
+    },
+    {
+      "rank": "K",
+      "suit": "diamonds",
+      "file": "diamonds-k.png"
+    }
+  ],
+  "width": 480,
+  "height": 672,
+  "decks": [
+    {
+      "name": "Heritage",
+      "back": "back.png",
+      "id": "heritage",
+      "directory": "heritage"
+    },
+    {
+      "name": "Midnight",
+      "back": "back.png",
+      "id": "midnight",
+      "directory": "midnight"
+    }
+  ]
+}

@@ -27,6 +27,14 @@ public sealed class FiveCardStudRenderer(FiveCardStudViewModel model) : GameRend
         SemanticProperties.SetDescription(row, $"{heading} cards");
         foreach (PresentedControl card in cards)
         {
+            if (DeckImages.Face(card.Text) is { } face)
+            {
+                Image image = new() { Source = face, HeightRequest = 101, BackgroundColor = won ? Color.FromArgb("#FFE680") : Colors.Transparent };
+                SemanticProperties.SetDescription(image, card.Name);
+                row.Add(image);
+                continue;
+            }
+
             Label label = Text(card, 24);
             label.BackgroundColor = won ? Color.FromArgb("#FFE680") : Color.FromArgb("#F2F2F2");
             label.Padding = new Thickness(10, 8);

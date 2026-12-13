@@ -1,3 +1,4 @@
+using vc.Gamer.Client.Blazor;
 using Bunit;
 using Microsoft.Extensions.DependencyInjection;
 using vc.Gamer.Client.Blazor.Components.Pages;
@@ -14,6 +15,7 @@ public sealed class FiveCardStudJourneyTests : BunitContext
     public FiveCardStudJourneyTests()
     {
         Services.AddGamer();
+        Services.AddGamerWebClient();
         Services.AddSingleton<IRandomnessUtil>(new FixtureRandomnessUtil([.. Enumerable.Range(0, 52)]));
         JSInterop.Mode = JSRuntimeMode.Loose;
     }
@@ -77,6 +79,7 @@ public sealed class FiveCardStudJourneyTests : BunitContext
     {
         using var context = new BunitContext();
         context.JSInterop.Mode = JSRuntimeMode.Loose;
+        context.Services.AddGamerWebClient();
         context.Services.AddSingleton<IGameSessionManager>(new TieManager());
         IRenderedComponent<FiveCardStud> page = context.Render<FiveCardStud>();
         page.Find("button.action").Click();

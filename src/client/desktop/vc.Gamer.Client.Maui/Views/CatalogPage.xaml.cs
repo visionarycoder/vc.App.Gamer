@@ -13,6 +13,15 @@ public partial class CatalogPage : ContentPage
         this.services = services;
         model = new CatalogViewModel(catalog, [.. GameScreens.All.Select(screen => screen.Key)]);
         InitializeComponent();
+        DeckPicker.ItemsSource = DeckImages.Decks.Select(deck => deck.Name).ToList();
+        DeckPicker.SelectedIndex = Math.Max(0, DeckImages.Decks.ToList().FindIndex(deck => deck.Key == DeckImages.Key));
+        DeckPicker.SelectedIndexChanged += (_, _) =>
+        {
+            if (DeckPicker.SelectedIndex >= 0)
+            {
+                DeckImages.Key = DeckImages.Decks[DeckPicker.SelectedIndex].Key;
+            }
+        };
     }
 
     protected override async void OnAppearing()

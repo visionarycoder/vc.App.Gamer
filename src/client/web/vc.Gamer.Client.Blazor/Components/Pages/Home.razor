@@ -14,6 +14,7 @@ else if (entries is null)
 }
 else
 {
+    <DeckPicker />
     @foreach (IGrouping<GameCategory, CatalogEntry> group in entries.GroupBy(entry => entry.Category))
     {
         <section aria-labelledby="category-@group.Key">

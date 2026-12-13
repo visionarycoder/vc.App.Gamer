@@ -92,7 +92,14 @@ else
             int position = i;
             if (!card.FaceUp)
             {
-                builder.AddMarkupContent(3, "<span class=\"sol-card sol-down\" aria-label=\"Face-down card\">&#9618;</span>");
+                builder.OpenElement(3, "span");
+                builder.AddAttribute(4, "class", "sol-card sol-down");
+                builder.AddAttribute(5, "aria-label", "Face-down card");
+                builder.OpenComponent<CardFace>(6);
+                builder.AddComponentParameter(7, nameof(CardFace.Label), "\u2592");
+                builder.AddComponentParameter(8, nameof(CardFace.FaceDown), true);
+                builder.CloseComponent();
+                builder.CloseElement();
                 continue;
             }
 
@@ -113,7 +120,9 @@ else
         builder.AddAttribute(3, "aria-label", $"{card.Name}, {pileName}" + (selected ? ", selected" : null));
         builder.AddAttribute(4, "aria-pressed", selected ? "true" : "false");
         builder.AddAttribute(5, "onclick", EventCallback.Factory.Create(this, () => ChooseAsync(pile, runLength)));
-        builder.AddContent(6, card.Label);
+        builder.OpenComponent<CardFace>(6);
+        builder.AddComponentParameter(7, nameof(CardFace.Label), card.Label);
+        builder.CloseComponent();
         builder.CloseElement();
     };
 

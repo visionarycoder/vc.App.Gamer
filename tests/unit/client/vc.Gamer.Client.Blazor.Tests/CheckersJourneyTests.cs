@@ -1,3 +1,4 @@
+using vc.Gamer.Client.Blazor;
 using AngleSharp.Dom;
 using Bunit;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,6 +12,7 @@ public sealed class CheckersJourneyTests : BunitContext
     public CheckersJourneyTests()
     {
         Services.AddGamer();
+        Services.AddGamerWebClient();
         JSInterop.Mode = JSRuntimeMode.Loose;
     }
 

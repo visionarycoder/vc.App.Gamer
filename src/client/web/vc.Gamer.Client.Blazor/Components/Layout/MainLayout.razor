@@ -1,6 +1,7 @@
 @inherits LayoutComponentBase
 
 @inject IThemeService Themes
+@inject DeckPreference Deck
 
 <FluentProviders>
     <FluentLayout>
@@ -25,5 +26,13 @@
 </FluentProviders>
 
 @code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await Deck.LoadAsync();
+        }
+    }
+
     private Task SwitchThemeAsync() => Themes.SwitchThemeAsync();
 }

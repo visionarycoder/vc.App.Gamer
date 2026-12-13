@@ -1,4 +1,4 @@
-using Microsoft.FluentUI.AspNetCore.Components;
+using vc.Gamer.Client.Blazor;
 using AngleSharp.Dom;
 using Bunit;
 using Microsoft.AspNetCore.Components;
@@ -13,7 +13,7 @@ public sealed class TicTacToeJourneyTests : BunitContext
     public TicTacToeJourneyTests()
     {
         Services.AddGamer();
-        Services.AddFluentUIComponents();
+        Services.AddGamerWebClient();
         JSInterop.Mode = JSRuntimeMode.Loose;
     }
 

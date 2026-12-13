@@ -1,0 +1,23 @@
+@inject DeckPreference Deck
+@implements IDisposable
+
+<div class="deck-picker">
+    <label for="deck-select">Card deck</label>
+    <select id="deck-select" value="@Deck.Key" @onchange="OnSelected">
+        @foreach ((string key, string name) in DeckPreference.Decks)
+        {
+            <option value="@key">@name</option>
+        }
+    </select>
+    <img class="deck-preview" src="@Deck.BackUrl" alt="" />
+</div>
+
+@code {
+    protected override void OnInitialized() => Deck.Changed += OnChanged;
+
+    private void OnChanged() => _ = InvokeAsync(StateHasChanged);
+
+    private Task OnSelected(ChangeEventArgs args) => Deck.SelectAsync(args.Value?.ToString() ?? DeckPreference.DefaultDeck);
+
+    public void Dispose() => Deck.Changed -= OnChanged;
+}

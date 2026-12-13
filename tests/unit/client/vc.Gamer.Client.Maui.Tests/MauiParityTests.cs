@@ -1,3 +1,4 @@
+using vc.Gamer.Client.Blazor;
 using AngleSharp.Dom;
 using Bunit;
 using Microsoft.AspNetCore.Components;
@@ -20,6 +21,7 @@ public sealed class MauiParityTests : BunitContext
     public MauiParityTests()
     {
         Services.AddGamer();
+        Services.AddGamerWebClient();
         Services.AddSingleton<IRandomnessUtil>(new FixtureRandomnessUtil(Identity));
         JSInterop.Mode = JSRuntimeMode.Loose;
     }

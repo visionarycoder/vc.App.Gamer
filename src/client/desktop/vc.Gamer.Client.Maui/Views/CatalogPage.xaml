@@ -6,6 +6,7 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="12">
             <Label Text="Gamer" FontSize="32" FontAttributes="Bold" SemanticProperties.HeadingLevel="Level1" />
+            <Picker x:Name="DeckPicker" Title="Card deck" AutomationId="deck-picker" SemanticProperties.Description="Card deck" HorizontalOptions="Start" WidthRequest="220" />
             <Label x:Name="MessageLabel" Text="Loading games…" AutomationId="catalog-message" />
             <VerticalStackLayout x:Name="Groups" Spacing="12" />
         </VerticalStackLayout>

@@ -1,0 +1,21 @@
+@implements IDisposable
+@inject DeckPreference Deck
+
+@* The face is a background image; the short label stays in the DOM for assistive technology and tests but is not drawn over the art. *@
+<span class="card-face @(url is null ? "card-face-text" : null)" style="@(url is null ? null : $"background-image:url('{url}')")">@Label</span>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = "";
+
+    [Parameter]
+    public bool FaceDown { get; set; }
+
+    private string? url => FaceDown ? Deck.BackUrl : Deck.FaceUrl(Label);
+
+    protected override void OnInitialized() => Deck.Changed += OnChanged;
+
+    private void OnChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Deck.Changed -= OnChanged;
+}

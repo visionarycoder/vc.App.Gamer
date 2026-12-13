@@ -1,3 +1,4 @@
+using vc.Gamer.Client.Blazor;
 using Bunit;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,6 +16,7 @@ public sealed class SolitaireJourneyTests : BunitContext
     public SolitaireJourneyTests()
     {
         Services.AddGamer();
+        Services.AddGamerWebClient();
         Services.AddSingleton<IRandomnessUtil>(new FixtureRandomnessUtil([.. Enumerable.Range(0, 52)]));
         JSInterop.Mode = JSRuntimeMode.Loose;
     }
