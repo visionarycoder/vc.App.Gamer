@@ -10,7 +10,11 @@
                     AutomationId="back"
                     HorizontalOptions="Start"
                     SemanticProperties.Description="Back to all games"
-                    Clicked="OnBackClicked" />
+                    Clicked="OnBackClicked">
+                <Button.ImageSource>
+                    <FontImageSource FontFamily="FluentIcons" Glyph="&#xF15C;" Color="{DynamicResource OnAccentColor}" Size="20" />
+                </Button.ImageSource>
+            </Button>
             <Label x:Name="TitleLabel" FontSize="28" FontAttributes="Bold" SemanticProperties.HeadingLevel="Level1" />
             <VerticalStackLayout x:Name="StartPanel" Spacing="10">
                 <Label x:Name="IntroLabel" />
@@ -18,7 +22,7 @@
             </VerticalStackLayout>
             <VerticalStackLayout x:Name="PlayPanel" Spacing="10" IsVisible="False">
                 <Label x:Name="StatusLabel" AutomationId="status" FontSize="18" />
-                <Label x:Name="RejectionLabel" AutomationId="rejection" TextColor="{StaticResource AlertColor}" />
+                <Label x:Name="RejectionLabel" AutomationId="rejection" TextColor="{DynamicResource AlertColor}" />
                 <ContentView x:Name="Body" />
             </VerticalStackLayout>
         </VerticalStackLayout>

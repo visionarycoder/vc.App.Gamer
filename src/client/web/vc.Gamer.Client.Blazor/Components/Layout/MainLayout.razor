@@ -1,5 +1,29 @@
 @inherits LayoutComponentBase
 
-<main>
-    @Body
-</main>
+@inject IThemeService Themes
+
+<FluentProviders>
+    <FluentLayout>
+        <FluentLayoutItem Area="LayoutArea.Header">
+            <a class="app-title" href="/" aria-label="Gamer, back to the game list">
+                <FluentIcon Value="@(new Icons.Regular.Size24.Games())" />
+                <FluentText Weight="TextWeight.Bold" Size="TextSize.Size600">Gamer</FluentText>
+            </a>
+            <FluentSpacer />
+            <FluentButton Appearance="ButtonAppearance.Subtle"
+                          IconStart="@(new Icons.Regular.Size20.WeatherMoon())"
+                          Title="Switch between light and dark theme"
+                          aria-label="Switch between light and dark theme"
+                          OnClick="SwitchThemeAsync" />
+        </FluentLayoutItem>
+        <FluentLayoutItem Area="LayoutArea.Content" Class="main">
+            <main class="content">
+                @Body
+            </main>
+        </FluentLayoutItem>
+    </FluentLayout>
+</FluentProviders>
+
+@code {
+    private Task SwitchThemeAsync() => Themes.SwitchThemeAsync();
+}

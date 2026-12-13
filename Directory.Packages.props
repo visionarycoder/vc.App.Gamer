@@ -17,6 +17,8 @@
     <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
+    <PackageVersion Include="Microsoft.FluentUI.AspNetCore.Components" Version="5.1.0" />
+    <PackageVersion Include="Microsoft.FluentUI.AspNetCore.Components.Icons" Version="5.1.0" />
     <PackageVersion Include="bunit" Version="2.15.2" />
     <PackageVersion Include="vc.Ifx" Version="0.5.2" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />

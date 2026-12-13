@@ -41,7 +41,7 @@ public partial class CatalogPage : ContentPage
             {
                 if (item.IsPlayable)
                 {
-                    Button button = new() { Text = item.Name, AutomationId = $"game-{item.GameKey}", HorizontalOptions = LayoutOptions.Start };
+                    Button button = new() { Text = item.Name, AutomationId = $"game-{item.GameKey}", HorizontalOptions = LayoutOptions.Start, ImageSource = FluentIcons.Image(FluentIcons.Games) };
                     SemanticProperties.SetDescription(button, item.Name);
                     button.Clicked += async (_, _) => await OpenAsync(item.GameKey);
                     section.Add(button);

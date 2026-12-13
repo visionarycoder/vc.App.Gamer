@@ -3,7 +3,7 @@ title: Gamer work status
 address: suite/plan/status
 owner: agent/pm
 status: draft
-version: 0.7.10
+version: 0.7.11
 last_updated: 2026-12-13
 tags: [gamer, plan, status, work-board]
 ---
@@ -30,7 +30,7 @@ The CEO authorized the launch and restart in session.
 | Ontology | Draft, awaiting PO approval and CEO confirmation |
 | Gate | `planned` (2026-12-13): CEO approved items 1 to 4 of plan section 9; implementation may begin with C2-00 |
 | Design | Draft system design, interactions, decisions and validation (SA, 0.4.0, rechecked against Governance a829ee5; ADR-033, 035 and 036 conflict with or only conditionally meet Governance and need CEO decision), draft [[verification-design|verification design]] (TA, 0.4.0). See [[README|design]]. Not approved; earlier approvals reset |
-| Plan | [[project-plan|Project plan]] 0.5.6, approved by the CEO (visionarycoder) 2026-12-13. Section 9 items 1 to 5 done (EA technology confirmed; `vc.Ifx` 0.5.2 from upstream df1f7d0 in the local feed, sha256 8958DCE1…0809). Items 6, 8, 9, 10 and 12 closed 2026-12-13; item 7 (security review) approved 2026-12-13 with conditions for C2-1; item 11 (Windows runner) before C2-6. Nothing blocks C2-00. C2-00 done 2026-12-13: empty suite-local Ifx `src/ifx/vc.Gamer.Ifx` with the VT-S-05 content scan (`tests/unit/ifx`). C2-0 done 2026-12-13: per-game engine contracts stay in the Engine families, the Manager owns private adapters, no upward references, VT-F tests in `LayeringTests`; all tests pass. Next: C2-1 (theme and icons) |
+| Plan | [[project-plan|Project plan]] 0.5.6, approved by the CEO (visionarycoder) 2026-12-13. Section 9 items 1 to 5 done (EA technology confirmed; `vc.Ifx` 0.5.2 from upstream df1f7d0 in the local feed, sha256 8958DCE1…0809). Items 6, 8, 9, 10 and 12 closed 2026-12-13; item 7 (security review) approved 2026-12-13 with conditions for C2-1; item 11 (Windows runner) before C2-6. Nothing blocks C2-00. C2-00 done 2026-12-13: empty suite-local Ifx `src/ifx/vc.Gamer.Ifx` with the VT-S-05 content scan (`tests/unit/ifx`). C2-0 done 2026-12-13: per-game engine contracts stay in the Engine families, the Manager owns private adapters, no upward references, VT-F tests in `LayeringTests`; all tests pass. C2-1 done 2026-12-13: Fluent UI Blazor 5.1.0 with theme switch and icons in the Blazor client; Fluent 2 token dictionary (light and dark) and the Fluent System Icons font in the MAUI client; provenance in `docs/design/third-party-components.md`. Next: C2-2 (card decks) |
 
 ## Framework resync and UI intake (2026-12-13)
 

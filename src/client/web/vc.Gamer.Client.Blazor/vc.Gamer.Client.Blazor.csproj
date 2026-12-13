@@ -1,6 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.FluentUI.AspNetCore.Components" />
+    <PackageReference Include="Microsoft.FluentUI.AspNetCore.Components.Icons" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\..\component\manager\catalog\vc.Gamer.Manager.Catalog.Contract\vc.Gamer.Manager.Catalog.Contract.csproj" />
     <ProjectReference Include="..\..\..\component\manager\gamesession\vc.Gamer.Manager.GameSession.Contract\vc.Gamer.Manager.GameSession.Contract.csproj" />
     <ProjectReference Include="..\..\..\hosting\vc.Gamer.Hosting.Composition\vc.Gamer.Hosting.Composition.csproj" />

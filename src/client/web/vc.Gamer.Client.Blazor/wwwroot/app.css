@@ -35,3 +35,6 @@ table { border-collapse: separate; border-spacing: 0.5rem; }
 .checkers-board .square.black { color: #fff; background: #111; border: 4px solid #fff; }
 .checkers-board .square.selected { outline: 4px solid #ffd400; outline-offset: -8px; }
 .checkers-board .square.destination { outline: 4px dashed #00e0a0; outline-offset: -8px; }
+
+.app-title { display: inline-flex; align-items: center; gap: 0.5rem; color: inherit; text-decoration: none; }
+.content { padding: 1rem 2rem; }

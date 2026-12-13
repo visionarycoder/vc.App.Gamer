@@ -2,7 +2,7 @@
 @inject ICatalogManager Catalog
 
 <PageTitle>Gamer</PageTitle>
-<h1>Gamer</h1>
+<FluentText Typo="Typography.PageTitle" Tag="h1">Gamer</FluentText>
 
 @if (failed)
 {
@@ -24,7 +24,7 @@ else
                     <li>
                         @if (entry.Availability == GameAvailability.Available && Screens.TryGetValue(entry.GameKey, out string? route))
                         {
-                            <a href="@route">@entry.Name</a>
+                            <a href="@route"><FluentIcon Value="@(new Icons.Regular.Size20.Games())" />@entry.Name</a>
                         }
                         else
                         {
