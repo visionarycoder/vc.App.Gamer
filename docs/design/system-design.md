@@ -3,8 +3,8 @@ title: Gamer system design
 address: suite/design/system-design
 owner: agent/sa
 status: draft
-version: 0.3.0
-last_updated: 2026-12-07
+version: 0.6.0
+last_updated: 2026-12-13
 tags: [gamer, design, system-design, vbd]
 ---
 
@@ -13,6 +13,8 @@ tags: [gamer, design, system-design, vbd]
 SA System Design for the seven-game Gamer suite, following the pinned Governance method (`method/system-design`: requirements-analysis, volatility-analysis, decomposition, structure, composition, design-validation) and the implementation standards `architecture-and-vbd-boundaries`, `contracts-and-public-surface`, `solution-and-project-organization` and `util-components`. Draft. The CEO waived independent SA approval and acts as Scribe and auditor for this repository ([[status|status]]); no Scribe receipt exists.
 
 **Revision 0.5.0 (CEO-directed refactor, ADR-038) supersedes the per-game decomposition of ADR-023 and the generic-Manager baseline of ADR-033 where they differ.** The Manager capability is one GameSession Manager for every game; the six Engines are grouped into the families Engine.BoardGames and Engine.CardGames; the common engine port IGameEngine is owned by Manager.GameSession.Contract; and every component sits in a capability folder (src/component/<type>/<capability>/<project>). Sections below that name Manager.Session, per-game Managers or the old paths are historical; ADR-038 and [[../plan/gamesession-refactor-plan|the refactor plan]] are authoritative. The Governance a829ee5 conflict for the engine port is an open item to escalate upstream; no approval or evidence record exists and the host remains unqualified.
+
+**Revision 0.6.0 (2026-12-13) applies Governance a28c9b7 and the UI and Backgammon intake.** The CEO accepted [[decisions|ADR-040]]: each Engine family owns its public contract (Option B), the suite-local Ifx stays empty (ADR-033 as a Manager-owned port, ADR-035 and the Ifx part of ADR-036 are rejected), and the Manager normalizes the families behind a private adapter. The statement above that `IGameEngine` is owned by `Manager.GameSession.Contract` is superseded by section 10. Section 10 also adds the presentation, deck and board art, rules and how-to-play (ADR-039) and the later Backgammon phase. Sections 5.0 to 5.5 keep their historical wording and are authoritative only where section 10 does not change them.
 
 **Revision 0.2.0 applies the CEO ruling of 2026-12-07:** each component owns its own contracts and its own objects. God-objects and global or shared contracts are banned. Revision 0.1.0 had a suite-local Ifx (`Ifx.Games`, `Ifx.Cards`, `Ifx.Grids`, `Ifx.Responses`) and a common `IGameRules` contract; both are removed (ADR-022 to ADR-029 supersede ADR-001, 003 to 008, 017, 019, 020 as marked in [[decisions|decisions]]).
 
@@ -460,3 +462,40 @@ Proposed by the SA for EA and PO confirmation (inventory U-1). Measures are veri
 ## 9. Impacted components and downstream information
 
 Impacted components: all new. The PM needs: the component list (section 4.1), contract publication order per component (the suite-local Ifx declarations first, since every Engine implements them; then each component publishes its own contract before its service, and a consumer waits only for the contracts it calls: Engine and Access and Util contracts, then the Manager that calls them, then the clients), and the open items in [[validation|validation]]. Delivery order is in the [[project-plan|project plan]]. Test Architect impact: contract tests per owning component, fixture permutations, perft, the parity harness comparing each client with its Manager's session view, keyboard and screen-reader scenarios per client.
+
+## 10. Revision 0.6.0 design changes (2026-12-13)
+
+Authoritative over sections 4 to 6 where they differ. Source: [[decisions|ADR-038 to ADR-040]], [[../business/requirements/ui-look-and-feel|UI requirements]], [[../business/requirements/backgammon|Backgammon requirements]]. Draft; CEO approval pending.
+
+### 10.1 Engine port ownership (ADR-040, Option B)
+
+| Item | Design |
+| --- | --- |
+| Owning components | `Engine.BoardGames` owns the board-game engine port in `Engine.BoardGames.Contract`. `Engine.CardGames` owns the card-game engine port in `Engine.CardGames.Contract`. Each family states one shared volatility and why its games can substitute for one another (the lifecycle and action shape of that family); the two families are kept distinct because their rules, hidden information and arrangement needs change independently |
+| Manager | `Manager.GameSession.Service` calls each family through its own contract and normalizes the results behind a private adapter into the client-facing session view and action types in `Manager.GameSession.Contract`. Engine contract ownership is unchanged by the adapter |
+| Dependencies | The upward reference from `Engine.*.Service` to `Manager.GameSession.Contract` is removed. Engines reference only their own family contract and `vc.Ifx`. `IGameEngine` is removed from `Manager.GameSession.Contract` |
+| Ifx | The suite-local Ifx is not created. ADR-035 (`Pile`) is rejected: each Engine keeps its own pile type and the duplication is intentional because the rules change independently (`decomposition`). ADR-036 is rejected in Ifx form: parameters are constants in the Engine; `Access.Catalog` publishes tunable parameters only when wanted (F-3) |
+| Client references | Clients reference `Manager.GameSession.Contract` and `Manager.Catalog.Contract` only (ADR-027, ADR-038). Conflict C-8 is resolved: no Client-to-Engine type reference exists |
+| Impact | `IGameEngine` moves into two family contracts; the adapter is new code in `Manager.GameSession.Service`; the architecture and contract tests change. This is construction work and needs the `planned` gate |
+
+### 10.2 Presentation (ADR-039; UI-FR-001 to 006)
+
+Presentation is client-owned (ADR-027); there is no shared presentation project. Each client has its own implementation of the same design.
+
+| Concern | Owner and design |
+| --- | --- |
+| Fluent 2 theme and icons | Per client: Fluent UI Blazor in Blazor; a Fluent 2 token `ResourceDictionary` and the Fluent System Icons font in MAUI. Tokens cover colour, type, spacing, elevation and motion, with light, dark and high-contrast themes. Every icon has an accessible name equal to its label |
+| Art assets | Card decks, boards, piece sets, backgammon checkers, dice and cube faces, each in Heritage and Midnight, are static assets vendored under each client with a provenance record (AI-generated). Manifests (`deck`, `board`, `pieces`) give geometry so the clients draw pieces over boards. None are fetched at run time. The selected deck and theme is a client preference persisted by the client; it never reaches an Engine or the Manager |
+| Card and board interaction | Select or drag, legal targets, deal, draw and move animation, reduced-motion support. Legal targets and rejection reasons come from the Engine's view through the Manager; clients never compute rules |
+| Rules and how-to-play (UI-FR-006) | Rules text ("how the game works") is business content held in `Access.Catalog`, read through `Manager.Catalog.Contract` (a rules and help section per game, with the existing game row), so both clients show identical words. Controls text and coach marks ("how it is played") name client interactions and are owned by each client. The first-play flag is a client preference. Engines are not involved |
+| Parity | SHELL-AC-07 pattern extends to deck, theme, help text and coach-mark state; the harness compares each client with the Manager's views and the Catalog's text |
+
+### 10.3 Backgammon (later phase)
+
+Backgammon is a later construction phase (CEO 2026-12-13). Design intent, to be refined when the phase starts: a new Engine inside the `Engine.BoardGames` family (subject to the family substitutability statement in 10.1, which the SA must confirm because Backgammon adds dice, a bar and a doubling cube); dice come from `Util.Randomness` through the Manager like arrangements, so tests can fix the rolls; the doubling cube, gammon and backgammon scoring are Engine rules (BG-BR-007, BG-BR-010); a catalog row and help text; client screens using the supplied art. No existing contract changes (Q-12). Volatility, ontology entries and the Engine contract are not designed yet.
+
+### 10.4 Open items
+
+- CEO approval of this revision; the ontology, verification design and plan also need updating for ADR-040, UI-FR-006 and Backgammon before the four approvals are requested.
+- The Ifx artifact record (version, source revision, digest) for `vc.Ifx` 0.5.1 and the local package feed `ifx-local` is an EA action.
+- Q-03 timing targets cover animation and drag responsiveness only once the UI increments define them (TA).

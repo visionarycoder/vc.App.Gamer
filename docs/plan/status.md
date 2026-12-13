@@ -3,7 +3,7 @@ title: Gamer work status
 address: suite/plan/status
 owner: agent/pm
 status: draft
-version: 0.7.4
+version: 0.7.5
 last_updated: 2026-12-13
 tags: [gamer, plan, status, work-board]
 ---
@@ -151,3 +151,5 @@ The gate stays `ready` (discovery and scheduling only) until the CEO records the
 - 2026-12-13: CEO decided Backgammon scope: doubling cube and gammon scoring included, two humans only; checkers, dice, cube and board art supplied (ChatGPT-generated).
 
 - 2026-12-13: CEO added a rules and how-to-play requirement for all games (UI-FR-006, chosen: help page plus first-play coach marks in one increment, UI-7) and scheduled Backgammon as a later new-requirement construction phase.
+
+- 2026-12-13: System design revised to 0.6.0 (section 10: engine-family contracts per ADR-040, presentation and art, rules and how-to-play, Backgammon later). Ontology, verification design and plan still to be updated before the four approvals.
