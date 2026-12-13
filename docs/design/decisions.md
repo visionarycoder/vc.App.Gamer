@@ -3,7 +3,7 @@ title: Gamer architecture decisions
 address: suite/design/decisions
 owner: agent/sa
 status: draft
-version: 0.6.4
+version: 0.6.5
 last_updated: 2026-12-13
 tags: [gamer, design, adr]
 ---
@@ -401,7 +401,7 @@ Recommendation: **(b)** when tunable parameters are wanted, otherwise **(c)** un
 
 ### Consequences if the CEO adopts B, (b) and (b) or (c)
 
-- The suite-local Ifx is empty and is not created; the suite consumes only `vc.Ifx` (ADR-030, ADR-034). ADR-033, ADR-035 and the Ifx part of ADR-036 become rejected; ADR-038 is amended by Decision 1.
+- The suite-local Ifx receives none of the three candidates. **Superseded in part by the CEO on 2026-12-13:** the suite-local Ifx is still created, empty of business content, as a default part of the system design once the initial design is complete (system design 10.5); the universal `vc.Ifx` is read-only (ADR-030, ADR-034). ADR-033, ADR-035 and the Ifx part of ADR-036 become rejected; ADR-038 is amended by Decision 1.
 - Follow-up work, none started: move the engine port into the two family contracts, add the Manager adapter and update the architecture test and the contract tests. This needs the `planned` gate.
 - **Ifx artifact record:** Governance expects the consumed artifact version, source revision and digest to be recorded (exact document not yet cited; verify before relying on this). The suite uses `vc.Ifx` 0.5.1 from a local feed (`nuget.config`, `ifx-local`, an absolute machine path) packed from pinned source `df1f7d0`; no digest is recorded yet. This is an EA action and is open.
 

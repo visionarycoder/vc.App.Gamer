@@ -3,7 +3,7 @@ title: Gamer system design
 address: suite/design/system-design
 owner: agent/sa
 status: draft
-version: 0.6.1
+version: 0.6.2
 last_updated: 2026-12-13
 tags: [gamer, design, system-design, vbd]
 ---
@@ -474,7 +474,7 @@ Authoritative over sections 4 to 6 where they differ. Source: [[decisions|ADR-03
 | Owning components | `Engine.BoardGames` owns the board-game engine port in `Engine.BoardGames.Contract`. `Engine.CardGames` owns the card-game engine port in `Engine.CardGames.Contract`. Each family states one shared volatility and why its games can substitute for one another (the lifecycle and action shape of that family); the two families are kept distinct because their rules, hidden information and arrangement needs change independently |
 | Manager | `Manager.GameSession.Service` calls each family through its own contract and normalizes the results behind a private adapter into the client-facing session view and action types in `Manager.GameSession.Contract`. Engine contract ownership is unchanged by the adapter |
 | Dependencies | The upward reference from `Engine.*.Service` to `Manager.GameSession.Contract` is removed. Engines reference only their own family contract and `vc.Ifx`. `IGameEngine` is removed from `Manager.GameSession.Contract` |
-| Ifx | The suite-local Ifx is not created. ADR-035 (`Pile`) is rejected: each Engine keeps its own pile type and the duplication is intentional because the rules change independently (`decomposition`). ADR-036 is rejected in Ifx form: parameters are constants in the Engine; `Access.Catalog` publishes tunable parameters only when wanted (F-3) |
+| Ifx | The suite-local Ifx is a standing part of the system design by default (CEO, 2026-12-13, section 10.5); ADR-040 only decides that the three earlier candidates do not go into it. ADR-035 (`Pile`) is rejected: each Engine keeps its own pile type and the duplication is intentional because the rules change independently (`decomposition`). ADR-036 is rejected in Ifx form: parameters are constants in the Engine; `Access.Catalog` publishes tunable parameters only when wanted (F-3) |
 | Client references | Clients reference `Manager.GameSession.Contract` and `Manager.Catalog.Contract` only (ADR-027, ADR-038). Conflict C-8 is resolved: no Client-to-Engine type reference exists |
 | Impact | `IGameEngine` moves into two family contracts; the adapter is new code in `Manager.GameSession.Service`; the architecture and contract tests change. This is construction work and needs the `planned` gate |
 
@@ -493,6 +493,20 @@ Presentation is client-owned (ADR-027); there is no shared presentation project.
 ### 10.3 Backgammon (later phase)
 
 Backgammon is a later construction phase (CEO 2026-12-13). Design intent, to be refined when the phase starts: a new Engine inside the `Engine.BoardGames` family (subject to the family substitutability statement in 10.1, which the SA must confirm because Backgammon adds dice, a bar and a doubling cube); dice come from `Util.Randomness` through the Manager like arrangements, so tests can fix the rolls; the doubling cube, gammon and backgammon scoring are Engine rules (BG-BR-007, BG-BR-010); a catalog row and help text; client screens using the supplied art. No existing contract changes (Q-12). Volatility, ontology entries and the Engine contract are not designed yet.
+
+### 10.5 Suite-local Ifx as a default component (CEO, 2026-12-13)
+
+The CEO directed that the suite-local Ifx library is created once the initial system design is complete, and that it is part of the system design by default. This replaces the statement in ADR-040 and 10.1 that the Ifx "is not created".
+
+| Item | Design |
+| --- | --- |
+| Status | Standing component of the design, owned by the Ifx AA (`architecture-and-vbd-boundaries`: "The IFX Application Architect owns the suite-local IFX design"). Created as the first construction step of cycle 2 (C2-00), after the `planned` gate, before C2-0. The SA approves any cross-component change it causes |
+| Initial content | The project exists with no business content. Nothing is added to it until a candidate passes the Governance Ifx scope test (responsibility, public API, invariants and dependencies, with neutral names and the same API and rules valid in an unrelated domain). ADR-033, ADR-035 and the Ifx form of ADR-036 stay rejected because they fail that test |
+| Allowed content | Interfaces for technical capabilities, business-free abstract generic types, technical helpers and envelopes, technical provider interfaces with a null default only where the caller can safely proceed without the provider's effects (`architecture-and-vbd-boundaries`) |
+| Not allowed | Business information, Engine behavior, real provider implementations, Manager-to-Engine or other component business-operation interfaces |
+| Relation to `vc.Ifx` | The universal `vc.Ifx` package stays read-only and is consumed unmodified. The suite-local Ifx may reference it. Nothing is written to `vc.Ifx` |
+| Verification | VT-S-04 (Ifx content scan) runs against it from creation; the project compiles in isolation and no component references it as a business owner |
+| Layout | Project name and folder follow the layout rule (ADR-038 capability folders); the Ifx AA fixes the exact capability names in Detailed Design |
 
 ### 10.4 Open items
 
