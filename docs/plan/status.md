@@ -30,7 +30,7 @@ The CEO authorized the launch and restart in session.
 | Ontology | Draft, awaiting PO approval and CEO confirmation |
 | Gate | `planned` (2026-12-13): CEO approved items 1 to 4 of plan section 9; implementation may begin with C2-00 |
 | Design | Draft system design, interactions, decisions and validation (SA, 0.4.0, rechecked against Governance a829ee5; ADR-033, 035 and 036 conflict with or only conditionally meet Governance and need CEO decision), draft [[verification-design|verification design]] (TA, 0.4.0). See [[README|design]]. Not approved; earlier approvals reset |
-| Plan | Draft [[project-plan|project plan]] (PM, 0.4.0, nine increments). Not approved. The gate stays `ready` until the CEO records the conflict decisions and the four approvals; the `planned` gate must pass before implementation |
+| Plan | [[project-plan|Project plan]] 0.5.4, approved by the CEO (visionarycoder) 2026-12-13. Section 9 items 1 to 5 done (EA technology confirmed; `vc.Ifx` 0.5.2 from upstream df1f7d0 in the local feed, sha256 8958DCE1…0809). Items 6 to 12 are open and are confirmed before the increments that need them. Next: C2-00 |
 
 ## Framework resync and UI intake (2026-12-13)
 
@@ -161,3 +161,4 @@ The gate stays `ready` (discovery and scheduling only) until the CEO records the
 - 2026-12-13: Framework feedback recorded in [[framework-feedback]] (FB-01 suite-local Ifx default status and creation point; FB-02 prose role waiver; FB-03 runtime hydrate step). Not yet submitted upstream.
 
 - 2026-12-13: interactions 0.5.0 (INT-10 help, INT-11 first-play prompt, INT-12 theme and deck choice, family-contract call pattern) and validation 0.5.0 drafted for approval. Remaining approvals: ontology 0.7.0, interactions, validation and decisions (ADR-039, 040), verification design 0.4.0, plan 0.5.1.
+

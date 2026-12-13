@@ -3,7 +3,7 @@ title: Gamer project plan
 address: suite/plan/project-plan
 owner: agent/pm
 status: draft
-version: 0.5.3
+version: 0.5.4
 last_updated: 2026-12-13
 tags: [gamer, plan, schedule]
 ---
@@ -257,7 +257,7 @@ Record each approval with date; the gate stays `ready` until items 1 to 4 are co
 - [x] 2. **Design approval.** System design 0.6.1 was approved by the CEO on 2026-12-13 (with the read-only `vc.Ifx` constraint). Still to approve: [[interactions|interactions]], [[decisions|decisions]] (ADR-039 and ADR-040 included) and [[validation|validation]], now revised to 0.5.0 for ADR-040 and the UI cycle; formerly: including the ownership and Ifx ADRs (022 to 027, 030 to 032), the **CEO review** ADRs (009, 016, 021, 027, 029), the **CEO decision** items on Governance conflicts (033 generic engine interface, 036 parameters provider and null default, 035 neutral `Pile` rename; fallbacks F-1, F-3 and per-Engine piles in system design 5.0.3), ADR-034 (shape mandated by Governance; confirm use of the `vc.Ifx` package) and layout exception E-2 (ADR-020). Approval of any earlier revision is reset. CEO: visionarycoder Date: 2026-12-13 (reported in session)
 - [x] 3. **Verification design approval.** Approve [[verification-design|verification design]] 0.4.0 (adds section 12) (SA conformance and TA plan approval waived). CEO: visionarycoder Date: 2026-12-13 (reported in session)
 - [x] 4. **Plan approval.** Approve this plan, including the sequence and the two refinements in section 2. CEO: visionarycoder Date: 2026-12-13 (reported in session)
-- [ ] 5. EA confirms technology choices (system design section 8): .NET and MAUI versions and targets, Blazor hosting, Aspire version, browsers and UI-automation tooling.
+- [x] 5. EA confirms technology choices (system design section 8): .NET and MAUI versions and targets, Blazor hosting, Aspire version, browsers and UI-automation tooling. EA decision 2026-12-13 (visionarycoder): .NET SDK 11.0.100, Aspire 17.0.1, MAUI Windows only (net11.0-windows10.0.19041.0), Blazor Web App interactive server, evergreen desktop browsers confirmed. Fluent UI Blazor: latest stable compatible with net11.0, version recorded when added (C2-1). vc.Ifx rebuilt as 0.5.2 from upstream df1f7d0 (the adopted lock pin; upstream untouched, built from a copy at E:\dev\wt\ifx-src-df1f7d0) into the local feed; nupkg sha256 8958DCE1836B1593353CE1712AD630344AEC18E5274CCF2F5725F5848EB40809; the suite builds with 0 warnings and all 11 test projects pass. UI-automation tooling is still to be chosen by the TA before C2-6.
 - [ ] 6. EA and PO confirm performance thresholds Q-03 and Q-04.
 - [ ] 7. Security Architect reviews shared-device and circuit privacy (inventory U-3, U-4); PO confirms the regulatory category is not applicable.
 - [ ] 8. CEO confirms the Gin scoring readings (ADR-016) and the Solitaire pass-counting interpretation (ADR-021).
