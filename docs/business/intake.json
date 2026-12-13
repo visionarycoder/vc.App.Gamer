@@ -35,6 +35,11 @@
       "path": "docs/business/requirements/tic-tac-toe.md",
       "sha256": "627acf7e2a5fe38098ea6e16f7999848e7365d51d6f80caa009f3879e42fdebd",
       "classification": "original-input"
+    },
+    {
+      "path": "docs/business/requirements/ui-look-and-feel.md",
+      "sha256": "0563b7499ee0d097ecea9851fe436116a4c0af9ffa3a6a4c9f9621355a26b430",
+      "classification": "original-input"
     }
   ]
 }
