@@ -21,7 +21,7 @@ Presentation in `src/client/web/vc.Gamer.Client.Blazor` and `src/client/desktop/
 | Increment | Outcome | Traces to |
 | --- | --- | --- |
 | UI-1 Theme and icons | Fluent 2 tokens with light and dark themes and the icon set in both clients; catalog and game chrome restyled | UI-FR-002, UI-FR-003 |
-| UI-2 Card deck | Two selectable decks (public-domain vector deck, original AI-generated deck) rendered identically in both clients; Solitaire first | UI-FR-001 |
+| UI-2 Card deck | Two selectable CEO-supplied PNG decks (Heritage, Midnight) rendered identically in both clients; Solitaire first | UI-FR-001 |
 | UI-3 Card interaction | Select or drag, legal-target highlighting from the engine view, animated deal, draw and move, reduced-motion support; Solitaire first | UI-FR-004 |
 | UI-4 Other card games | Gin Rummy and Five-Card Stud adopt the deck and interaction | UI-FR-001, UI-FR-004 |
 | UI-5 Board games | Deferred by CEO decision of 2026-12-13: Tic-Tac-Toe, Checkers and Chess stay unchanged for now | none |

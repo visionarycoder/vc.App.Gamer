@@ -37,7 +37,7 @@ Card games only (Solitaire, Gin Rummy, Five-Card Stud), per the CEO decision of 
 
 | ID | Given and when | Expected observation |
 | --- | --- | --- |
-| UI-AC-01 | Open a card game with the default deck, then select the second deck in settings. | Every card face and back uses the chosen deck; the choice persists after restart; card identity (rank, suit) and accessible names are unchanged. |
+| UI-AC-01 | Open a card game with the default deck (Heritage), then select Midnight in settings. | Every card face and back uses the chosen deck; the choice persists after restart; card identity (rank, suit) and accessible names are unchanged. |
 | UI-AC-02 | Open any card game in light theme, then dark theme (and with the OS high-contrast setting on). | Colors, type, spacing and corner radius follow the Fluent 2 tokens; all text and cards stay legible; no control is clipped. |
 | UI-AC-03 | Open the catalog and a game screen. | Every game and every command (new deal, draw, settings, back) shows an icon, and each icon has an accessible name equal to the existing label. |
 | UI-AC-04 | In Solitaire, select a card, then move it by drag and by selecting a target. | Legal targets are highlighted from the engine view; the move succeeds the same way both ways; an illegal drop is rejected with the engine's reason and the cards return. |
@@ -52,6 +52,6 @@ Card games only (Solitaire, Gin Rummy, Five-Card Stud), per the CEO decision of 
 | Area | Owner | Decision needed |
 | --- | --- | --- |
 | Fluent 2 implementation | SA | **Decided 2026-12-13 (CEO):** Fluent UI Blazor for Blazor; Fluent 2 tokens and Fluent System Icons font for MAUI (ADR-039). |
-| Card deck art | CEO | **Decided 2026-12-13:** two selectable decks: the public-domain Vector-Playing-Cards set (default) and an original AI-generated set (ADR-039). |
+| Card deck art | CEO | **Decided 2026-12-13:** two selectable CEO-supplied decks, Heritage (default) and Midnight (ADR-039). |
 | Scope | CEO | **Decided 2026-12-13:** card games only for now; Tic-Tac-Toe, Checkers and Chess unchanged. |
 | Acceptance | PO | **Drafted 2026-12-13** (UI-AC-01 to UI-AC-09); awaiting PO and CEO confirmation. |
