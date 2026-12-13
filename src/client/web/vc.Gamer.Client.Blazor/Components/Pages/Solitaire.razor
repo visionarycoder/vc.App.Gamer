@@ -66,6 +66,7 @@ else
     private SolitaireSessionPile? selection;
     private int selectionCount;
     private string? selectionText;
+    private HashSet<SolitaireSessionPile> legalTargets = [];
     private string? rejection;
     private bool focusPending;
 
@@ -130,9 +131,15 @@ else
     {
         builder.OpenElement(0, "button");
         builder.AddAttribute(1, "type", "button");
-        builder.AddAttribute(2, "class", "sol-target");
+        bool legal = legalTargets.Contains(pile);
+        builder.AddAttribute(2, "class", "sol-target" + (legal ? " legal" : null));
+        if (legal)
+        {
+            builder.AddAttribute(4, "aria-description", "Legal move");
+        }
+
         builder.AddAttribute(3, "onclick", EventCallback.Factory.Create(this, () => MoveToAsync(pile)));
-        builder.AddContent(4, $"Move here: {pileName}");
+        builder.AddContent(5, $"Move here: {pileName}");
         builder.CloseElement();
     };
 
@@ -143,7 +150,10 @@ else
         {
             selection = pile;
             selectionCount = pile.Kind == SolitaireSessionPileKind.Tableau ? runLength : 1;
-            selectionText = "Card selected. Choose a pile to move it to, or press Escape to cancel.";
+            await ShowLegalTargetsAsync();
+            selectionText = legalTargets.Count > 0
+                ? "Card selected. The highlighted piles are legal moves; press Escape to cancel."
+                : "Card selected, but it has no legal move. Press Escape to cancel.";
             return;
         }
 
@@ -154,6 +164,19 @@ else
         }
 
         await MoveToAsync(pile);
+    }
+
+    private async Task ShowLegalTargetsAsync()
+    {
+        legalTargets = [];
+        ComponentResponse<IReadOnlyList<GameAction>> legal = await GameSessions.GetLegalActionsAsync(view!.SessionId, disposal.Token);
+        if (legal.Success)
+        {
+            legalTargets = [.. legal.Value!
+                .OfType<SolitaireMoveCardsAction>()
+                .Where(move => move.Source == selection && move.Count == selectionCount)
+                .Select(move => move.Destination)];
+        }
     }
 
     private async Task MoveToAsync(SolitaireSessionPile destination)
@@ -202,6 +225,7 @@ else
         selection = null;
         selectionCount = 0;
         selectionText = null;
+        legalTargets = [];
     }
 
     private void OnKeyDown(KeyboardEventArgs args)

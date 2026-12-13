@@ -71,6 +71,19 @@ public sealed class SolitaireJourneyTests : BunitContext
         Assert.Contains("Tableau pile 1, empty", page.Markup);
     }
 
+    [Fact]
+    public void OnlyLegalTargetsAreHighlightedForTheSelectedCard()
+    {
+        IRenderedComponent<Solitaire> page = Deal();
+
+        page.Find("button[aria-label$='Tableau pile 1']").Click();
+
+        string[] legal = [.. page.FindAll("button.sol-target.legal").Select(b => b.TextContent)];
+        Assert.Contains(legal, text => text.EndsWith("Foundation 1", StringComparison.Ordinal));
+        Assert.DoesNotContain(legal, text => text.EndsWith("Tableau pile 2", StringComparison.Ordinal));
+        Assert.Contains("Tableau pile 2", string.Join("|", page.FindAll("button.sol-target").Select(b => b.TextContent)));
+    }
+
     // SOL-AC-03, SOL-AC-05
     [Fact]
     public void RejectedMoveIsAnnouncedInTheAlertRegionAndNothingMoves()
