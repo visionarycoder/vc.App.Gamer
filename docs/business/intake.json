@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "inputs": [
     {
+      "path": "docs/business/requirements/backgammon.md",
+      "sha256": "0df276af9ee84a5076e41403164fbbbd175ef59378149720ddb828210252cb31",
+      "classification": "original-input"
+    },
+    {
       "path": "docs/business/requirements/checkers.md",
       "sha256": "026920d36e7badc9cc55ea5e411c008f5ac14864ae7c61e2df1c554ed9fdcecf",
       "classification": "original-input"
@@ -38,7 +43,7 @@
     },
     {
       "path": "docs/business/requirements/ui-look-and-feel.md",
-      "sha256": "8eeb6f214c5cf89073093283bdbb24c7bc9b65f7b1fd77d1448171badf0cfaa8",
+      "sha256": "3f598c18cc398d9d8b3aa4da1a154363988965b5b876656723803a9713531eff",
       "classification": "original-input"
     }
   ]

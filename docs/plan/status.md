@@ -3,7 +3,7 @@ title: Gamer work status
 address: suite/plan/status
 owner: agent/pm
 status: draft
-version: 0.7.1
+version: 0.7.2
 last_updated: 2026-12-13
 tags: [gamer, plan, status, work-board]
 ---
@@ -145,3 +145,5 @@ The gate stays `ready` (discovery and scheduling only) until the CEO records the
 4. Rebuild the implementation in `src/` and `tests/`.
 
 - 2026-12-13: CEO accepted ADR-040 (Engine family-owned contracts; ADR-035 and ADR-036 rejected; waiver.json deferred until the delivery gate activates). Card decks and board art (Heritage, Midnight) recorded as ChatGPT-generated. Board art for Chess and Checkers awaits CEO confirmation (UI-5); no Backgammon game exists.
+
+- 2026-12-13: CEO confirmed board art and piece art are in scope (UI-5), supplied Tic-Tac-Toe boards and pieces for Chess, Checkers and Tic-Tac-Toe, and asked for a Backgammon game. Intake registered (backgammon.md); discovery, ontology and design for it are not started.
