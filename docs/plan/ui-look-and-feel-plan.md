@@ -29,7 +29,7 @@ Presentation in `src/client/web/vc.Gamer.Client.Blazor` and `src/client/desktop/
 
 ## Dependencies and gates
 
-1. PO writes acceptance scenarios (CEO decisions on deck art, Fluent packages and scope are recorded in ADR-039).
+1. PO and CEO confirm the drafted acceptance scenarios UI-AC-01 to UI-AC-09 (CEO decisions on deck art, Fluent packages and scope are recorded in ADR-039).
 2. Approvals recorded, then the `planned` gate passes before UI-1 starts.
 3. Each increment ends with `dotnet build Gamer.slnx -c Release` clean, all tests passing and a smoke launch of both clients.
 
