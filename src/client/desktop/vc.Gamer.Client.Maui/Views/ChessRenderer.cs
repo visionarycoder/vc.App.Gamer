@@ -4,6 +4,8 @@ namespace vc.Gamer.Client.Maui.Views;
 
 public sealed class ChessRenderer(ChessViewModel model) : GameRenderer
 {
+    protected override MotionFamily Family => MotionFamily.Board;
+
     protected override View Build()
     {
         Grid board = new() { ColumnSpacing = 2, RowSpacing = 2, HorizontalOptions = LayoutOptions.Start };

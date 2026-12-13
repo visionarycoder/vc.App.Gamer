@@ -30,7 +30,7 @@ else
                                 class="cell @(winning ? "winning" : null)"
                                 aria-label="@(winning ? $"{cell.Name}, in winning line" : cell.Name)"
                                 @ref="cellButtons[index]"
-                                @onclick="() => PlaceAsync(cell)">@(cell.Mark?.ToString() ?? "\u00A0")</button>
+                                @onclick="() => PlaceAsync(cell)">@if (cell.Mark is { } mark) { <span class="mark" @key="mark">@mark</span> } else { <text>&nbsp;</text> }</button>
                     </td>
                 }
             </tr>

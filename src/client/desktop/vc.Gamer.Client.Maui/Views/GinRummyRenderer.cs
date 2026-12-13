@@ -4,6 +4,8 @@ namespace vc.Gamer.Client.Maui.Views;
 
 public sealed class GinRummyRenderer(GinRummyViewModel model) : GameRenderer
 {
+    protected override MotionFamily Family => MotionFamily.Card;
+
     protected override View Build()
     {
         VerticalStackLayout layout = new() { Spacing = 12 };

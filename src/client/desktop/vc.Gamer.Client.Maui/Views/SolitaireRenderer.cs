@@ -4,6 +4,8 @@ namespace vc.Gamer.Client.Maui.Views;
 
 public sealed class SolitaireRenderer(SolitaireViewModel model) : GameRenderer
 {
+    protected override MotionFamily Family => MotionFamily.Card;
+
     protected override View Build()
     {
         HorizontalStackLayout foundations = new() { Spacing = 16 };

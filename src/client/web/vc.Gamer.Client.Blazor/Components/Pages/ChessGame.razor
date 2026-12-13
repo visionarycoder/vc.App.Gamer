@@ -48,7 +48,7 @@ else
                                     @onclick="() => ClickAsync(cell)">
                                 @if (cell.Piece is not null)
                                 {
-                                    <span class="piece piece-@(cell.Piece.Side.ToString().ToLowerInvariant())" aria-hidden="true">@GlyphOf(cell.Piece.Kind)</span>
+                                    <span class="piece piece-@(cell.Piece.Side.ToString().ToLowerInvariant())" @key="@($"{cell.Piece.Side}{cell.Piece.Kind}")" aria-hidden="true">@GlyphOf(cell.Piece.Kind)</span>
                                 }
                                 else
                                 {

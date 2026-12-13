@@ -4,6 +4,8 @@ namespace vc.Gamer.Client.Maui.Views;
 
 public sealed class TicTacToeRenderer(TicTacToeViewModel model) : GameRenderer
 {
+    protected override MotionFamily Family => MotionFamily.Board;
+
     protected override View Build()
     {
         Grid board = new() { ColumnSpacing = 4, RowSpacing = 4, HorizontalOptions = LayoutOptions.Start };

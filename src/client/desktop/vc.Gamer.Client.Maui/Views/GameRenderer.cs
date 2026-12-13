@@ -8,11 +8,17 @@ public abstract class GameRenderer
     private readonly Dictionary<string, VisualElement> targets = [];
     private string? firstKey;
     private string? lastActivated;
+    private readonly HashSet<string> shown = [];
 
     public View Render()
     {
         targets.Clear();
         firstKey = null;
+        if (shown.Count > 512)
+        {
+            shown.Clear();
+        }
+
         return Build();
     }
 
@@ -25,6 +31,9 @@ public abstract class GameRenderer
             element.Focus();
         }
     }
+
+    /// <summary>The game family whose shared motion model this renderer uses.</summary>
+    protected abstract MotionFamily Family { get; }
 
     protected abstract View Build();
 
@@ -58,6 +67,11 @@ public abstract class GameRenderer
             lastActivated = control.Key;
             await onActivated();
         };
+        if (control.Key is not null && Motion.Applies(Family, control, size > 0) && shown.Add(control.Key + "|" + control.Text))
+        {
+            Motion.Arrive(Family, button);
+        }
+
         if (control.Key is not null)
         {
             targets[control.Key] = button;

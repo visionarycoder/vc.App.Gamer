@@ -1,0 +1,54 @@
+/*
+ * Motion model, one per game family. Every game in a family uses the same
+ * tokens and keyframes, so they feel alike; a game only chooses which element
+ * is "the thing that moves".
+ *
+ *   Card family  (Solitaire, Gin Rummy, Five-Card Stud): a card is dealt in
+ *                (rises and fades in) and a selected card lifts.
+ *   Board family (Tic-Tac-Toe, Checkers, Chess): a piece or mark lands
+ *                (scales in), and a selected or target square pulses once.
+ *
+ * Motion is decoration only. Under prefers-reduced-motion every duration is
+ * zero and nothing animates; state is always conveyed by text, outline and ARIA.
+ */
+:root {
+    --motion-card-arrive: 220ms;
+    --motion-card-lift: 120ms;
+    --motion-piece-land: 180ms;
+    --motion-square-pulse: 240ms;
+    --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --motion-card-arrive: 0ms;
+        --motion-card-lift: 0ms;
+        --motion-piece-land: 0ms;
+        --motion-square-pulse: 0ms;
+    }
+}
+
+@keyframes card-arrive {
+    from { opacity: 0; transform: translateY(-0.75rem) scale(0.96); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes piece-land {
+    from { opacity: 0; transform: scale(0.4); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes square-pulse {
+    from { box-shadow: 0 0 0 0.5rem rgba(11, 87, 208, 0.35); }
+    to { box-shadow: 0 0 0 0 rgba(11, 87, 208, 0); }
+}
+
+/* Card family */
+.card-face { animation: card-arrive var(--motion-card-arrive) var(--motion-ease) both; }
+.sol-card, .cards .card, .stud-cards .stud-card { transition: transform var(--motion-card-lift) var(--motion-ease); }
+.sol-card.selected, .cards .card.selected { transform: translateY(-0.25rem); }
+
+/* Board family */
+.cell .mark, .chess-board .piece { display: inline-block; animation: piece-land var(--motion-piece-land) var(--motion-ease) both; }
+.checkers-board .square.red, .checkers-board .square.black { animation: piece-land var(--motion-piece-land) var(--motion-ease) both; }
+.checkers-board .square.selected, .checkers-board .square.destination, .chess-board .square.selected { animation: square-pulse var(--motion-square-pulse) var(--motion-ease) 1; }
