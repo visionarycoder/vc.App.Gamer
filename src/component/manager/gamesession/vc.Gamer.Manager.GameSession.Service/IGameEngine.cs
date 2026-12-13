@@ -1,13 +1,14 @@
+using vc.Gamer.Manager.GameSession.Contract;
 using vc.Ifx.Component;
 
-namespace vc.Gamer.Manager.GameSession.Contract;
+namespace vc.Gamer.Manager.GameSession.Service;
 
 /// <summary>
-/// The port the GameSession manager uses to reach a game's rule engine.
-/// Engines implement it; the manager chooses one by the catalog's engine family and game key.
+/// The Manager's private, normalized view of a game's rule engine.
+/// An adapter over each Engine family contract implements it; the manager chooses one by the catalog's engine family and game key.
 /// Game state travels as an opaque snapshot text.
 /// </summary>
-public interface IGameEngine
+internal interface IGameEngine
 {
     /// <summary>The catalog game key this engine plays.</summary>
     string GameKey { get; }

@@ -1,13 +1,13 @@
 using vc.Gamer.Engine.CardGames.Contract.FiveCardStud;
-using vc.Gamer.Engine.CardGames.Service.FiveCardStud.Internal;
+using vc.Gamer.Manager.GameSession.Service.Adapters.FiveCardStud.Internal;
 using vc.Gamer.Manager.GameSession.Contract;
 using vc.Gamer.Util.Randomness.Contract;
 using vc.Ifx.Component;
 
-namespace vc.Gamer.Engine.CardGames.Service.FiveCardStud;
+namespace vc.Gamer.Manager.GameSession.Service.Adapters.FiveCardStud;
 
 /// <summary>Plays Five-Card Stud for the GameSession manager using the Five-Card Stud rules.</summary>
-public sealed class FiveCardStudGameEngine(IFiveCardStudRefereeingEngine rules, IRandomnessUtil randomness) : CardGameEngine<StudState>(randomness)
+internal sealed class FiveCardStudGameEngine(IFiveCardStudRefereeingEngine rules, IRandomnessUtil randomness) : CardGameEngine<StudState>(randomness)
 {
     public override string GameKey => FiveCardStudSessions.GameKey;
 

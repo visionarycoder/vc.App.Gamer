@@ -3,6 +3,7 @@ using vc.Gamer.Access.GameState.Service;
 using vc.Gamer.Engine.BoardGames.Service.TicTacToe;
 using vc.Gamer.Manager.GameSession.Contract;
 using vc.Gamer.Manager.GameSession.Service;
+using vc.Gamer.Manager.GameSession.Service.Adapters.TicTacToe;
 using vc.Ifx.Component;
 
 namespace vc.Gamer.Manager.GameSession.Tests;

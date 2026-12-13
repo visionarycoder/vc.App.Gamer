@@ -2,8 +2,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\vc.Gamer.Engine.CardGames.Contract\vc.Gamer.Engine.CardGames.Contract.csproj" />
-    <ProjectReference Include="..\..\..\manager\gamesession\vc.Gamer.Manager.GameSession.Contract\vc.Gamer.Manager.GameSession.Contract.csproj" />
-    <ProjectReference Include="..\..\..\util\randomness\vc.Gamer.Util.Randomness.Contract\vc.Gamer.Util.Randomness.Contract.csproj" />
   </ItemGroup>
 
   <ItemGroup>

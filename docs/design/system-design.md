@@ -3,7 +3,7 @@ title: Gamer system design
 address: suite/design/system-design
 owner: agent/sa
 status: draft
-version: 0.6.2
+version: 0.6.3
 last_updated: 2026-12-13
 tags: [gamer, design, system-design, vbd]
 ---
@@ -305,11 +305,11 @@ Every public type that crosses a component boundary, with its single owner. Cont
 | `ISessionManager<TMove,TView,TOutcome>`, `SessionView<TView,TOutcome>` | Client to `Manager.Session` | `Manager.Session.Contract` | Manager.Session | MAUI client, Blazor client | 1 |
 | `SessionRecord` | internal to `Manager.Session` | `Manager.Session.Service` (not public) | Manager.Session | none | 1 |
 | Per-game `<Game>State`, `<Game>Move`, `<Game>View`, `<Game>Outcome`, cards, squares, hands (as `TState`, `TMove`, `TView`, `TOutcome` arguments) | `Manager.Session` to Engine; Client reads `TView` and builds `TMove` | `<Game>Refereeing.Contract` | the one Engine | `Manager.Session` (opaque), Clients (type-only, IX-09, C-8) | 1 |
-| `IRefereeingEngine<...>` | `Manager.Session` to Engine | `Ifx.Engines` | **competing: Ifx vs Engine contract (C-1, pending)** | `Manager.Session`, each Engine | 1 |
-| `IEngineParametersProvider`, `NullEngineParametersProvider` | `Manager.Session` to catalog text | `Ifx.Engines` | **competing: Ifx vs Access.Catalog (C-2, pending)** | `Manager.Session` | 1 |
-| `Pile<TItem>` | card Engines internally | `Ifx.Piles` | Ifx (technical) if C-3 condition met | the three card Engines | 1 |
+| `I<Game>RefereeingEngine` (per-game Engine contract, ADR-040) | `Manager.GameSession` to Engine | `Engine.BoardGames.Contract`, `Engine.CardGames.Contract` | the owning Engine family | `Manager.GameSession` (through private adapters; `IGameEngine` is internal to the Manager) | 1 |
+| Engine parameters | none: constants in each Engine (ADR-040); no provider type exists | n/a | n/a | n/a | n/a |
+| Card piles | internal to each card Engine (ADR-040); not shared | each card Engine `.Service` | the card Engine | none | n/a |
 
-No type has two owners once C-1 and C-2 are decided as F-1 and F-3. The reconciliation against 5.3 shows no 5.3 type missing here.
+No type has two owners (ADR-040 resolves C-1 to C-3; built in C2-0 on 2026-12-13, with VT-F-01 to VT-F-05 in `LayeringTests`). The reconciliation against 5.3 shows no 5.3 type missing here.
 
 ### 5.8 Diagrams
 

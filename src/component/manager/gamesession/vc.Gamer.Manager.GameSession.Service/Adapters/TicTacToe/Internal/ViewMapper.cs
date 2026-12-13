@@ -1,7 +1,7 @@
 using vc.Gamer.Engine.BoardGames.Contract.TicTacToe;
 using vc.Gamer.Manager.GameSession.Contract;
 
-namespace vc.Gamer.Engine.BoardGames.Service.TicTacToe.Internal;
+namespace vc.Gamer.Manager.GameSession.Service.Adapters.TicTacToe.Internal;
 
 internal static class ViewMapper
 {

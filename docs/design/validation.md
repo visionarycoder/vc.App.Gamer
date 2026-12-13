@@ -3,7 +3,7 @@ title: Gamer design validation and traceability
 address: suite/design/validation
 owner: agent/sa
 status: draft
-version: 0.5.0
+version: 0.5.1
 last_updated: 2026-12-13
 tags: [gamer, design, validation, traceability]
 ---
@@ -22,7 +22,7 @@ Re-validates [[system-design|system design]] 0.6.2 (CEO approved system design 0
 | Engine contract ownership | Pass by design | Each Engine family owns its contract; the Manager normalizes privately (system design 10.1; `contracts-and-public-surface`). Existing code still has the old shape until C2-0, so evidence is design-only |
 | Closed hierarchy and no upward references | Pass by design | Engines reference only their family contract and `vc.Ifx`; Clients reference Manager contracts only; C-8 and IX-09 are withdrawn. Tests VT-F-01, VT-F-04 |
 | `vc.Ifx` read-only | Pass | CEO constraint 2026-12-13; VT-F-05 |
-| Boundary type inventory | **Open** | System design 5.7 still lists the old owner of `IRefereeingEngine` and the Client-to-Engine row; the SA updates it with C2-0. The competing-owner rows disappear by design |
+| Boundary type inventory | **Pass** | System design 5.7 (0.6.3) updated in C2-0: no competing owners. `LayeringTests` (VT-F-01 to VT-F-05) enforce no Engine-to-Manager reference, Clients on Contracts only, and `IGameEngine` internal to the Manager |
 | Presentation and help requirements (UI-FR-001 to 006) traced to components and interactions | Pass | See the traceability addendum below; INT-10 to INT-12 |
 | Ontology resolution | **Open** | Ontology 0.7.0 is draft; no digest. Entries are cited at revision 1 |
 | Backgammon | Intent only | Designed when its phase starts (system design 10.3, plan C2-7); BG IDs are traced then |

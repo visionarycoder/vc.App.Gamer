@@ -1,7 +1,7 @@
 using vc.Gamer.Engine.CardGames.Contract.GinRummy;
 using vc.Gamer.Manager.GameSession.Contract;
 
-namespace vc.Gamer.Engine.CardGames.Service.GinRummy.Internal;
+namespace vc.Gamer.Manager.GameSession.Service.Adapters.GinRummy.Internal;
 
 internal static class ViewMapper
 {

@@ -1,7 +1,7 @@
 using vc.Gamer.Engine.CardGames.Contract.FiveCardStud;
 using vc.Gamer.Manager.GameSession.Contract;
 
-namespace vc.Gamer.Engine.CardGames.Service.FiveCardStud.Internal;
+namespace vc.Gamer.Manager.GameSession.Service.Adapters.FiveCardStud.Internal;
 
 internal static class ViewMapper
 {

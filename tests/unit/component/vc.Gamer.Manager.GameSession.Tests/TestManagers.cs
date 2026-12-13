@@ -21,14 +21,13 @@ internal static class TestManagers
         randomness ??= new SeededRandomnessUtil(1);
         return new GameSessionManager(
             new CatalogAccess(),
-            [
-                new TicTacToeGameEngine(new TicTacToeRefereeingEngine()),
-                new CheckersGameEngine(new CheckersRefereeingEngine()),
-                new ChessGameEngine(new ChessRefereeingEngine()),
-                new SolitaireGameEngine(new SolitaireRefereeingEngine(), randomness),
-                new GinRummyGameEngine(new GinRummyRefereeingEngine(), randomness),
-                new FiveCardStudGameEngine(new FiveCardStudRefereeingEngine(), randomness),
-            ],
-            access ?? new GameStateAccess());
+            access ?? new GameStateAccess(),
+            randomness,
+            new TicTacToeRefereeingEngine(),
+            new CheckersRefereeingEngine(),
+            new ChessRefereeingEngine(),
+            new SolitaireRefereeingEngine(),
+            new GinRummyRefereeingEngine(),
+            new FiveCardStudRefereeingEngine());
     }
 }

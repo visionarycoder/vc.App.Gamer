@@ -1,16 +1,17 @@
 using vc.Gamer.Manager.GameSession.Contract;
+using vc.Gamer.Util.Randomness.Contract;
 using vc.Ifx.Component;
 using vc.Ifx.Errors;
 
-namespace vc.Gamer.Engine.BoardGames.Service;
+namespace vc.Gamer.Manager.GameSession.Service.Adapters;
 
 /// <summary>
-/// Shared plumbing for board-game engines: restores the snapshot, runs the game's own rules, and snapshots the result.
-/// Each game keeps its rules in its own namespace; this base knows nothing about any one game.
+/// Shared plumbing for card-game engines: restores the snapshot, shuffles with the randomness utility when a deal is needed,
+/// runs the game's own rules, and snapshots the result. Each game keeps its rules in its own namespace.
 /// </summary>
-public abstract class BoardGameEngine<TState> : IGameEngine
+internal abstract class CardGameEngine<TState>(IRandomnessUtil randomness) : IGameEngine
 {
-    public const string FamilyKey = "board-games";
+    public const string FamilyKey = "card-games";
 
     public abstract string GameKey { get; }
 
@@ -56,6 +57,14 @@ public abstract class BoardGameEngine<TState> : IGameEngine
     {
         ComponentResponse<TState> restored = Restore(snapshot);
         return restored.Success ? Describe(sessionId, restored.Value!) : StateInvalid<GameSessionView>();
+    }
+
+    protected ComponentResponse<TState> Deal(int deckSize, Func<IReadOnlyList<int>, ComponentResponse<TState>> deal)
+    {
+        ComponentResponse<IReadOnlyList<int>> arrangement = randomness.CreatePermutation(deckSize);
+        return arrangement.Success
+            ? deal(arrangement.Value!)
+            : new ComponentResponse<TState>(false, default, ErrorCollection.Empty, new FaultCollection([new Fault(GameSessionReasonCodes.ArrangementUnavailable, "A deal could not be arranged.")]));
     }
 
     protected static ComponentResponse<TResult> Unsupported<TResult>() =>

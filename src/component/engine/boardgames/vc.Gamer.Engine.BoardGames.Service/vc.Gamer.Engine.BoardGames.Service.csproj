@@ -2,7 +2,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\vc.Gamer.Engine.BoardGames.Contract\vc.Gamer.Engine.BoardGames.Contract.csproj" />
-    <ProjectReference Include="..\..\..\manager\gamesession\vc.Gamer.Manager.GameSession.Contract\vc.Gamer.Manager.GameSession.Contract.csproj" />
   </ItemGroup>
 
   <ItemGroup>

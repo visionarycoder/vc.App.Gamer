@@ -1,13 +1,13 @@
 using vc.Gamer.Engine.CardGames.Contract.GinRummy;
-using vc.Gamer.Engine.CardGames.Service.GinRummy.Internal;
+using vc.Gamer.Manager.GameSession.Service.Adapters.GinRummy.Internal;
 using vc.Gamer.Manager.GameSession.Contract;
 using vc.Gamer.Util.Randomness.Contract;
 using vc.Ifx.Component;
 
-namespace vc.Gamer.Engine.CardGames.Service.GinRummy;
+namespace vc.Gamer.Manager.GameSession.Service.Adapters.GinRummy;
 
 /// <summary>Plays Gin Rummy for the GameSession manager using the Gin Rummy rules.</summary>
-public sealed class GinRummyGameEngine(IGinRummyRefereeingEngine rules, IRandomnessUtil randomness) : CardGameEngine<GinState>(randomness)
+internal sealed class GinRummyGameEngine(IGinRummyRefereeingEngine rules, IRandomnessUtil randomness) : CardGameEngine<GinState>(randomness)
 {
     public override string GameKey => GinRummySessions.GameKey;
 

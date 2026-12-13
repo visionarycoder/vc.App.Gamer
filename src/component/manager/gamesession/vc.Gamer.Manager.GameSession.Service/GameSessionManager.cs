@@ -1,6 +1,19 @@
 using vc.Gamer.Access.Catalog.Contract;
 using vc.Gamer.Access.GameState.Contract;
+using vc.Gamer.Engine.BoardGames.Contract.Checkers;
+using vc.Gamer.Engine.BoardGames.Contract.Chess;
+using vc.Gamer.Engine.BoardGames.Contract.TicTacToe;
+using vc.Gamer.Engine.CardGames.Contract.FiveCardStud;
+using vc.Gamer.Engine.CardGames.Contract.GinRummy;
+using vc.Gamer.Engine.CardGames.Contract.Solitaire;
 using vc.Gamer.Manager.GameSession.Contract;
+using vc.Gamer.Manager.GameSession.Service.Adapters.Checkers;
+using vc.Gamer.Manager.GameSession.Service.Adapters.Chess;
+using vc.Gamer.Manager.GameSession.Service.Adapters.FiveCardStud;
+using vc.Gamer.Manager.GameSession.Service.Adapters.GinRummy;
+using vc.Gamer.Manager.GameSession.Service.Adapters.Solitaire;
+using vc.Gamer.Manager.GameSession.Service.Adapters.TicTacToe;
+using vc.Gamer.Util.Randomness.Contract;
 using vc.Ifx.Component;
 using vc.Ifx.Errors;
 
@@ -10,9 +23,43 @@ namespace vc.Gamer.Manager.GameSession.Service;
 /// Runs sessions for every catalog game. The game is found in the catalog by key and its rule engine is chosen
 /// from the catalog's engine family; this class holds no knowledge of any one game's rules.
 /// </summary>
-public sealed class GameSessionManager(ICatalogAccess catalog, IEnumerable<IGameEngine> engines, IGameStateAccess stateAccess) : IGameSessionManager
+public sealed class GameSessionManager : IGameSessionManager
 {
-    private readonly IReadOnlyList<IGameEngine> engines = [.. engines];
+    private readonly ICatalogAccess catalog;
+    private readonly IGameStateAccess stateAccess;
+    private readonly IReadOnlyList<IGameEngine> engines;
+
+    /// <summary>Creates the manager over the Engine family contracts; the adapters that normalize each engine are private to this component.</summary>
+    public GameSessionManager(
+        ICatalogAccess catalog,
+        IGameStateAccess stateAccess,
+        IRandomnessUtil randomness,
+        ITicTacToeRefereeingEngine ticTacToe,
+        ICheckersRefereeingEngine checkers,
+        IChessRefereeingEngine chess,
+        ISolitaireRefereeingEngine solitaire,
+        IGinRummyRefereeingEngine ginRummy,
+        IFiveCardStudRefereeingEngine fiveCardStud)
+        : this(
+            catalog,
+            [
+                new TicTacToeGameEngine(ticTacToe),
+                new CheckersGameEngine(checkers),
+                new ChessGameEngine(chess),
+                new SolitaireGameEngine(solitaire, randomness),
+                new GinRummyGameEngine(ginRummy, randomness),
+                new FiveCardStudGameEngine(fiveCardStud, randomness),
+            ],
+            stateAccess)
+    {
+    }
+
+    internal GameSessionManager(ICatalogAccess catalog, IEnumerable<IGameEngine> engines, IGameStateAccess stateAccess)
+    {
+        this.catalog = catalog;
+        this.stateAccess = stateAccess;
+        this.engines = [.. engines];
+    }
 
     public async Task<ComponentResponse<GameSessionView>> StartSessionAsync(string gameKey, CancellationToken cancellationToken)
     {

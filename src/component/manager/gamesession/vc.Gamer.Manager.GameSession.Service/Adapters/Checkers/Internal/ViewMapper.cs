@@ -1,7 +1,7 @@
 using vc.Gamer.Engine.BoardGames.Contract.Checkers;
 using vc.Gamer.Manager.GameSession.Contract;
 
-namespace vc.Gamer.Engine.BoardGames.Service.Checkers.Internal;
+namespace vc.Gamer.Manager.GameSession.Service.Adapters.Checkers.Internal;
 
 internal static class ViewMapper
 {

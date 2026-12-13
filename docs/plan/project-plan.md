@@ -3,7 +3,7 @@ title: Gamer project plan
 address: suite/plan/project-plan
 owner: agent/pm
 status: draft
-version: 0.5.6
+version: 0.5.7
 last_updated: 2026-12-13
 tags: [gamer, plan, schedule]
 ---
@@ -193,7 +193,7 @@ Increments I1 to I9 above describe the first delivery cycle. Cycle 2 follows; it
 | Increment | Scope | Requirements | Depends on |
 | --- | --- | --- | --- |
 | C2-00 Suite-local Ifx | Create the suite-local Ifx project (Ifx AA), with no business content and the VT-S-04 content scan; consumes `vc.Ifx` read-only (system design 10.5) | CEO 2026-12-13 | planned gate |
-| C2-0 Engine-family contracts | Move the engine port into `Engine.BoardGames.Contract` and `Engine.CardGames.Contract`; add the Manager adapter; remove the upward references and `IGameEngine` from `Manager.GameSession.Contract`; update the architecture and contract tests (VT-F-01 to VT-F-05) | ADR-040 | C2-00 |
+| C2-0 Engine-family contracts (**done 2026-12-13**) | Move the engine port into `Engine.BoardGames.Contract` and `Engine.CardGames.Contract`; add the Manager adapter; remove the upward references and `IGameEngine` from `Manager.GameSession.Contract`; update the architecture and contract tests (VT-F-01 to VT-F-05) | ADR-040 | C2-00 |
 | C2-1 Theme and icons | UI-1 | UI-FR-002, UI-FR-003 | C2-0 |
 | C2-2 Card decks | UI-2, with vendored Heritage and Midnight decks and a provenance record | UI-FR-001 | C2-1 |
 | C2-3 Card interaction and other card games | UI-3 and UI-4 | UI-FR-004 | C2-2 |

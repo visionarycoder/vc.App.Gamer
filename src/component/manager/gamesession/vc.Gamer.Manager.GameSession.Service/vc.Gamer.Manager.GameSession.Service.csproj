@@ -4,6 +4,13 @@
     <ProjectReference Include="..\vc.Gamer.Manager.GameSession.Contract\vc.Gamer.Manager.GameSession.Contract.csproj" />
     <ProjectReference Include="..\..\..\access\catalog\vc.Gamer.Access.Catalog.Contract\vc.Gamer.Access.Catalog.Contract.csproj" />
     <ProjectReference Include="..\..\..\access\gamestate\vc.Gamer.Access.GameState.Contract\vc.Gamer.Access.GameState.Contract.csproj" />
+    <ProjectReference Include="..\..\..\engine\boardgames\vc.Gamer.Engine.BoardGames.Contract\vc.Gamer.Engine.BoardGames.Contract.csproj" />
+    <ProjectReference Include="..\..\..\engine\cardgames\vc.Gamer.Engine.CardGames.Contract\vc.Gamer.Engine.CardGames.Contract.csproj" />
+    <ProjectReference Include="..\..\..\util\randomness\vc.Gamer.Util.Randomness.Contract\vc.Gamer.Util.Randomness.Contract.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="vc.Gamer.Manager.GameSession.Tests" />
   </ItemGroup>
 
 </Project>

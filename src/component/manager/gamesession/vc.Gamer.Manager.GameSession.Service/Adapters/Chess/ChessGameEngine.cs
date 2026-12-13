@@ -1,12 +1,12 @@
 using vc.Gamer.Engine.BoardGames.Contract.Chess;
-using vc.Gamer.Engine.BoardGames.Service.Chess.Internal;
+using vc.Gamer.Manager.GameSession.Service.Adapters.Chess.Internal;
 using vc.Gamer.Manager.GameSession.Contract;
 using vc.Ifx.Component;
 
-namespace vc.Gamer.Engine.BoardGames.Service.Chess;
+namespace vc.Gamer.Manager.GameSession.Service.Adapters.Chess;
 
 /// <summary>Plays Chess for the GameSession manager using the Chess rules.</summary>
-public sealed class ChessGameEngine(IChessRefereeingEngine rules) : BoardGameEngine<ChessState>
+internal sealed class ChessGameEngine(IChessRefereeingEngine rules) : BoardGameEngine<ChessState>
 {
     public override string GameKey => ChessSessions.GameKey;
 

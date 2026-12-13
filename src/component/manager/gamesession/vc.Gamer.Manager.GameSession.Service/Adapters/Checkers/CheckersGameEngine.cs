@@ -1,12 +1,12 @@
 using vc.Gamer.Engine.BoardGames.Contract.Checkers;
-using vc.Gamer.Engine.BoardGames.Service.Checkers.Internal;
+using vc.Gamer.Manager.GameSession.Service.Adapters.Checkers.Internal;
 using vc.Gamer.Manager.GameSession.Contract;
 using vc.Ifx.Component;
 
-namespace vc.Gamer.Engine.BoardGames.Service.Checkers;
+namespace vc.Gamer.Manager.GameSession.Service.Adapters.Checkers;
 
 /// <summary>Plays Checkers for the GameSession manager using the Checkers rules.</summary>
-public sealed class CheckersGameEngine(ICheckersRefereeingEngine rules) : BoardGameEngine<CheckersState>
+internal sealed class CheckersGameEngine(ICheckersRefereeingEngine rules) : BoardGameEngine<CheckersState>
 {
     public override string GameKey => CheckersSessions.GameKey;
 

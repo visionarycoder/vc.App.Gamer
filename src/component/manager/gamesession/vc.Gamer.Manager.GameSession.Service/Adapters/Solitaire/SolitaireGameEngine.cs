@@ -1,13 +1,13 @@
 using vc.Gamer.Engine.CardGames.Contract.Solitaire;
-using vc.Gamer.Engine.CardGames.Service.Solitaire.Internal;
+using vc.Gamer.Manager.GameSession.Service.Adapters.Solitaire.Internal;
 using vc.Gamer.Manager.GameSession.Contract;
 using vc.Gamer.Util.Randomness.Contract;
 using vc.Ifx.Component;
 
-namespace vc.Gamer.Engine.CardGames.Service.Solitaire;
+namespace vc.Gamer.Manager.GameSession.Service.Adapters.Solitaire;
 
 /// <summary>Plays Solitaire for the GameSession manager using the Solitaire rules.</summary>
-public sealed class SolitaireGameEngine(ISolitaireRefereeingEngine rules, IRandomnessUtil randomness) : CardGameEngine<SolitaireState>(randomness)
+internal sealed class SolitaireGameEngine(ISolitaireRefereeingEngine rules, IRandomnessUtil randomness) : CardGameEngine<SolitaireState>(randomness)
 {
     public override string GameKey => SolitaireSessions.GameKey;
 

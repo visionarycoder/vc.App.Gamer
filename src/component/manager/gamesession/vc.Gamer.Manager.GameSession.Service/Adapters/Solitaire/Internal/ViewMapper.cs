@@ -1,7 +1,7 @@
 using vc.Gamer.Engine.CardGames.Contract.Solitaire;
 using vc.Gamer.Manager.GameSession.Contract;
 
-namespace vc.Gamer.Engine.CardGames.Service.Solitaire.Internal;
+namespace vc.Gamer.Manager.GameSession.Service.Adapters.Solitaire.Internal;
 
 internal static class ViewMapper
 {

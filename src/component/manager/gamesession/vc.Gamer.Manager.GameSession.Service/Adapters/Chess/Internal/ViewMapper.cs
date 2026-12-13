@@ -1,7 +1,7 @@
 using vc.Gamer.Engine.BoardGames.Contract.Chess;
 using vc.Gamer.Manager.GameSession.Contract;
 
-namespace vc.Gamer.Engine.BoardGames.Service.Chess.Internal;
+namespace vc.Gamer.Manager.GameSession.Service.Adapters.Chess.Internal;
 
 internal static class ViewMapper
 {

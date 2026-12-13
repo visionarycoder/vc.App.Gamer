@@ -1,12 +1,12 @@
 using vc.Gamer.Engine.BoardGames.Contract.TicTacToe;
-using vc.Gamer.Engine.BoardGames.Service.TicTacToe.Internal;
+using vc.Gamer.Manager.GameSession.Service.Adapters.TicTacToe.Internal;
 using vc.Gamer.Manager.GameSession.Contract;
 using vc.Ifx.Component;
 
-namespace vc.Gamer.Engine.BoardGames.Service.TicTacToe;
+namespace vc.Gamer.Manager.GameSession.Service.Adapters.TicTacToe;
 
 /// <summary>Plays Tic-Tac-Toe for the GameSession manager using the Tic-Tac-Toe rules.</summary>
-public sealed class TicTacToeGameEngine(ITicTacToeRefereeingEngine rules) : BoardGameEngine<TicTacToeState>
+internal sealed class TicTacToeGameEngine(ITicTacToeRefereeingEngine rules) : BoardGameEngine<TicTacToeState>
 {
     public override string GameKey => TicTacToeSessions.GameKey;
 

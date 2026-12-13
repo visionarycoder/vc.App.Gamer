@@ -47,14 +47,8 @@ public static class GamerModule
         services.AddSingleton<IGinRummyRefereeingEngine, GinRummyRefereeingEngine>();
         services.AddSingleton<IFiveCardStudRefereeingEngine, FiveCardStudRefereeingEngine>();
 
-        // A new game is added by registering its engine here, plus its rules and a catalog entry.
-        services.AddSingleton<IGameEngine, TicTacToeGameEngine>();
-        services.AddSingleton<IGameEngine, CheckersGameEngine>();
-        services.AddSingleton<IGameEngine, ChessGameEngine>();
-        services.AddSingleton<IGameEngine, SolitaireGameEngine>();
-        services.AddSingleton<IGameEngine, GinRummyGameEngine>();
-        services.AddSingleton<IGameEngine, FiveCardStudGameEngine>();
+        services.AddScoped<IGameSessionManager, GameSessionManager>();
 
-        services.AddScoped<IGameSessionManager, GameSessionManager>();        return services;
+        return services;
     }
 }
