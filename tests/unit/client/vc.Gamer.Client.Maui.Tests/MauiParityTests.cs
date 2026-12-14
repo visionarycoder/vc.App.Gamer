@@ -120,6 +120,35 @@ public sealed class MauiParityTests : BunitContext
         Assert.All(expected, name => Assert.Contains(name, labels));
     }
 
+    [Fact]
+    public async Task Solitaire_MauiHighlightsTheSameLegalPilesAsBlazor()
+    {
+        IRenderedComponent<Solitaire> page = Render<Solitaire>();
+        page.Find("button.action").Click();
+        SolitaireViewModel model = new(Manager());
+        await model.StartAsync();
+
+        int checkedSelections = 0;
+        for (int pile = 0; pile < 7; pile++)
+        {
+            string prefix = $"Tableau pile {pile + 1}";
+            PresentedControl card = model.TableauPiles[pile].Items.Last(i => i.Key is not null);
+            page.FindAll("button.sol-card").Last(b => b.GetAttribute("aria-label")!.EndsWith(prefix, StringComparison.Ordinal)).Click();
+            await model.ActivateAsync(card.Key!);
+
+            string[] blazor = [.. page.FindAll("button.sol-target.legal").Select(e => e.TextContent.Trim()).Order()];
+            string[] maui = [.. model.FoundationPiles.Concat(model.TableauPiles).Select(p => p.Target).OfType<PresentedControl>().Where(t => t.IsHighlighted).Select(t => t.Name).Order()];
+            Assert.Equal(blazor, maui);
+            Assert.Equal(Status(page), model.StatusLine);
+            checkedSelections += blazor.Length > 0 ? 1 : 0;
+
+            page.Find(".solitaire").KeyDown(new Microsoft.AspNetCore.Components.Web.KeyboardEventArgs { Key = "Escape" });
+            model.CancelSelection();
+        }
+
+        Assert.True(checkedSelections > 0);
+    }
+
     // GIN-AC-07
     [Fact]
     public async Task GinRummy_MauiMatchesBlazorHandOverHandAndDraw()
@@ -143,6 +172,32 @@ public sealed class MauiParityTests : BunitContext
 
         Assert.Equal(Status(page), model.StatusLine);
         Assert.Equal(Names(page, "button.card"), model.HandCards.Select(c => c.Name));
+    }
+
+    [Fact]
+    public async Task GinRummy_MauiEnablesTheSameDiscardActionsAsBlazor()
+    {
+        IRenderedComponent<GinRummy> page = Render<GinRummy>();
+        page.Find("button.action").Click();
+        GinRummyViewModel model = new(Manager());
+        await model.StartAsync();
+        page.Find("section[aria-label=Hand-over] button.action").Click();
+        await model.RevealAsync();
+        page.FindAll("button.pile")[0].Click();
+        await model.DrawStockAsync();
+
+        for (int index = 0; index < model.HandCards.Count; index++)
+        {
+            page.FindAll("button.card")[index].Click();
+            model.Choose(model.HandCards[index].Key!);
+
+            bool[] blazor = [.. page.FindAll(".actions button.action").Select(b => !b.HasAttribute("disabled"))];
+            bool[] maui = [.. model.Actions.Select(a => a.IsEnabled)];
+            Assert.Equal(blazor, maui);
+            Assert.Equal(page.FindAll(".actions button.action").Select(b => b.TextContent.Trim()), model.Actions.Select(a => a.Name));
+            page.FindAll("button.card")[index].Click();
+            model.Choose(model.HandCards[index].Key!);
+        }
     }
 
     // FCS-AC-05
