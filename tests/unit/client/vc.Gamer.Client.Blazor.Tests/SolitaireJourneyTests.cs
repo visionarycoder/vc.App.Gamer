@@ -122,6 +122,7 @@ public sealed class SolitaireJourneyTests : BunitContext
         {
             using var context = new BunitContext();
             context.JSInterop.Mode = JSRuntimeMode.Loose;
+            context.Services.AddGamerWebClient();
             context.Services.AddSingleton<IGameSessionManager>(new StubManager(outcome, status));
             IRenderedComponent<Solitaire> page = context.Render<Solitaire>();
             page.Find("button.action").Click();

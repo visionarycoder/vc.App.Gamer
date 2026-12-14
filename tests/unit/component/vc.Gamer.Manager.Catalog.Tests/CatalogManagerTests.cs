@@ -35,6 +35,42 @@ public sealed class CatalogManagerTests
         Assert.Single(response.FaultsCollection);
     }
 
+    [Fact]
+    public async Task RulesOfAGameAreItsCatalogSectionsInOrder()
+    {
+        var access = new FakeCatalogAccess(new ComponentResponse<IReadOnlyList<CatalogGame>>(true,
+        [
+            new CatalogGame("chess", "Chess", CatalogGameCategory.Strategy, 2, true, null, [new("Goal", "Mate."), new("Rules", "Move.")]),
+        ]));
+
+        var response = await new CatalogManager(access).GetRulesAsync("chess", default);
+
+        Assert.True(response.Success);
+        Assert.Equal([("Goal", "Mate."), ("Rules", "Move.")], response.Value!.Select(section => (section.Heading, section.Text)));
+    }
+
+    [Fact]
+    public async Task RulesOfAnUnknownGameAreRejected()
+    {
+        var access = new FakeCatalogAccess(new ComponentResponse<IReadOnlyList<CatalogGame>>(true, []));
+
+        var response = await new CatalogManager(access).GetRulesAsync("nope", default);
+
+        Assert.False(response.Success);
+        Assert.Equal(CatalogManagerReasonCodes.UnknownGame, response.ErrorsCollection.Single().Code.Value);
+    }
+
+    [Fact]
+    public async Task AccessFaultIsPassedThroughForRules()
+    {
+        var fault = new ComponentResponse<IReadOnlyList<CatalogGame>>(false, null, null, new FaultCollection([new Fault("CATALOG-MALFORMED", "bad")]));
+
+        var response = await new CatalogManager(new FakeCatalogAccess(fault)).GetRulesAsync("chess", default);
+
+        Assert.False(response.Success);
+        Assert.Single(response.FaultsCollection);
+    }
+
     private sealed class FakeCatalogAccess(ComponentResponse<IReadOnlyList<CatalogGame>> result) : ICatalogAccess
     {
         public Task<ComponentResponse<IReadOnlyList<CatalogGame>>> ListGamesAsync(CancellationToken cancellationToken) => Task.FromResult(result);

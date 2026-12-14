@@ -1,0 +1,42 @@
+@inject FirstPlayPreference FirstPlay
+
+<p><a class="help-link" href="/games/@GameKey/help" target="_blank" rel="noopener" @ref="helpLink">How to play (opens in a new tab)</a></p>
+
+@if (showHint)
+{
+    <section class="coach-mark" aria-labelledby="coach-mark-title-@GameKey">
+        <h2 id="coach-mark-title-@GameKey">First time here?</h2>
+        <p>@HelpContent.CoachMark(GameKey)</p>
+        <p>
+            <a href="/games/@GameKey/help" target="_blank" rel="noopener">Read the full rules</a>
+            <button type="button" class="coach-dismiss" @onclick="DismissAsync">Got it</button>
+        </p>
+    </section>
+}
+
+@code {
+    private ElementReference helpLink;
+    private bool showHint;
+
+    [Parameter, EditorRequired]
+    public string GameKey { get; set; } = string.Empty;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || !await FirstPlay.IsFirstPlayAsync(GameKey))
+        {
+            return;
+        }
+
+        // The hint is offered once: it is recorded as seen when it is shown, not only when it is dismissed.
+        await FirstPlay.MarkSeenAsync(GameKey);
+        showHint = true;
+        StateHasChanged();
+    }
+
+    private async Task DismissAsync()
+    {
+        showHint = false;
+        await helpLink.FocusAsync();
+    }
+}

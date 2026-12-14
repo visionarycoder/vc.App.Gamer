@@ -1,10 +1,52 @@
 {
   "games": [
-    { "key": "tic-tac-toe", "name": "Tic-Tac-Toe", "category": "Board", "sequence": 1, "shipped": true, "engine": "board-games" },
-    { "key": "checkers", "name": "Checkers", "category": "Board", "sequence": 2, "shipped": true, "engine": "board-games" },
-    { "key": "solitaire", "name": "Solitaire", "category": "Card", "sequence": 3, "shipped": true, "engine": "card-games" },
-    { "key": "gin-rummy", "name": "Gin Rummy", "category": "Card", "sequence": 4, "shipped": true, "engine": "card-games" },
-    { "key": "five-card-stud", "name": "Five-Card Stud", "category": "Card", "sequence": 5, "shipped": true, "engine": "card-games" },
-    { "key": "chess", "name": "Chess", "category": "Strategy", "sequence": 6, "shipped": true, "engine": "board-games" }
+    {
+      "key": "tic-tac-toe", "name": "Tic-Tac-Toe", "category": "Board", "sequence": 1, "shipped": true, "engine": "board-games",
+      "rules": [
+        { "heading": "Goal", "text": "Be the first to place three of your marks in a row, across, down or diagonally, on a three-by-three grid." },
+        { "heading": "Rules", "text": "X moves first and the players then alternate. A mark goes only on an empty cell and never moves or is replaced. A line of three wins at once. If all nine cells are full and nobody has a line, the game is a draw. After the game ends no more moves are accepted; a new game can be started." },
+        { "heading": "Tips", "text": "Take the centre or a corner first. Block the opponent's two-in-a-row before extending your own, and look for a move that makes two lines at once." }
+      ]
+    },
+    {
+      "key": "checkers", "name": "Checkers", "category": "Board", "sequence": 2, "shipped": true, "engine": "board-games",
+      "rules": [
+        { "heading": "Goal", "text": "Capture all of the opponent's pieces or leave the opponent with no legal move." },
+        { "heading": "Rules", "text": "Play uses the dark squares of an eight-by-eight board. Each side starts with 12 men and Red moves first. A man moves one square diagonally forward onto an empty square. A capture jumps an adjacent opposing piece onto the empty square behind it, and captures are mandatory: when one exists, only capturing moves are legal. If the same piece can capture again it must keep capturing in the same turn. A man that reaches the far row is crowned a king, which moves and captures one square diagonally in any direction. The game is a draw after 40 consecutive moves by each side without a capture or a man advancing." },
+        { "heading": "Tips", "text": "Keep your back row as long as you can, move in pairs so a piece cannot be jumped, and trade pieces when you are ahead. Check for a forced capture before you plan a move." }
+      ]
+    },
+    {
+      "key": "solitaire", "name": "Solitaire", "category": "Card", "sequence": 3, "shipped": true, "engine": "card-games",
+      "rules": [
+        { "heading": "Goal", "text": "Move all 52 cards onto the four foundation piles, each built up by suit from Ace to King." },
+        { "heading": "Rules", "text": "This is Klondike, one card at a time. Seven tableau piles are dealt with one, two, up to seven cards and only the top card of each is face up. The other 24 cards form the stock; turning the stock moves one card to the waste. When the stock runs out the waste is turned back over for another pass, up to three passes in all. A tableau pile builds down in alternating colours, for example a red 7 on a black 8, and a face-up run can move as one. Only a King, or a run starting with a King, may go onto an empty tableau pile. A foundation starts with an Ace and takes the next card of the same suit. An illegal move is refused and nothing changes. The game is won when every card is on a foundation, and it ends when no legal move remains." },
+        { "heading": "Tips", "text": "Turn over hidden tableau cards early, move Aces and 2s to the foundations at once, and keep a column free for a King." }
+      ]
+    },
+    {
+      "key": "gin-rummy", "name": "Gin Rummy", "category": "Card", "sequence": 4, "shipped": true, "engine": "card-games",
+      "rules": [
+        { "heading": "Goal", "text": "Be the first of the two players to reach 100 points over a series of hands." },
+        { "heading": "Rules", "text": "Each player holds ten cards. On your turn draw one card from the stock or the top of the discard pile, then discard one card. A meld is a set of three or four cards of the same rank, or a run of three or more consecutive cards of the same suit; an Ace is low only. Cards outside any meld are deadwood. You may knock when your deadwood is 10 points or fewer, and you go gin when every card is in a meld. A knock scores the difference in deadwood. If the opponent's deadwood is not higher you are undercut, and the opponent scores a 25 point bonus plus the difference. Gin scores a 25 point bonus plus the opponent's deadwood. There is no laying off and no exposed melds. The two players share the device, so a hand-over screen hides both hands between turns; it is a courtesy, not a security feature." },
+        { "heading": "Tips", "text": "Watch which cards the opponent picks up from the discard pile, discard high cards first to keep deadwood low, and knock early when the opponent looks close to gin." }
+      ]
+    },
+    {
+      "key": "five-card-stud", "name": "Five-Card Stud", "category": "Card", "sequence": 5, "shipped": true, "engine": "card-games",
+      "rules": [
+        { "heading": "Goal", "text": "Hold the better five-card poker hand at the showdown." },
+        { "heading": "Rules", "text": "A shuffled 52-card deck is dealt so that each of the two players gets five cards, all face up. There are no antes, betting rounds or folding in this version: it is a deal and showdown. Hands rank, strongest first: straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, one pair, high card. A straight may be A-2-3-4-5 or run up to Ace-high. Equal categories are settled by the highest cards in turn; suits never break a tie, and identical ranks split the pot. After the result is shown a new deal can be made." },
+        { "heading": "Tips", "text": "Compare the categories first, then the pair or top cards. Because all cards are face up there is no bluffing, so the hands are decided at the deal." }
+      ]
+    },
+    {
+      "key": "chess", "name": "Chess", "category": "Strategy", "sequence": 6, "shipped": true, "engine": "board-games",
+      "rules": [
+        { "heading": "Goal", "text": "Checkmate the opponent's king: attack it so that no legal move can save it." },
+        { "heading": "Rules", "text": "White moves first. Pawns move forward one square, two from their start, and capture diagonally. Knights move in an L and jump. Bishops move diagonally, rooks in straight lines, queens both, and kings one square. A move is legal only if it does not leave your own king in check. Castling moves the king two squares toward a rook that, like the king, has not moved, with nothing between them, and the king may not be in check or cross or land on an attacked square. En passant lets a pawn capture an adjacent pawn that has just moved two squares, on the very next move only. A pawn that reaches the last rank is promoted to a queen automatically. The game is drawn by stalemate, by 50 moves by each side without a capture or pawn move, by threefold repetition of a position, or when neither side has enough pieces to checkmate. A refused move says why and changes nothing." },
+        { "heading": "Tips", "text": "Control the centre, develop your knights and bishops before moving a piece twice, castle early, and check every reply for a capture or a check against you." }
+      ]
+    }
   ]
 }

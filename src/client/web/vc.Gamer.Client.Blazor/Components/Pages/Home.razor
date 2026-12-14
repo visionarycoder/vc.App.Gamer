@@ -26,6 +26,7 @@ else
                         @if (entry.Availability == GameAvailability.Available && Screens.TryGetValue(entry.GameKey, out string? route))
                         {
                             <a href="@route"><FluentIcon Value="@(new Icons.Regular.Size20.Games())" />@entry.Name</a>
+                            <a class="help-link" href="/games/@entry.GameKey/help" aria-label="How to play @entry.Name">How to play</a>
                         }
                         else
                         {

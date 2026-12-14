@@ -10,6 +10,7 @@ public static class WebClientServices
     {
         services.AddFluentUIComponents();
         services.AddScoped<DeckPreference>();
+        services.AddScoped<FirstPlayPreference>();
         return services;
     }
 }

@@ -1,0 +1,87 @@
+@page "/games/{GameKey}/help"
+@inject ICatalogManager Catalog
+@inject FirstPlayPreference FirstPlay
+
+@if (name is null)
+{
+    <PageTitle>How to play</PageTitle>
+    <h1>How to play</h1>
+    <p role="alert">@(loaded ? "There is no help for that game." : "Loading…")</p>
+}
+else
+{
+    <PageTitle>How to play @name</PageTitle>
+    <h1>How to play @name</h1>
+    <nav aria-label="Help">
+        <a href="/">Back to all games</a>
+        <a href="/games/@GameKey">Open @name</a>
+    </nav>
+
+    @foreach (RulesSection section in sections.Where(s => s.Heading != "Tips"))
+    {
+        <section aria-labelledby="help-@Slug(section.Heading)">
+            <h2 id="help-@Slug(section.Heading)">@section.Heading</h2>
+            <p>@section.Text</p>
+        </section>
+        @if (section.Heading == "Rules")
+        {
+            <section aria-labelledby="help-controls">
+                <h2 id="help-controls">Controls</h2>
+                <ul>
+                    @foreach (string line in HelpContent.Controls(GameKey))
+                    {
+                        <li>@line</li>
+                    }
+                </ul>
+            </section>
+        }
+    }
+
+    @foreach (RulesSection tips in sections.Where(s => s.Heading == "Tips"))
+    {
+        <section aria-labelledby="help-tips">
+            <h2 id="help-tips">Tips</h2>
+            <p>@tips.Text</p>
+        </section>
+    }
+
+    <section aria-labelledby="help-hints">
+        <h2 id="help-hints">First-play hints</h2>
+        <button type="button" class="action" @onclick="ReplayAsync">Show the first-play hint again</button>
+        <p role="status">@replayed</p>
+    </section>
+}
+
+@code {
+    private IReadOnlyList<RulesSection> sections = [];
+    private string? name;
+    private string replayed = string.Empty;
+    private bool loaded;
+
+    [Parameter]
+    public string GameKey { get; set; } = string.Empty;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        name = null;
+        sections = [];
+        var games = await Catalog.ListGamesAsync(CancellationToken.None);
+        CatalogEntry? entry = games.Value?.FirstOrDefault(e => e.GameKey == GameKey);
+        var rules = entry is null || !HelpContent.IsKnown(GameKey) ? null : await Catalog.GetRulesAsync(GameKey, CancellationToken.None);
+        if (entry is not null && rules is { Success: true, Value: not null })
+        {
+            name = entry.Name;
+            sections = rules.Value;
+        }
+
+        loaded = true;
+    }
+
+    private static string Slug(string heading) => heading.ToLowerInvariant().Replace(' ', '-');
+
+    private async Task ReplayAsync()
+    {
+        await FirstPlay.ResetAsync(GameKey);
+        replayed = $"The hint will show the next time you open {name}.";
+    }
+}

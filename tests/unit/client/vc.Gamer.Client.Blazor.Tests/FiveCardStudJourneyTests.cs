@@ -33,7 +33,7 @@ public sealed class FiveCardStudJourneyTests : BunitContext
     {
         IRenderedComponent<FiveCardStud> page = Deal();
 
-        Assert.Equal(["Player One", "Player Two"], page.FindAll("section h2").Select(h => h.TextContent));
+        Assert.Equal(["Player One", "Player Two"], page.FindAll("section:not(.coach-mark) h2").Select(h => h.TextContent));
         Assert.Equal(5, page.FindAll("ul[aria-label='Player One cards'] li").Count);
         Assert.Equal(5, page.FindAll("ul[aria-label='Player Two cards'] li").Count);
         Assert.Contains("Ace of Clubs", page.Find("ul[aria-label='Player One cards'] li").TextContent);

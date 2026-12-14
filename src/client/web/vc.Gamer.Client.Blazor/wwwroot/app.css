@@ -50,3 +50,7 @@ table { border-collapse: separate; border-spacing: 0.5rem; }
 .sol-target.legal { outline: 3px solid var(--colorBrandStroke1, #0f6cbd); outline-offset: 1px; font-weight: 600; }
 .sol-target.legal::before { content: "\2713 "; }
 
+.help-link { margin-left: 0.75rem; }
+.coach-mark { border: 2px solid #0b57d0; border-radius: 0.5rem; padding: 0.5rem 1rem; margin: 0.5rem 0 1rem; max-width: 40rem; }
+.coach-mark h2 { margin-top: 0; font-size: 1.1rem; }
+.coach-mark .coach-dismiss { padding: 0.5rem 1rem; margin-left: 1rem; }

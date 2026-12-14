@@ -15,6 +15,22 @@
                     <FontImageSource FontFamily="FluentIcons" Glyph="&#xF15C;" Color="{DynamicResource OnAccentColor}" Size="20" />
                 </Button.ImageSource>
             </Button>
+            <Button x:Name="HelpButton"
+                    Text="How to play"
+                    AutomationId="help"
+                    HorizontalOptions="Start"
+                    SemanticProperties.Description="How to play this game"
+                    Clicked="OnHelpClicked" />
+            <Border x:Name="CoachPanel" IsVisible="False" Padding="12" StrokeThickness="2">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="First time here?" FontAttributes="Bold" SemanticProperties.HeadingLevel="Level2" />
+                    <Label x:Name="CoachLabel" AutomationId="coach-text" />
+                    <HorizontalStackLayout Spacing="8">
+                        <Button Text="Read the full rules" AutomationId="coach-rules" Clicked="OnHelpClicked" />
+                        <Button x:Name="CoachDismiss" Text="Got it" AutomationId="coach-dismiss" Clicked="OnCoachDismissed" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
             <Label x:Name="TitleLabel" FontSize="28" FontAttributes="Bold" SemanticProperties.HeadingLevel="Level1" />
             <VerticalStackLayout x:Name="StartPanel" Spacing="10">
                 <Label x:Name="IntroLabel" />
