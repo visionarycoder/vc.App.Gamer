@@ -13,6 +13,7 @@ public sealed class GinRummyViewModel(IGameSessionManager manager) : GameViewMod
 
     private GinSessionCard? selected;
     private string? selectionText;
+    private IReadOnlyList<GameAction> legal = [];
 
     public enum GinScreen
     {
@@ -68,9 +69,9 @@ public sealed class GinRummyViewModel(IGameSessionManager manager) : GameViewMod
     public IReadOnlyList<PresentedControl> Actions => View?.Stage != GinSessionStage.Discard
         ? []
         : [
-            ActionControl("discard", $"Discard {selected?.Label}".TrimEnd()),
-            ActionControl("knock", $"Knock, discarding {selected?.Label}".TrimEnd()),
-            ActionControl("gin", $"Go gin, discarding {selected?.Label}".TrimEnd()),
+            ActionControl("discard", $"Discard {selected?.Label}".TrimEnd(), Allows<GinDiscardAction>(a => (a.Rank, a.Suit))),
+            ActionControl("knock", $"Knock, discarding {selected?.Label}".TrimEnd(), Allows<GinKnockAction>(a => (a.Rank, a.Suit))),
+            ActionControl("gin", $"Go gin, discarding {selected?.Label}".TrimEnd(), Allows<GinDeclareGinAction>(a => (a.Rank, a.Suit))),
         ];
 
     public string ResultHeading => View!.Phase == GinSessionPhase.GameOver ? "Game over" : "Hand over";
@@ -144,6 +145,8 @@ public sealed class GinRummyViewModel(IGameSessionManager manager) : GameViewMod
             ? current.HandHidden ? RevealKey : current.Phase is GinSessionPhase.HandOver or GinSessionPhase.GameOver ? NextKey : null
             : null;
         Show(response, focus);
+        await RefreshLegalAsync();
+        Notify();
     }
 
     private void ClearSelection()
@@ -152,7 +155,24 @@ public sealed class GinRummyViewModel(IGameSessionManager manager) : GameViewMod
         selectionText = null;
     }
 
-    private PresentedControl ActionControl(string key, string text) => new(key, text, text, IsEnabled: selected is not null);
+    private PresentedControl ActionControl(string key, string text, bool enabled) => new(key, text, text, IsEnabled: enabled);
+
+    private bool Allows<TAction>(Func<TAction, (int Rank, GinSessionSuit Suit)> cardOf)
+        where TAction : GameAction =>
+        selected is not null && legal.OfType<TAction>().Any(action => cardOf(action) == (selected.Rank, selected.Suit));
+
+    private async Task RefreshLegalAsync()
+    {
+        legal = [];
+        if (View is { Phase: GinSessionPhase.InPlay, HandHidden: false, Stage: GinSessionStage.Discard })
+        {
+            var response = await manager.GetLegalActionsAsync(View.SessionId, Token);
+            if (response.Success)
+            {
+                legal = response.Value!;
+            }
+        }
+    }
 
     private static PresentedControl ResultHand(string owner, GinSessionHand hand) => new(
         null,

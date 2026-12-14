@@ -1,6 +1,8 @@
 @page "/games/solitaire"
 @implements IAsyncDisposable
+@using Microsoft.JSInterop
 @inject IGameSessionManager GameSessions
+@inject IJSRuntime JS
 
 <PageTitle>Solitaire</PageTitle>
 <h1>Solitaire</h1>
@@ -21,7 +23,7 @@ else
         <div class="sol-top">
             <section aria-label="Stock and waste" class="sol-group">
                 <button type="button" class="sol-card sol-stock" @onclick="DrawAsync" disabled="@(view.Outcome is not null)">@DrawLabel</button>
-                <div class="sol-pile" aria-label="Waste">
+                <div class="sol-pile" aria-label="Waste" data-pile="waste">
                     @PileCards(SolitaireSessionPile.Waste, view.Waste, "Waste", topOnly: true)
                 </div>
             </section>
@@ -29,7 +31,7 @@ else
                 @for (int f = 0; f < view.Foundations.Count; f++)
                 {
                     int index = f;
-                    <div class="sol-pile" aria-label="@($"Foundation {index + 1}")">
+                    <div class="sol-pile" aria-label="@($"Foundation {index + 1}")" data-pile="@($"foundation-{index}")">
                         @PileCards(SolitaireSessionPile.Foundation(index), view.Foundations[index], $"Foundation {index + 1}", topOnly: true)
                     </div>
                 }
@@ -40,7 +42,7 @@ else
             @for (int t = 0; t < view.Tableau.Count; t++)
             {
                 int index = t;
-                <div class="sol-pile" aria-label="@($"Tableau pile {index + 1}")">
+                <div class="sol-pile" aria-label="@($"Tableau pile {index + 1}")" data-pile="@($"tableau-{index}")">
                     @PileCards(SolitaireSessionPile.Tableau(index), view.Tableau[index], $"Tableau pile {index + 1}", topOnly: false)
                 </div>
             }
@@ -70,6 +72,7 @@ else
     private HashSet<SolitaireSessionPile> legalTargets = [];
     private string? rejection;
     private bool focusPending;
+    private DotNetObjectReference<Solitaire>? self;
 
     private string DrawLabel => view!.StockCount > 0
         ? $"Draw a card, {view.StockCount} in stock"
@@ -122,8 +125,11 @@ else
         builder.AddAttribute(3, "aria-label", $"{card.Name}, {pileName}" + (selected ? ", selected" : null));
         builder.AddAttribute(4, "aria-pressed", selected ? "true" : "false");
         builder.AddAttribute(5, "onclick", EventCallback.Factory.Create(this, () => ChooseAsync(pile, runLength)));
-        builder.OpenComponent<CardFace>(6);
-        builder.AddComponentParameter(7, nameof(CardFace.Label), card.Label);
+        builder.AddAttribute(6, "draggable", "true");
+        builder.AddAttribute(7, "data-pile", PileId(pile));
+        builder.AddAttribute(8, "data-run", runLength);
+        builder.OpenComponent<CardFace>(9);
+        builder.AddComponentParameter(10, nameof(CardFace.Label), card.Label);
         builder.CloseComponent();
         builder.CloseElement();
     };
@@ -167,6 +173,55 @@ else
         await MoveToAsync(pile);
     }
 
+    private static string PileId(SolitaireSessionPile pile) => pile.Kind switch
+    {
+        SolitaireSessionPileKind.Waste => "waste",
+        SolitaireSessionPileKind.Foundation => $"foundation-{pile.Index}",
+        _ => $"tableau-{pile.Index}",
+    };
+
+    private static SolitaireSessionPile ParsePile(string id) => id switch
+    {
+        "waste" => SolitaireSessionPile.Waste,
+        _ when id.StartsWith("foundation-", StringComparison.Ordinal) => SolitaireSessionPile.Foundation(PileIndex(id)),
+        _ => SolitaireSessionPile.Tableau(PileIndex(id)),
+    };
+
+    private static int PileIndex(string id) => int.Parse(id[(id.IndexOf('-', StringComparison.Ordinal) + 1)..], System.Globalization.CultureInfo.InvariantCulture);
+
+    /// <summary>Called by solitaire-drag.js when a dragged card or run is dropped on a pile.</summary>
+    [JSInvokable]
+    public Task DropAsync(string from, int runLength, string to) => InvokeAsync(async () =>
+    {
+        if (view is null)
+        {
+            return;
+        }
+
+        rejection = null;
+        selection = ParsePile(from);
+        selectionCount = selection.Kind == SolitaireSessionPileKind.Tableau ? runLength : 1;
+        SolitaireSessionPile destination = ParsePile(to);
+        if (selection == destination)
+        {
+            ClearSelection();
+        }
+        else
+        {
+            await ShowLegalTargetsAsync();
+            if (legalTargets.Contains(destination))
+            {
+                await MoveToAsync(destination);
+            }
+            else
+            {
+                ClearSelection();
+                rejection = "That is not a legal move for the selected card.";
+            }
+        }
+
+        StateHasChanged();
+    });
     private async Task ShowLegalTargetsAsync()
     {
         legalTargets = [];
@@ -251,6 +306,18 @@ else
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (view is not null && self is null)
+        {
+            self = DotNetObjectReference.Create(this);
+            try
+            {
+                await JS.InvokeVoidAsync("solitaireDrag.register", self);
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+        }
+
         if (!focusPending || view?.Outcome is null)
         {
             return;
@@ -264,6 +331,7 @@ else
     {
         await disposal.CancelAsync();
         disposal.Dispose();
+        self?.Dispose();
         if (view is not null)
         {
             await Sessions.LeaveSessionAsync(view.SessionId, CancellationToken.None);

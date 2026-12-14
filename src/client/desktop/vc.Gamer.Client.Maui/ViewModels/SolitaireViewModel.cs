@@ -12,6 +12,7 @@ public sealed class SolitaireViewModel(IGameSessionManager manager) : GameViewMo
     private SolitaireSessionPile? selection;
     private int selectionCount;
     private string? selectionText;
+    private HashSet<SolitaireSessionPile> legalTargets = [];
 
     public override string StatusLine => View is null ? string.Empty : $"{View.Status} {selectionText}".TrimEnd();
 
@@ -82,7 +83,10 @@ public sealed class SolitaireViewModel(IGameSessionManager manager) : GameViewMo
         {
             selection = pile;
             selectionCount = pile.Kind == SolitaireSessionPileKind.Tableau ? runLength : 1;
-            selectionText = "Card selected. Choose a pile to move it to, or press Escape to cancel.";
+            await ShowLegalTargetsAsync();
+            selectionText = legalTargets.Count > 0
+                ? "Card selected. The highlighted piles are legal moves; press Escape to cancel."
+                : "Card selected, but it has no legal move. Press Escape to cancel.";
             Refresh();
             return;
         }
@@ -126,6 +130,20 @@ public sealed class SolitaireViewModel(IGameSessionManager manager) : GameViewMo
         selection = null;
         selectionCount = 0;
         selectionText = null;
+        legalTargets = [];
+    }
+
+    private async Task ShowLegalTargetsAsync()
+    {
+        legalTargets = [];
+        var legal = await manager.GetLegalActionsAsync(View!.SessionId, Token);
+        if (legal.Success)
+        {
+            legalTargets = [.. legal.Value!
+                .OfType<SolitaireMoveCardsAction>()
+                .Where(move => move.Source == selection && move.Count == selectionCount)
+                .Select(move => move.Destination)];
+        }
     }
 
     private static SolitaireSessionPile ParsePile(string id) => id switch
@@ -164,7 +182,7 @@ public sealed class SolitaireViewModel(IGameSessionManager manager) : GameViewMo
         }
 
         PresentedControl? target = selection is not null && selection != pile
-            ? new PresentedControl($"target|{id}", $"Move here: {pileName}", $"Move here: {pileName}")
+            ? new PresentedControl($"target|{id}", $"Move here: {pileName}", $"Move here: {pileName}", IsHighlighted: legalTargets.Contains(pile))
             : null;
         return new PilePresentation(pileName, items, cards.Count == 0 ? $"{pileName}, empty" : null, target);
     }

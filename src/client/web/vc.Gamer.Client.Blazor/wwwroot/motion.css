@@ -52,3 +52,7 @@
 .cell .mark, .chess-board .piece { display: inline-block; animation: piece-land var(--motion-piece-land) var(--motion-ease) both; }
 .checkers-board .square.red, .checkers-board .square.black { animation: piece-land var(--motion-piece-land) var(--motion-ease) both; }
 .checkers-board .square.selected, .checkers-board .square.destination, .chess-board .square.selected { animation: square-pulse var(--motion-square-pulse) var(--motion-ease) 1; }
+
+/* Solitaire drag and drop: legal piles are outlined while a card is dragged */
+.solitaire .sol-pile { transition: outline-color var(--motion-card-lift) var(--motion-ease); }
+.solitaire.dragging .sol-pile { outline: 3px dashed var(--colorBrandStroke1, #0f6cbd); outline-offset: 2px; }
