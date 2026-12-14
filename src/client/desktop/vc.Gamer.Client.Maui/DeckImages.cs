@@ -31,6 +31,33 @@ internal static class DeckImages
         return name is null ? null : ImageSource.FromFile($"deck_{Key}_{name}.png");
     }
 
+    /// <summary>The board image of the chosen theme; game is chess, checkers or tic_tac_toe.</summary>
+    public static ImageSource Board(string game) => ImageSource.FromFile($"board_{Key}_{game}.png");
+
+    /// <summary>The piece or mark image of the chosen theme for a square, or null for an empty square.</summary>
+    public static ImageSource? Piece(string game, string text, string? tone)
+    {
+        string? name = PieceName(game, text, tone);
+        return name is null ? null : ImageSource.FromFile($"piece_{Key}_{game}_{name}.png");
+    }
+
+    public static string? PieceName(string game, string text, string? tone) => game switch
+    {
+        "tic_tac_toe" => text switch { "X" => "x", "O" => "o", _ => null },
+        "checkers" => text switch { "R" => "red_man", "RK" => "red_king", "B" => "light_man", "BK" => "light_king", _ => null },
+        "chess" when text.Length == 1 && tone is "white" or "black" => (text[0] - 0x265A) switch
+        {
+            0 => $"{tone}_king",
+            1 => $"{tone}_queen",
+            2 => $"{tone}_rook",
+            3 => $"{tone}_bishop",
+            4 => $"{tone}_knight",
+            5 => $"{tone}_pawn",
+            _ => null,
+        },
+        _ => null,
+    };
+
     public static string? FaceName(string label)
     {
         if (label.Length < 2)

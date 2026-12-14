@@ -8,7 +8,7 @@ public sealed class TicTacToeRenderer(TicTacToeViewModel model) : GameRenderer
 
     protected override View Build()
     {
-        Grid board = new() { ColumnSpacing = 4, RowSpacing = 4, HorizontalOptions = LayoutOptions.Start };
+        Grid board = new() { ColumnSpacing = 0, RowSpacing = 0, HorizontalOptions = LayoutOptions.Start };
         SemanticProperties.SetDescription(board, "Tic-Tac-Toe board");
         for (int index = 0; index < 3; index++)
         {
@@ -20,10 +20,10 @@ public sealed class TicTacToeRenderer(TicTacToeViewModel model) : GameRenderer
         for (int index = 0; index < cells.Count; index++)
         {
             PresentedControl cell = cells[index];
-            board.Add(Action(cell, () => model.PlaceAsync(cell.Key!), 72), index % 3, index / 3);
+            board.Add(BoardSquare(cell, () => model.PlaceAsync(cell.Key!), 88, "tic_tac_toe"), index % 3, index / 3);
         }
 
-        VerticalStackLayout layout = new() { Spacing = 12, Children = { board } };
+        VerticalStackLayout layout = new() { Spacing = 12, Children = { OnBoard(board, "tic_tac_toe", 88, 3) } };
         if (model.CanPlayAgain)
         {
             layout.Add(Action(new PresentedControl(TicTacToeViewModel.PlayAgainKey, "Play again", "Play again"), model.PlayAgainAsync));

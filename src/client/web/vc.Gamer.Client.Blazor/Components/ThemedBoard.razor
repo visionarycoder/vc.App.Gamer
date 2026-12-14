@@ -1,0 +1,19 @@
+@implements IDisposable
+@inject DeckPreference Deck
+
+@* The board art of the chosen theme sits behind the board; the squares stay real buttons laid over it (see boards.css). *@
+<div class="board-art board-art-@Game" style="@($"background-image:url('{Deck.BoardUrl(Game)}')")">@ChildContent</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Game { get; set; } = "";
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    protected override void OnInitialized() => Deck.Changed += OnChanged;
+
+    private void OnChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Deck.Changed -= OnChanged;
+}

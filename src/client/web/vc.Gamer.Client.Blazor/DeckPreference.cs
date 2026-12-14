@@ -18,6 +18,12 @@ public sealed class DeckPreference(IJSRuntime js)
 
     public string BackUrl => $"decks/{Key}/back.png";
 
+    /// <summary>The board art of the chosen theme for a game key such as "chess".</summary>
+    public string BoardUrl(string game) => $"boards/{Key}/{game}.png";
+
+    /// <summary>The piece or mark art of the chosen theme, for example ("chess", "white-king") or ("tic-tac-toe", "x").</summary>
+    public string PieceUrl(string game, string piece) => $"pieces/{Key}/{game}/{piece}.png";
+
     /// <summary>Maps a short label such as "10♠" to the face image, or null when the label is not a card.</summary>
     public string? FaceUrl(string label)
     {

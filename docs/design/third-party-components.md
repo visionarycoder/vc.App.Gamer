@@ -3,7 +3,7 @@ title: Third-party UI components and provenance
 address: suite/design/third-party-components
 owner: agent/sa
 status: draft
-version: 0.2.0
+version: 0.3.0
 last_updated: 2026-12-13
 tags: [gamer, design, provenance, security]
 ---
@@ -23,6 +23,7 @@ Recorded at C2-1 (security review SEC conditions: pin and review the Fluent pack
 | Asset | Where | Provenance |
 | --- | --- | --- |
 | Playing card decks Heritage and Midnight (52 faces and a back each, 480 x 672 PNG) and `manifest.json` (sha256 `D7711AE0E64017C07AA684E309838344E1E8119C39B50879F51D21323E46D6BC`) | Blazor `wwwroot/decks/<deck>/`; MAUI `Resources/Images/deck_<deck>_<suit>_<rank>.png` | **AI-generated** by ChatGPT (model version and prompts not supplied), supplied by the CEO in `gamer-playing-card-decks.zip` on 2026-12-13. Original artwork; no Microsoft Solitaire Collection material. Non-commercial proof of concept; ownership of the output is not a gating concern (ADR-039). Not fetched at runtime |
+| Themed board and piece art, Heritage and Midnight: Chess and Checkers boards, Tic-Tac-Toe board (928 x 928 PNG), 2 Tic-Tac-Toe marks, 4 Checkers pieces and 12 Chess pieces per theme (256 x 256 PNG, anchor 128,128). Manifest sha256: board art `5200A18582D73A5D8430FD240054A3371B12BB0F1494BA67503EF0FAAA4FF87F`, game pieces `D80FCC56C01F568E3BF4940CE73D3EA865AE99C89011B04BF52F7806873CD809`, Tic-Tac-Toe boards `D1951EAE7C4DB24879F25D2A6F8CC30D228C31ECD8C5278E2DBB97706BE59D60` | Blazor `wwwroot/boards/<theme>/<game>.png` and `wwwroot/pieces/<theme>/<game>/<piece>.png`; MAUI `Resources/Images/board_<theme>_<game>.png` and `piece_<theme>_<game>_<piece>.png`. The theme follows the deck choice | **AI-generated** by ChatGPT on 2026-12-13 (model version and prompts not supplied), supplied by the CEO in `gamer-board-art.zip`, `gamer-game-pieces.zip` and `gamer-tic-tac-toe-boards.zip`. The backgammon assets in those zips are not vendored yet. Original artwork; non-commercial proof of concept (ADR-039). Not fetched at runtime |
 
 ## Conditions carried from the security review
 

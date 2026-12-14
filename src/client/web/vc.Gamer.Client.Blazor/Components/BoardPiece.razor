@@ -1,0 +1,28 @@
+@implements IDisposable
+@inject DeckPreference Deck
+
+@* The piece is a background image; its text stays in the DOM for assistive technology and tests but is not drawn over the art. *@
+<span class="piece-art @Class" style="@($"background-image:url('{Deck.PieceUrl(Game, Piece)}')")" @attributes="Attributes">@Text</span>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Game { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public string Piece { get; set; } = "";
+
+    [Parameter]
+    public string? Text { get; set; }
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? Attributes { get; set; }
+
+    protected override void OnInitialized() => Deck.Changed += OnChanged;
+
+    private void OnChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Deck.Changed -= OnChanged;
+}

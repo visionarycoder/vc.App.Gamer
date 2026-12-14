@@ -8,7 +8,7 @@ public sealed class CheckersRenderer(CheckersViewModel model) : GameRenderer
 
     protected override View Build()
     {
-        Grid board = new() { ColumnSpacing = 2, RowSpacing = 2, HorizontalOptions = LayoutOptions.Start };
+        Grid board = new() { ColumnSpacing = 0, RowSpacing = 0, HorizontalOptions = LayoutOptions.Start };
         SemanticProperties.SetDescription(board, "Checkers board");
         for (int index = 0; index < 8; index++)
         {
@@ -23,11 +23,11 @@ public sealed class CheckersRenderer(CheckersViewModel model) : GameRenderer
             {
                 if (rows[row][column] is { } square)
                 {
-                    board.Add(Action(square, () => model.ChooseAsync(square.Key!), 52), column, row);
+                    board.Add(BoardSquare(square, () => model.ChooseAsync(square.Key!), 52, "checkers"), column, row);
                 }
                 else
                 {
-                    board.Add(new BoxView { Color = Color.FromArgb("#D8D8D8"), WidthRequest = 52, HeightRequest = 52 }, column, row);
+                    board.Add(new BoxView { Color = Colors.Transparent, WidthRequest = 52, HeightRequest = 52 }, column, row);
                 }
             }
         }
@@ -35,7 +35,7 @@ public sealed class CheckersRenderer(CheckersViewModel model) : GameRenderer
         VerticalStackLayout layout = new()
         {
             Spacing = 12,
-            Children = { Paragraph("Select a piece, then select the square to move it to."), board },
+            Children = { Paragraph("Select a piece, then select the square to move it to."), OnBoard(board, "checkers", 52, 8) },
         };
         if (model.CanPlayAgain)
         {

@@ -21,6 +21,8 @@
   <ItemGroup>
     <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
     <MauiImage Update="Resources\Images\deck_*.png" Resize="true" BaseSize="72,101" />
+    <MauiImage Update="Resources\Images\board_*.png" Resize="true" BaseSize="464,464" />
+    <MauiImage Update="Resources\Images\piece_*.png" Resize="true" BaseSize="64,64" />
     <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
   </ItemGroup>
 

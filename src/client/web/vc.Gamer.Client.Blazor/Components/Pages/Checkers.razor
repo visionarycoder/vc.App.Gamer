@@ -17,6 +17,7 @@ else
     <p class="rejection" role="alert">@rejection</p>
     <p>Select a piece, then select the square to move it to.</p>
 
+    <ThemedBoard Game="checkers">
     <table class="checkers-board" aria-label="Checkers board">
         @for (int row = 8; row >= 1; row--)
         {
@@ -40,13 +41,14 @@ else
                                     aria-label="@Label(current, isSelected, isDestination)"
                                     aria-pressed="@(isSelected ? "true" : "false")"
                                     @ref="squareButtons[key]"
-                                    @onclick="() => ChooseAsync(current)">@PieceText(current.Piece)</button>
+                                    @onclick="() => ChooseAsync(current)">@if (current.Piece is { } piece) { <BoardPiece Game="checkers" Piece="@PieceArt(piece)" Text="@PieceText(piece)" @key="@PieceArt(piece)" /> } else { <text>&nbsp;</text> }</button>
                         </td>
                     }
                 }
             </tr>
         }
     </table>
+    </ThemedBoard>
 
     @if (view.Outcome is not null)
     {
@@ -148,6 +150,10 @@ else
         { Kind: CheckersSessionPieceKind.Man } => "B",
         _ => "BK",
     };
+
+    // The art names the Black side "light".
+    private static string PieceArt(CheckersSessionPiece piece) =>
+        $"{(piece.Side == CheckersSessionSide.Red ? "red" : "light")}-{(piece.Kind == CheckersSessionPieceKind.Man ? "man" : "king")}";
 
     private static string PieceClass(CheckersSessionPiece? piece) => piece is null ? "empty" : piece.Side == CheckersSessionSide.Red ? "red" : "black";
 

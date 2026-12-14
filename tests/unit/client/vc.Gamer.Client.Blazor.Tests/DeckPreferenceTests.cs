@@ -75,4 +75,33 @@ public sealed class DeckPreferenceTests : BunitContext
             }
         }
     }
+
+    [Fact]
+    public void EveryBoardAndPieceIsCompleteInBothClients()
+    {
+        string root = AppContext.BaseDirectory;
+        while (!File.Exists(Path.Combine(root, "Gamer.slnx")))
+        {
+            root = Path.GetDirectoryName(root)!;
+        }
+
+        string wwwroot = Path.Combine(root, "src", "client", "web", "vc.Gamer.Client.Blazor", "wwwroot");
+        string maui = Path.Combine(root, "src", "client", "desktop", "vc.Gamer.Client.Maui", "Resources", "Images");
+        string[] chess = [.. new[] { "white", "black" }.SelectMany(side => new[] { "king", "queen", "rook", "bishop", "knight", "pawn" }.Select(kind => $"{side}-{kind}"))];
+        string[] checkers = ["red-man", "red-king", "light-man", "light-king"];
+        string[] marks = ["x", "o"];
+        foreach ((string deck, _) in DeckPreference.Decks)
+        {
+            foreach ((string game, string[] pieces) in new[] { ("chess", chess), ("checkers", checkers), ("tic-tac-toe", marks) })
+            {
+                Assert.True(File.Exists(Path.Combine(wwwroot, "boards", deck, $"{game}.png")), $"{deck} {game} board (web)");
+                Assert.True(File.Exists(Path.Combine(maui, $"board_{deck}_{game.Replace('-', '_')}.png")), $"{deck} {game} board (maui)");
+                foreach (string piece in pieces)
+                {
+                    Assert.True(File.Exists(Path.Combine(wwwroot, "pieces", deck, game, $"{piece}.png")), $"{deck} {game} {piece} (web)");
+                    Assert.True(File.Exists(Path.Combine(maui, $"piece_{deck}_{game.Replace('-', '_')}_{piece.Replace('-', '_')}.png")), $"{deck} {game} {piece} (maui)");
+                }
+            }
+        }
+    }
 }

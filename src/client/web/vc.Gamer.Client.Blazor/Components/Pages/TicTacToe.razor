@@ -16,6 +16,7 @@ else
     <p class="status" role="status">@view.Status</p>
     <p class="rejection" role="alert">@rejection</p>
 
+    <ThemedBoard Game="tic-tac-toe">
     <table aria-label="Tic-Tac-Toe board">
         @for (int row = 0; row < 3; row++)
         {
@@ -30,12 +31,13 @@ else
                                 class="cell @(winning ? "winning" : null)"
                                 aria-label="@(winning ? $"{cell.Name}, in winning line" : cell.Name)"
                                 @ref="cellButtons[index]"
-                                @onclick="() => PlaceAsync(cell)">@if (cell.Mark is { } mark) { <span class="mark" @key="mark">@mark</span> } else { <text>&nbsp;</text> }</button>
+                                @onclick="() => PlaceAsync(cell)">@if (cell.Mark is { } mark) { <BoardPiece Class="mark" Game="tic-tac-toe" Piece="@mark.ToString().ToLowerInvariant()" Text="@mark.ToString()" @key="mark" /> } else { <text>&nbsp;</text> }</button>
                     </td>
                 }
             </tr>
         }
     </table>
+    </ThemedBoard>
 
     @if (view.Outcome is not null)
     {

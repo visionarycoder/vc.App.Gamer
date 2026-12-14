@@ -81,6 +81,40 @@ public abstract class GameRenderer
         return button;
     }
 
+    /// <summary>A transparent square over the board art; the piece image replaces the glyph while the description stays for assistive technology.</summary>
+    protected Button BoardSquare(PresentedControl control, Func<Task> onActivated, double size, string game)
+    {
+        Button button = Action(control, onActivated, size);
+        button.Text = string.Empty;
+        button.Padding = size * 0.06;
+        button.CornerRadius = 0;
+        button.BackgroundColor = control.IsHighlighted ? Color.FromArgb("#80FFE680") : Colors.Transparent;
+        button.BorderWidth = control.IsPressed ? 3 : 0;
+        button.BorderColor = Colors.Gold;
+        if (DeckImages.Piece(game, control.Text, control.Tone) is { } piece)
+        {
+            button.ImageSource = piece;
+        }
+
+        return button;
+    }
+
+    /// <summary>Lays the squares over the themed board art. The art is 928 px square and the 8 x 8 (or 3 x 3) play area starts 64 px (65 px) in.</summary>
+    protected static View OnBoard(Grid squares, string game, double cell, int count)
+    {
+        double origin = (count == 3 ? 65.0 / 266.0 : 0.64) * cell;
+        double total = (count * cell) + (2 * origin);
+        squares.Margin = new Thickness(origin);
+        squares.HorizontalOptions = LayoutOptions.Start;
+        squares.VerticalOptions = LayoutOptions.Start;
+        Grid host = new() { WidthRequest = total, HeightRequest = total, HorizontalOptions = LayoutOptions.Start };
+        Image art = new() { Source = DeckImages.Board(game), Aspect = Aspect.Fill };
+        SemanticProperties.SetDescription(art, string.Empty);
+        host.Add(art);
+        host.Add(squares);
+        return host;
+    }
+
     protected Label Text(PresentedControl control, double fontSize = 16)
     {
         Label label = new() { Text = control.Text, FontSize = fontSize, TextColor = ToneColor(control.Tone) ?? Colors.Black };
