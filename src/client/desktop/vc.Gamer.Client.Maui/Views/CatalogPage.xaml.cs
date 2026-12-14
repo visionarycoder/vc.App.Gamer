@@ -7,10 +7,12 @@ public partial class CatalogPage : ContentPage
 {
     private readonly IServiceProvider services;
     private readonly CatalogViewModel model;
+    private readonly ICatalogManager catalog;
 
     public CatalogPage(IServiceProvider services, ICatalogManager catalog)
     {
         this.services = services;
+        this.catalog = catalog;
         model = new CatalogViewModel(catalog, [.. GameScreens.All.Select(screen => screen.Key)]);
         InitializeComponent();
         DeckPicker.ItemsSource = DeckImages.Decks.Select(deck => deck.Name).ToList();
@@ -53,7 +55,10 @@ public partial class CatalogPage : ContentPage
                     Button button = new() { Text = item.Name, AutomationId = $"game-{item.GameKey}", HorizontalOptions = LayoutOptions.Start, ImageSource = FluentIcons.Image(FluentIcons.Games) };
                     SemanticProperties.SetDescription(button, item.Name);
                     button.Clicked += async (_, _) => await OpenAsync(item.GameKey);
-                    section.Add(button);
+                    Button help = new() { Text = "How to play", AutomationId = $"help-{item.GameKey}", HorizontalOptions = LayoutOptions.Start };
+                    SemanticProperties.SetDescription(help, $"How to play {item.Name}");
+                    help.Clicked += async (_, _) => await Navigation.PushAsync(new HelpPage(item.GameKey, catalog));
+                    section.Add(new HorizontalStackLayout { Spacing = 8, Children = { button, help } });
                 }
                 else
                 {

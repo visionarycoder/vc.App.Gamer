@@ -1,4 +1,5 @@
 using vc.Gamer.Client.Maui.ViewModels;
+using vc.Gamer.Manager.Catalog.Contract;
 
 namespace vc.Gamer.Client.Maui.Views;
 
@@ -8,7 +9,9 @@ public partial class GamePage : ContentPage
     private readonly IServiceScope scope;
     private readonly IGameViewModel model;
     private readonly GameRenderer renderer;
+    private readonly FirstPlayCoach coach;
     private string? announced;
+    private bool helpOpen;
 
     public GamePage(GameScreen screen, IServiceScope scope)
     {
@@ -23,6 +26,7 @@ public partial class GamePage : ContentPage
         StartButton.Text = screen.StartText;
         SemanticProperties.SetDescription(StartButton, screen.StartText);
         model.Changed += OnModelChanged;
+        coach = new FirstPlayCoach(new PreferencesFirstPlayStore(), screen.Key);
     }
 
     protected override void OnHandlerChanged()
@@ -45,15 +49,48 @@ public partial class GamePage : ContentPage
 #endif
     }
 
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        if (helpOpen)
+        {
+            helpOpen = false;
+            return;
+        }
+
+        coach.Open();
+        CoachLabel.Text = coach.Text;
+        CoachPanel.IsVisible = coach.IsVisible;
+    }
+
     protected override async void OnDisappearing()
     {
         base.OnDisappearing();
+        if (helpOpen)
+        {
+            // The help page sits on top of this one; the game stays alive until the player really leaves.
+            return;
+        }
+
         model.Changed -= OnModelChanged;
         await model.DisposeAsync();
         scope.Dispose();
     }
 
     private async void OnStartClicked(object? sender, EventArgs e) => await model.StartAsync();
+
+    private async void OnHelpClicked(object? sender, EventArgs e)
+    {
+        helpOpen = true;
+        await Navigation.PushAsync(new HelpPage(screen.Key, scope.ServiceProvider.GetRequiredService<ICatalogManager>()));
+    }
+
+    private void OnCoachDismissed(object? sender, EventArgs e)
+    {
+        coach.Dismiss();
+        CoachPanel.IsVisible = false;
+        HelpButton.Focus();
+    }
 
     private async void OnBackClicked(object? sender, EventArgs e) => await Navigation.PopAsync();
 

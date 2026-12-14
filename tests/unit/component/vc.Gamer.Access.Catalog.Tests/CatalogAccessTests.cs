@@ -24,6 +24,18 @@ public sealed class CatalogAccessTests
     }
 
     [Fact]
+    public async Task EveryShippedGameHasGoalRulesAndTips()
+    {
+        var response = await new CatalogAccess().ListGamesAsync(default);
+
+        Assert.All(response.Value!.Where(game => game.Shipped), game =>
+        {
+            Assert.Equal(["Goal", "Rules", "Tips"], game.Rules!.Select(section => section.Heading));
+            Assert.All(game.Rules!, section => Assert.False(string.IsNullOrWhiteSpace(section.Text)));
+        });
+    }
+
+    [Fact]
     public async Task MalformedDocumentIsAFaultNotAnException()
     {
         var response = await new CatalogAccess("{ not json").ListGamesAsync(default);

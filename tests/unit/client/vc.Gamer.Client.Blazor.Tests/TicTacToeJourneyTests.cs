@@ -22,7 +22,7 @@ public sealed class TicTacToeJourneyTests : BunitContext
     {
         IRenderedComponent<Home> home = Render<Home>();
 
-        Assert.Equal(["/games/tic-tac-toe", "/games/checkers", "/games/solitaire", "/games/gin-rummy", "/games/five-card-stud", "/games/chess"], home.FindAll("a").Select(a => a.GetAttribute("href")));
+        Assert.Equal(["/games/tic-tac-toe", "/games/checkers", "/games/solitaire", "/games/gin-rummy", "/games/five-card-stud", "/games/chess"], home.FindAll("a:not(.help-link)").Select(a => a.GetAttribute("href")));
         Assert.DoesNotContain(home.FindAll("span"), span => span.TextContent.Contains("(not yet available)"));
     }
 
