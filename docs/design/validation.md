@@ -3,7 +3,7 @@ title: Gamer design validation and traceability
 address: suite/design/validation
 owner: agent/sa
 status: draft
-version: 0.5.1
+version: 0.5.2
 last_updated: 2026-12-13
 tags: [gamer, design, validation, traceability]
 ---
@@ -199,3 +199,27 @@ Parity acceptance for every game (CHK-AC-08, SOL-AC-07, GIN-AC-07, FCS-AC-05, CH
 Revision 0.5.0 status of these items: V-2 and V-9 are resolved by the CEO's acceptance of ADR-040 on 2026-12-13 (ADR-033, 035 and 036 rejected in their Ifx form). V-1 remains open (ontology 0.7.0). V-3 remains open (record the `vc.Ifx` 0.5.1 artifact version, source revision and digest and the local feed). Other items are unchanged.
 
 Design approval: the CEO approved system design 0.6.1 on 2026-12-13 with the read-only `vc.Ifx` constraint. Approval of this document, the interactions and the decisions is pending: CEO: ______ Date: ______
+
+## Cycle 2 verification evidence and residual risks (2026-12-13)
+
+Evidence for C2-3 to C2-6 (full build with 0 warnings, all tests pass, `framework validate` valid).
+
+| Requirement | Evidence |
+| --- | --- |
+| UI-FR-004 legal-move support | `LegalActionTests` (all six games); Solitaire and Gin bUnit tests; Playwright `SolitaireUiTests` (highlighting, drag to a legal pile, rejected drop); MAUI view-model parity tests (`MauiParityTests`) |
+| UI-FR-001 board and piece art | `BoardArtUiTests` (Playwright, both themes); `EveryBoardAndPieceIsCompleteInBothClients` |
+| UI-FR-006 rules and how-to-play | `HelpTests`, `HelpParityTests`, `HelpUiTests` |
+| UI-FR-005 parity and accessibility (UI-6) | `AccessibilityUiTests`: axe WCAG 2 A, AA and 2.1 AA with no violations on the home page, six game pages and a help page, in light and dark colour schemes, plus a keyboard Tab check; reduced-motion tests in `MotionUiTests`; keyboard play in `BoardArtUiTests` and `SolitaireUiTests`; MAUI view-model parity tests |
+| Security condition SEC-06 | Partly verified: `src` has no logging or telemetry tags, and session keys do not appear in routes or URLs. Not verified: that one circuit cannot read another circuit''s session (no test exists) |
+
+Residual risks, accepted or open:
+
+| ID | Risk | Status |
+| --- | --- | --- |
+| R-C2-1 | The MAUI window, deck, board and help pages, and MAUI motion have never been launched. MAUI window automation is out of scope (CEO 2026-12-13, plan item 11) | Accepted by the CEO |
+| R-C2-2 | Web accessibility is checked with axe only (automated checks catch part of WCAG); no screen-reader or manual contrast review | Open |
+| R-C2-3 | Drag of a `<button>` is tested in Chromium only (Firefox and WebKit not run) | Open |
+| R-C2-4 | Solitaire drop handler has no bUnit test; covered by Playwright only | Open |
+| R-C2-5 | One Playwright test failed once in a full parallel run and passed in three isolated runs; the test was not identified. Suspected load from parallel test projects | Open: identify it, or run the UI project serially |
+| R-C2-6 | SEC-06 cross-circuit isolation not tested (see above) | Open |
+| R-C2-7 | Black Checkers pieces use the "light" art pieces; the AI-generated art has not been reviewed for fit by the CEO | Open |

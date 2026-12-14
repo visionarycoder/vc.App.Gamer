@@ -3,7 +3,7 @@ title: Framework feedback from the Gamer suite
 address: suite/plan/framework-feedback
 owner: agent/pm
 status: draft
-version: 0.1.0
+version: 0.2.0
 last_updated: 2026-12-13
 tags: [gamer, framework, feedback]
 ---
@@ -54,3 +54,7 @@ Gaps found while using the adopted Framework baseline (Framework `db59305`, Gove
 **Suggested change:** print the hydrate step in the upgrade receipt.
 
 **Suite action taken:** none yet.
+
+## FB-04 to FB-14 Cycle 2 process gaps
+
+Eleven further gaps (approval packets, directive scope, intake on a built suite, design overlays, real-browser smoke, waived verification, status row growth, work-item renumbering, build mode, parallel work, undocumented dependencies and evidence) are written up in full, with evidence and suggested changes, in [[framework-gaps-cycle2|Cycle 2 process gaps]] (GP-01 to GP-10). Map: FB-04 = GP-01, FB-05 = GP-02, FB-06 = GP-03, FB-07 = GP-04, FB-08 = GP-05, FB-09 = GP-06, FB-10 = GP-07, FB-11 = GP-08, FB-12 = GP-09, FB-13 = GP-10, FB-14 = GP-11.

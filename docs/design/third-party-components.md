@@ -3,7 +3,7 @@ title: Third-party UI components and provenance
 address: suite/design/third-party-components
 owner: agent/sa
 status: draft
-version: 0.3.0
+version: 0.3.1
 last_updated: 2026-12-13
 tags: [gamer, design, provenance, security]
 ---
@@ -17,6 +17,7 @@ Recorded at C2-1 (security review SEC conditions: pin and review the Fluent pack
 | `Microsoft.FluentUI.AspNetCore.Components` | 5.1.0 (latest stable at C2-1, 2026-12-13) | nuget.org, owner Microsoft | MIT | Blazor client | Theme service (light, dark, system), layout, buttons, text. Loads no remote assets. The theme choice is the only value it stores in the browser |
 | `Microsoft.FluentUI.AspNetCore.Components.Icons` | 5.1.0 | nuget.org, owner Microsoft | MIT | Blazor client | Compiled icon classes; no network use |
 | Fluent System Icons font `FluentSystemIcons-Regular.ttf` | `main` as downloaded 2026-12-13 | github.com/microsoft/fluentui-system-icons `fonts/` | MIT (`Resources/Fonts/FluentSystemIcons.LICENSE.txt`) | MAUI client | sha256 `8A8A6A93C3A41540FF88DFEA6E070791F4513A0E26A72753CF55B5275FD7E1DA`; registered under the alias `FluentIcons`; glyphs in `FluentIcons.cs` |
+| `Deque.AxeCore.Playwright` | 4.14.0 (latest stable, 2026-12-13) | nuget.org (axe-core by Deque) | MPL-2.0 (check the package metadata before any release) | Test project `tests/ui/vc.Gamer.Client.Blazor.UiTests` only | Runs axe-core WCAG 2 A/AA/2.1 AA checks in the browser. Not shipped with either client; the scan runs against a local server |
 
 ## Art assets (AI-generated, CEO-supplied)
 
