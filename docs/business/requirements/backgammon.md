@@ -3,7 +3,7 @@ title: Backgammon requirements
 address: gamer/business/backgammon/requirements
 owner: agent/po
 status: draft
-version: 0.1.1
+version: 0.1.2
 last_updated: 2026-12-13
 tags: [gamer, backgammon, requirements, board]
 ---
@@ -48,7 +48,7 @@ New game requested by the CEO on 2026-12-13 (BG-IN-001), added alongside the the
 | Area | Owner | Decision needed |
 | --- | --- | --- |
 | Variant | CEO | Decided 2026-12-13: doubling cube and gammon and backgammon scoring are included (BG-BR-007, BG-BR-010); single game, not a match (match play, the Crawford rule and the Jacoby rule are not included). |
-| Input | PO | Confirm moves are made by selecting a checker and a destination point, with dice moves chosen from the shown legal destinations. |
+| Input | CEO | Decided 2026-12-13: moves are made by selecting a checker and then a destination point, with dice moves chosen from the shown legal destinations. |
 | Opponent | CEO | Decided 2026-12-13: two people on one device; no computer opponent at this time. |
 | Art | CEO | Decided 2026-12-13: supplied by the CEO, ChatGPT-generated: boards, checkers (15 per side, red and light), dice (red and light, faces 1 to 6) and doubling cube faces 2 to 64, in the Heritage and Midnight themes, 256x256 PNG anchored at 128,128. |
 
