@@ -3,7 +3,7 @@ title: Gamer project plan
 address: suite/plan/project-plan
 owner: agent/pm
 status: draft
-version: 0.5.11
+version: 0.5.12
 last_updated: 2026-12-13
 tags: [gamer, plan, schedule]
 ---
@@ -200,7 +200,7 @@ Increments I1 to I9 above describe the first delivery cycle. Cycle 2 follows; it
 | C2-4 Board art and pieces | UI-5 for Tic-Tac-Toe, Checkers and Chess | UI-FR-001 | C2-1 |
 | C2-5 Rules and how-to-play | UI-7: Catalog help content, help page, first-play prompt and coach marks in both clients | UI-FR-006 | C2-1 |
 | C2-6 Parity and accessibility | UI-6 | UI-FR-005 | C2-2 to C2-5 |
-| C2-7 Backgammon (next new requirement) | New engine, Catalog row, help content, client screens with the supplied art. Needs its own system-design, ontology and verification detail before it starts | `backgammon.md` | C2-0, C2-5 |
+| C3-0 Backgammon (next new requirement) | New engine, Catalog row, help content, client screens with the supplied art. Needs its own system-design, ontology and verification detail before it starts | `backgammon.md` | C2-0, C2-5 |
 
 Cycle 2 stays inside the closed hierarchy and adds no component to any other game's contract (Q-12).
 ## 5. Quality criteria review per increment

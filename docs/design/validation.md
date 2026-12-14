@@ -25,7 +25,7 @@ Re-validates [[system-design|system design]] 0.6.2 (CEO approved system design 0
 | Boundary type inventory | **Pass** | System design 5.7 (0.6.3) updated in C2-0: no competing owners. `LayeringTests` (VT-F-01 to VT-F-05) enforce no Engine-to-Manager reference, Clients on Contracts only, and `IGameEngine` internal to the Manager |
 | Presentation and help requirements (UI-FR-001 to 006) traced to components and interactions | Pass | See the traceability addendum below; INT-10 to INT-12 |
 | Ontology resolution | **Open** | Ontology 0.7.0 is draft; no digest. Entries are cited at revision 1 |
-| Backgammon | Intent only | Designed when its phase starts (system design 10.3, plan C2-7); BG IDs are traced then |
+| Backgammon | Intent only | Designed when its phase starts (system design 10.3, plan C3-0); BG IDs are traced then |
 | Approvals | System design 0.6.1 approved; the rest pending | Plan section 9 |
 
 ### Traceability addendum (UI and help)
