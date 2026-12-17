@@ -3,8 +3,8 @@ title: Gamer design validation and traceability
 address: suite/design/validation
 owner: agent/sa
 status: draft
-version: 0.5.2
-last_updated: 2026-12-13
+version: 0.5.3
+last_updated: 2026-12-17
 tags: [gamer, design, validation, traceability]
 ---
 
@@ -220,6 +220,6 @@ Residual risks, accepted or open:
 | R-C2-2 | Web accessibility is checked with axe only (automated checks catch part of WCAG); no screen-reader or manual contrast review | Open |
 | R-C2-3 | Drag of a `<button>` is tested in Chromium only (Firefox and WebKit not run) | Open |
 | R-C2-4 | Solitaire drop handler has no bUnit test; covered by Playwright only | Open |
-| R-C2-5 | One Playwright test failed once in a full parallel run and passed in three isolated runs; the test was not identified. Suspected load from parallel test projects | Open: identify it, or run the UI project serially |
+| R-C2-5 | One Playwright test failed once in a full parallel run and passed in three isolated runs. Identified as `SolitaireUiTests.DraggingACardMovesItOnlyToALegalPile`: under load the browser intermittently drops the synthetic HTML5 dragstart, so no drop fires and the rejection alert never appears; the drag/drop server path is deterministic. | Resolved 2026-12-17: the test repeats the synthetic drag until the expected outcome appears (bounded retries, safe against double-action); the full UI suite passes 24/24 |
 | R-C2-6 | SEC-06 cross-circuit isolation not tested (see above) | Open |
 | R-C2-7 | Black Checkers pieces use the "light" art pieces; the AI-generated art has not been reviewed for fit by the CEO | Open |
