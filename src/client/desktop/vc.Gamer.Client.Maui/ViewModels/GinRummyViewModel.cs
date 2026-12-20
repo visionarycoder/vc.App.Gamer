@@ -166,7 +166,7 @@ public sealed class GinRummyViewModel(IGameSessionManager manager) : GameViewMod
         legal = [];
         if (View is { Phase: GinSessionPhase.InPlay, HandHidden: false, Stage: GinSessionStage.Discard })
         {
-            var response = await manager.GetLegalActionsAsync(View.SessionId, Token);
+            var response = await sessions.GetLegalActionsAsync(View.SessionId, Token);
             if (response.Success)
             {
                 legal = response.Value!;

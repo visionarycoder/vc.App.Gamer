@@ -96,7 +96,7 @@ else
         legal = [];
         if (view is { Phase: GinSessionPhase.InPlay, HandHidden: false, Stage: GinSessionStage.Discard })
         {
-            ComponentResponse<IReadOnlyList<GameAction>> response = await GameSessions.GetLegalActionsAsync(view.SessionId, disposal.Token);
+            ComponentResponse<IReadOnlyList<GameAction>> response = await Sessions.GetLegalActionsAsync(view.SessionId, disposal.Token);
             if (response.Success)
             {
                 legal = response.Value!;
