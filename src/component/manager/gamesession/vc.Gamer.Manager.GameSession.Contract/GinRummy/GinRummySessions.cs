@@ -41,6 +41,12 @@ public readonly record struct GinRummySessions(IGameSessionManager Manager)
     public Task<ComponentResponse<GinSessionView>> GetViewAsync(string sessionId, CancellationToken cancellationToken) =>
         Manager.GetViewAsync(sessionId, cancellationToken).As<GinSessionView>();
 
+    public Task<ComponentResponse<IReadOnlyList<GameAction>>> GetLegalActionsAsync(string sessionId, CancellationToken cancellationToken) =>
+        Manager.GetLegalActionsAsync(sessionId, cancellationToken);
+
+    public Task<ComponentResponse> ValidateActionAsync(string sessionId, GameAction action, CancellationToken cancellationToken) =>
+        Manager.ValidateActionAsync(sessionId, action, cancellationToken);
+
     public Task<ComponentResponse<GinSessionView>> StartAgainAsync(string sessionId, CancellationToken cancellationToken) =>
         Manager.StartAgainAsync(sessionId, cancellationToken).As<GinSessionView>();
 

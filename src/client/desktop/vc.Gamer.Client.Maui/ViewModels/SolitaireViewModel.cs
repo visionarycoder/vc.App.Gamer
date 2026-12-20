@@ -136,7 +136,7 @@ public sealed class SolitaireViewModel(IGameSessionManager manager) : GameViewMo
     private async Task ShowLegalTargetsAsync()
     {
         legalTargets = [];
-        var legal = await manager.GetLegalActionsAsync(View!.SessionId, Token);
+        var legal = await sessions.GetLegalActionsAsync(View!.SessionId, Token);
         if (legal.Success)
         {
             legalTargets = [.. legal.Value!

@@ -25,6 +25,12 @@ public readonly record struct SolitaireSessions(IGameSessionManager Manager)
     public Task<ComponentResponse<SolitaireSessionView>> GetViewAsync(string sessionId, CancellationToken cancellationToken) =>
         Manager.GetViewAsync(sessionId, cancellationToken).As<SolitaireSessionView>();
 
+    public Task<ComponentResponse<IReadOnlyList<GameAction>>> GetLegalActionsAsync(string sessionId, CancellationToken cancellationToken) =>
+        Manager.GetLegalActionsAsync(sessionId, cancellationToken);
+
+    public Task<ComponentResponse> ValidateActionAsync(string sessionId, GameAction action, CancellationToken cancellationToken) =>
+        Manager.ValidateActionAsync(sessionId, action, cancellationToken);
+
     public Task<ComponentResponse<SolitaireSessionView>> StartAgainAsync(string sessionId, CancellationToken cancellationToken) =>
         Manager.StartAgainAsync(sessionId, cancellationToken).As<SolitaireSessionView>();
 

@@ -225,7 +225,7 @@ else
     private async Task ShowLegalTargetsAsync()
     {
         legalTargets = [];
-        ComponentResponse<IReadOnlyList<GameAction>> legal = await GameSessions.GetLegalActionsAsync(view!.SessionId, disposal.Token);
+        ComponentResponse<IReadOnlyList<GameAction>> legal = await Sessions.GetLegalActionsAsync(view!.SessionId, disposal.Token);
         if (legal.Success)
         {
             legalTargets = [.. legal.Value!
