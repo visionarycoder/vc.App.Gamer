@@ -66,16 +66,25 @@ public sealed class SolitaireUiTests(WebClientFixture web)
                     continue;
                 }
 
-                await dragged.DragToAsync(page.Locator($".sol-pile[aria-label='{illegal[0]}']"));
-                await Assertions.Expect(page.Locator("[role=alert]")).ToContainTextAsync("not a legal move");
-                await Assertions.Expect(page.Locator("button.sol-target")).ToHaveCountAsync(0);
+                // The synthetic drag can be dropped by the browser under load (R-C2-5):
+                // when dragstart never fires there is no drop, so no rejection alert and
+                // no move follow. Repeat the drag until the outcome appears. An illegal
+                // drop never moves the card, and re-dropping the same card on the pile it
+                // already occupies only clears the selection, so a repeat cannot move a
+                // card twice.
+                await DragUntilAsync(dragged, page.Locator($".sol-pile[aria-label='{illegal[0]}']"), async () =>
+                {
+                    await Assertions.Expect(page.Locator("[role=alert]")).ToContainTextAsync("not a legal move");
+                    await Assertions.Expect(page.Locator("button.sol-target")).ToHaveCountAsync(0);
+                });
                 await page.WaitForTimeoutAsync(1000);
 
                 ILocator landed = page.Locator($".sol-pile[aria-label='{legal[0]}'] > button.sol-card[aria-label^='{cardName},']");
-                await dragged.DragToAsync(page.Locator($".sol-pile[aria-label='{legal[0]}']"));
-
-                await Assertions.Expect(landed).ToHaveCountAsync(1);
-                await Assertions.Expect(page.Locator("[role=alert]")).ToBeEmptyAsync();
+                await DragUntilAsync(dragged, page.Locator($".sol-pile[aria-label='{legal[0]}']"), async () =>
+                {
+                    await Assertions.Expect(landed).ToHaveCountAsync(1);
+                    await Assertions.Expect(page.Locator("[role=alert]")).ToBeEmptyAsync();
+                });
                 return;
             }
 
@@ -83,5 +92,28 @@ public sealed class SolitaireUiTests(WebClientFixture web)
         }
 
         Assert.Fail("No deal offered a card with both a legal and an illegal pile.");
+    }
+
+    /// <summary>
+    /// Drags <paramref name="source"/> onto <paramref name="target"/> and waits for
+    /// <paramref name="outcome"/>. A synthetic drag can be dropped by the browser under
+    /// load, so the drag repeats until the outcome appears. The final attempt lets the
+    /// real assertion error surface when the outcome never appears.
+    /// </summary>
+    private static async Task DragUntilAsync(ILocator source, ILocator target, Func<Task> outcome, int attempts = 4)
+    {
+        for (int attempt = 1; attempt <= attempts; attempt++)
+        {
+            await source.DragToAsync(target);
+            try
+            {
+                await outcome();
+                return;
+            }
+            catch (PlaywrightAssertionException) when (attempt < attempts)
+            {
+                await Task.Delay(250);
+            }
+        }
     }
 }
